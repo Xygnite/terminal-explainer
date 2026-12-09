@@ -151,13 +151,14 @@ def load_scenes(topic):
             img = img if isinstance(img, dict) else {}
             if 'src' in img:
                 src = topic / img['src']
+                vid = src.suffix.lower() in VIDEO_EXT
                 if not src.exists():
-                    sys.exit('%s: image not found: %s' % (s['name'], src))
-                spec = panel_image(src)
+                    sys.exit('%s: %s not found: %s' % (s['name'], 'clip' if vid else 'image', src))
+                pic = dict(frames=panel_video(src)) if vid else dict(spec=panel_image(src))
             else:
-                spec = make_specimen()  # built-in generic larva silhouette
+                pic = dict(spec=make_specimen())  # built-in generic larva silhouette
             e.append(dict(ev('__image__', size=18, speed=0, x=905), t=1.0, end=4.0, y=170,
-                          spec=spec, label=img.get('label', 'SPECIMEN CAPTURE')))
+                          label=img.get('label', 'SPECIMEN CAPTURE'), **pic))
         s['events'] = e
         s['dur'] = dur
         S.append(s)
@@ -238,13 +239,13 @@ def draw_topbar(img, hdr):
 PANEL_W, PANEL_H = 300, 220
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0 * 255
 
-def dither(im):
+def dither(im, seed=3):
     """Grey PIL image of panel size -> 0/1 ordered-dither mask (the panel's phosphor look).
     Pixel themes dither on their coarser grid so the pixelation step keeps every dot."""
     p = THEME['pixel'] or 1
     h, w = PANEL_H // p, PANEL_W // p
     a = np.asarray(im.resize((w, h), Image.BOX)).astype(np.float32)
-    a += np.random.default_rng(3).normal(0, 28, a.shape)
+    a += np.random.default_rng(seed).normal(0, 28, a.shape)
     th = np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w]
     return (a > th).astype(np.uint8).repeat(p, 0).repeat(p, 1)
 
@@ -255,6 +256,25 @@ def panel_image(path):
     bg = Image.new('L', (PANEL_W, PANEL_H), 8)
     bg.paste(im, ((PANEL_W - im.width) // 2, (PANEL_H - im.height) // 2))
     return dither(bg.filter(ImageFilter.GaussianBlur(1)))
+
+VIDEO_EXT = ('.mp4', '.mov', '.webm', '.mkv')
+
+def load_clip(path, w, h, fit):
+    """Video -> uint8 (n, h, w) greyscale at FPS. contain = letterbox on black, cover = scale + centre-crop."""
+    fit_vf = ('scale=%d:%d:force_original_aspect_ratio=decrease,format=gray,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:color=0x080808'
+              if fit == 'contain' else 'scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,format=gray') % (w, h, w, h)
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-vf', 'fps=%d,%s' % (FPS, fit_vf),
+                        '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True)
+    if r.returncode or not r.stdout:
+        sys.exit('cannot decode clip %s: %s' % (path, r.stderr.decode(errors='replace')))
+    return np.frombuffer(r.stdout, np.uint8).reshape(-1, h, w)
+
+def panel_video(path):
+    """Clip -> stack of panel masks (n, PANEL_H, PANEL_W): one autocontrast for the clip, dither noise varies per frame."""
+    fr = load_clip(path, PANEL_W, PANEL_H, 'contain')
+    lo, hi = np.percentile(fr, (1, 99))
+    fr = np.clip((fr.astype(np.float32) - lo) * 255 / max(hi - lo, 1), 0, 255).astype(np.uint8)
+    return np.stack([dither(Image.fromarray(f).filter(ImageFilter.GaussianBlur(1)), 3 + i) for i, f in enumerate(fr)])
 
 def make_specimen():
     w, h = PANEL_W, PANEL_H
@@ -304,7 +324,7 @@ def draw_text_layer(scene, t, frame):
         if cleared and not e.get('clear'):
             continue
         if e['text'] == '__image__':
-            draw_image(img, dict(e, y=e['y'] + dy0), t, rng)
+            draw_image(img, dict(e, y=e['y'] + dy0, offset=scene['offset']), t, rng)
             continue
         fnt = font(e['size'], e['bold'])
         if callable(e['text']):
@@ -349,10 +369,27 @@ def draw_text_layer(scene, t, frame):
         img = img.resize((W // p, H // p), Image.NEAREST).resize((W, H), Image.NEAREST)
     return img
 
+def draw_cam_readout(d, box, t, offset, rec_only=True):
+    """CCTV readout inside box: blinking REC top-left, timecode bottom-right. (rec_only=False: status box, added later.)"""
+    f, red, dark = font(18, True), (230, 40, 40), (0, 0, 0)
+    def txt(x, y, s, col):  # 1-px dark outline so it reads on bright footage
+        d.rectangle([x - 4, y - 2, x + f.getlength(s) + 4, y + 22], fill=dark)  # plate: the outline alone drowns on bright footage
+        for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            d.text((x + dx, y + dy), s, font=f, fill=dark)
+        d.text((x, y), s, font=f, fill=col)
+    x0, y0, x1, y1 = box
+    if int(t) % 2 == 0:
+        d.ellipse([x0 + 8, y0 + 10, x0 + 20, y0 + 22], fill=red, outline=dark)
+        txt(x0 + 26, y0 + 5, 'REC', red)
+    sec = 14 * 3600 + 2 * 60 + 17 + int(offset + t)
+    tc = '%02d:%02d:%02d' % (sec // 3600 % 24, sec // 60 % 60, sec % 60)
+    txt(x1 - 8 - f.getlength(tc), y1 - 26, tc, COL['white'])
+
 def draw_image(img, e, t, rng):
     p = THEME['pixel'] or 1
     x0, y0 = e['x'] - e['x'] % p, e['y'] - e['y'] % p  # on the pixel grid, so no dots are dropped
-    spec = e['spec']
+    video = 'frames' in e
+    spec = e['frames'][int((t - e['t']) * FPS) % len(e['frames'])] if video else e['spec']
     h, w = spec.shape
     if THEME['chrome']:
         draw_window(img, (x0 - 14, y0 - 54, x0 + w + 14, y0 + h + 12), e['label'], ts=18)
@@ -361,14 +398,20 @@ def draw_image(img, e, t, rng):
         d.fontmode = '1'
     if not THEME['chrome']:
         d.rectangle([x0 - 8, y0 - 8, x0 + w + 8, y0 + h + 8], outline=COL['dim'], width=1)
-    prog = max(0.0, min(1.0, (t - e['t']) / (e['end'] - e['t'])))  # load progress
-    rows = int(prog * h * 0.62) // 6 * 6  # only 62% ever loads, in whole 6-row bands
+    prog = max(0.0, min(1.0, (t - e['t']) / (1.0 if video else e['end'] - e['t'])))  # load progress
+    rows = int(prog * h * (1 if video else 0.62)) // 6 * 6  # stills: only 62% ever loads; whole 6-row bands
     arr = np.zeros((h, w, 3), np.uint8)
     lit = spec[:rows].copy()
-    # corrupted rows: shifted / dropped
-    for r in range(0, rows, 6):
-        if rng.random() < 0.25:
-            lit[r:r + 6] = np.roll(lit[r:r + 6], int(rng.integers(-15, 15)) * p, axis=1)
+    if video and prog >= 1:  # loaded: full frame, ~2 random bands glitch sideways per frame
+        rows = h
+        lit = spec.copy()
+        for r in rng.integers(0, h // 6, 2) * 6:
+            if rng.random() < 0.1:
+                lit[r:r + 6] = np.roll(lit[r:r + 6], int(rng.integers(-15, 15)) * p, axis=1)
+    else:  # corrupted rows: shifted / dropped
+        for r in range(0, rows, 6):
+            if rng.random() < 0.25:
+                lit[r:r + 6] = np.roll(lit[r:r + 6], int(rng.integers(-15, 15)) * p, axis=1)
     arr[:rows][lit == 1] = COL['g']
     # remaining area: static
     if rows < h:
@@ -376,10 +419,12 @@ def draw_image(img, e, t, rng):
         arr[rows:][st] = COL['dim']
     img.paste(Image.fromarray(arr), (x0, y0))
     f = font(18 if THEME['pixel'] else 15)
-    lbl = '[CORRUPTED — %d%% RECOVERED]' % int(prog * 62)
+    lbl = '[LIVE FEED — SIGNAL %d%%]' % (30 + int(rng.integers(0, 25))) if video else '[CORRUPTED — %d%% RECOVERED]' % int(prog * 62)
     d.text((x0 + w / 2 - f.getlength(lbl) / 2, y0 + h + 16), lbl, font=f, fill=COL['dim'])
     if not THEME['chrome']:
         d.text((x0, y0 - 30), e['label'], font=f, fill=COL['dim'])
+    if video:
+        draw_cam_readout(d, (x0, y0, x0 + w, y0 + h), t, e['offset'])
 
 # ---------------------------------------------------------------- disk intro
 # seconds into the intro: disk slides in, LED goes green, zoom into the screen, CRT power-on,

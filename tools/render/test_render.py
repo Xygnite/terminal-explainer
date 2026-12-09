@@ -1,6 +1,7 @@
 """Plain-assert tests: python tools/render/test_render.py (venv python, PYTHONIOENCODING=utf-8)."""
-import json, os, shutil, subprocess, sys
+import json, os, shutil, subprocess, sys, tempfile, hashlib
 from pathlib import Path
+import numpy as np
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
@@ -38,6 +39,57 @@ def read_baseline():
 def test_existing_topics_unchanged():
     for topic, lines in read_baseline().items():
         assert info_lines(topic) == lines, 'info output changed for ' + topic
+
+sys.path.insert(0, str(HERE))
+import terminal_render as R
+
+def video_fixture(tmp):
+    return make_topic(tmp, {'header': ['T', 'T'], 'theme': 'amber', 'voice_style': 'terminal-archivist', 'scenes': [
+        {'type': 'x', 'page': 'P :: 1', 'image': {'src': 'clips/c.mp4', 'label': 'CAM 1'},
+         'events': [{'text': 'hello', 'size': 24}], 'hold': 5}]}, {'c.mp4': (320, 240, 1), 'p.mp4': (360, 640, 1)})
+
+def test_clip_loops():
+    with tempfile.TemporaryDirectory() as tmp:
+        t = video_fixture(tmp)
+        fr = R.panel_video(t / 'clips' / 'c.mp4')
+        assert fr.shape[1:] == (R.PANEL_H, R.PANEL_W) and 28 <= len(fr) <= 32
+        assert set(np.unique(fr)) <= {0, 1}
+        cfg, S = R.load_scenes(t)
+        R.assign_offsets(S)
+        R.frame_at(S[0], 5.9, 177)
+
+def test_odd_aspect():
+    with tempfile.TemporaryDirectory() as tmp:
+        t = video_fixture(tmp)
+        assert R.load_clip(t / 'clips' / 'p.mp4', 300, 220, 'contain').shape[1:] == (220, 300)
+        assert R.load_clip(t / 'clips' / 'p.mp4', 1280, 720, 'cover').shape[1:] == (720, 1280)
+
+def test_missing_clip_exits():
+    with tempfile.TemporaryDirectory() as tmp:
+        t = video_fixture(tmp)
+        sc = json.loads((t / 'narration' / 'scenes.json').read_text(encoding='utf-8'))
+        sc['scenes'][0]['image']['src'] = 'clips/nope.mp4'
+        (t / 'narration' / 'scenes.json').write_text(json.dumps(sc), encoding='utf-8')
+        try:
+            R.load_scenes(t)
+        except SystemExit as e:
+            assert 'nope.mp4' in str(e)
+        else:
+            assert False, 'no exit'
+
+def test_still_panel_unchanged():
+    m = R.panel_image(ROOT / 'videos' / 'scp-094' / 'images' / 'sphere.png')
+    assert hashlib.md5(m.tobytes()).hexdigest() == '7242dd2bd73805e625dea50d8bad58dd'  # pre-change mask
+
+def test_panel_readout():
+    with tempfile.TemporaryDirectory() as tmp:
+        t = video_fixture(tmp)
+        cfg, S = R.load_scenes(t)
+        R.assign_offsets(S)
+        def red(tt):
+            a = np.asarray(R.draw_text_layer(S[0], tt, int(tt * 30)).convert('RGB'))[150:470, 880:1230].astype(int)
+            return int(((a[..., 0] > 200) & (a[..., 1] < 110)).sum())
+        assert red(2.2) > 0 and red(3.2) < red(2.2)
 
 if __name__ == '__main__':
     if '--baseline' in sys.argv:  # regenerate; only when the output is meant to change
