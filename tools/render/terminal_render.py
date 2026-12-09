@@ -138,11 +138,14 @@ def load_scenes(topic):
             continue
         if 'hook' in sc:  # opener: full-screen camera footage, pulled back onto the terminal and the console
             hk = sc['hook']
+            if 'clip' not in hk:
+                sys.exit('%s: hook needs "clip"' % s['name'])
             src = topic / hk['clip']
             if not src.exists():
                 sys.exit('%s: hook clip not found: %s' % (s['name'], src))
             full_end = max(HOOK['min_full'], VOICE_AT + load_voice(topic, sc, s, post) + HOOK['tail'])
-            s.update(hook=dict(clip=load_clip(src, W, H, 'cover'), colour=load_clip(src, W, H, 'cover', gray=False),
+            colour = load_clip(src, W, H, 'cover', gray=False)
+            s.update(hook=dict(clip=hook_feed(colour), colour=colour,
                                cam=hk.get('cam', ''), sub=hk.get('sub', ''), status=hk.get('status', ''),
                                recon=bool(hk.get('reconstruction')), window=hk.get('window', hk.get('cam', '')),
                                full_end=full_end, pull1=HOOK['pull1'], pull2=HOOK['pull2']),
@@ -674,7 +677,15 @@ def view_of(a, z):
     return ((a[0] - z[0]) * sx, (a[1] - z[1]) * sy, (a[2] - z[0]) * sx, (a[3] - z[1]) * sy)
 
 def hook_index(scene, t):
-    return int(round(t * FPS)) % len(scene['hook']['clip'])  # the clip loops
+    # shortcut: clips loop when shorter than the scene, visibly mid pull-back under full_end + 2.4 s; render hook clips at least that long
+    return int(round(t * FPS)) % len(scene['hook']['clip'])
+
+def hook_feed(colour):
+    """Colour stack -> grey frames cover-fitted to the terminal window, contrast-stretched once per clip (as panels)."""
+    x0, y0, x1, y1 = HOOK_WIN
+    g = np.stack([np.asarray(ImageOps.fit(Image.fromarray(f).convert('L'), (x1 - x0, y1 - y0))) for f in colour])
+    lo, hi = np.percentile(g[:, ::4, ::4], (1, 99))
+    return np.clip((np.arange(256) - lo) * 255 / max(hi - lo, 1), 0, 255).astype(np.uint8)[g]  # stretch as a lookup table
 
 def draw_readout(d, hk, t, offset):
     """Full-screen CCTV readout: camera + sub-line, blinking REC, RECONSTRUCTION tag, redacted date + timecode, status."""
@@ -710,7 +721,7 @@ def hook_terminal(scene, t):
     """The amber terminal with the live feed (amber dither) filling its content window: the end of pull-back 1."""
     x0, y0, x1, y1 = HOOK_WIN
     i = hook_index(scene, t)
-    fr = ImageOps.fit(Image.fromarray(scene['hook']['clip'][i]), (x1 - x0, y1 - y0))
+    fr = Image.fromarray(scene['hook']['clip'][i])
     arr = np.zeros((y1 - y0, x1 - x0, 3), np.uint8)
     m = dither(fr, 3 + i)
     arr[:m.shape[0], :m.shape[1]][m == 1] = COL['g']

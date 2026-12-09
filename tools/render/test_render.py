@@ -76,6 +76,17 @@ def test_missing_clip_exits():
             assert 'nope.mp4' in str(e)
         else:
             assert False, 'no exit'
+    with tempfile.TemporaryDirectory() as tmp:  # hook without a clip key
+        t = hook_fixture(tmp)
+        sc = json.loads((t / 'narration' / 'scenes.json').read_text(encoding='utf-8'))
+        del sc['scenes'][0]['hook']['clip']
+        (t / 'narration' / 'scenes.json').write_text(json.dumps(sc), encoding='utf-8')
+        try:
+            R.load_scenes(t)
+        except SystemExit as e:
+            assert str(e) == 's1: hook needs "clip"', str(e)
+        else:
+            assert False, 'no exit'
 
 def test_still_panel_unchanged():
     m = R.panel_image(ROOT / 'videos' / 'scp-094' / 'images' / 'sphere.png')
@@ -109,7 +120,8 @@ def test_hook_unvoiced_duration():
         s = hook_scenes(hook_fixture(tmp))[0]
         assert abs(s['dur'] - (4.0 + 1.2 + 1.2)) < 1e-6
         assert (s['hook']['full_end'], s['hook']['pull1'], s['hook']['pull2']) == (4.0, 1.2, 1.2)
-        assert s['hook']['clip'].shape[1:] == (720, 1280) and s['hook']['colour'].shape[1:] == (720, 1280, 3)
+        x0, y0, x1, y1 = R.HOOK_WIN  # grey feed is pre-fitted to the terminal window
+        assert s['hook']['clip'].shape[1:] == (y1 - y0, x1 - x0) and s['hook']['colour'].shape[1:] == (720, 1280, 3)
         assert s['hook']['recon'] is True and s['window'] == 'CAM 03 // ROOM 094'
 
 def test_hook_voiced_duration():
@@ -140,6 +152,20 @@ def test_hook_alone():
         assert 'hook' not in S[1] and S[1]['window'] == 'P'
         for s in S:
             assert R.frame_at(s, 1.0, 30).shape == (720, 1280, 3)
+
+def test_hook_dark_clip_stretched():
+    def lit(dark):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = hook_fixture(tmp)
+            if dark:
+                subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=640x360:rate=30:duration=6',
+                                '-vf', 'eq=brightness=-0.35', '-pix_fmt', 'yuv420p', str(t / 'clips' / 'h.mp4')], check=True)
+            s = hook_scenes(t)[0]
+            x0, y0, x1, y1 = R.HOOK_WIN
+            a = np.asarray(R.hook_terminal(s, 1.0))[y0 + 4:y1 - 4, x0 + 4:x1 - 4]
+            return (a == R.COL['g']).all(-1).mean()
+    n, d = lit(False), lit(True)
+    assert n / 2 <= d <= n * 2, (n, d)
 
 def test_hook_missing_clip_exits():
     with tempfile.TemporaryDirectory() as tmp:
