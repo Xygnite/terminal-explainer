@@ -1,0 +1,90 @@
+== lambda-periphery
+s1   DISK       dur  11.30  at   0.00  type speed x1.00
+s2   BOOT       dur  14.23  at  11.30  type speed x0.62
+s3   DATA PAGE  dur  19.25  at  25.53  type speed x0.62
+s4   TABLE      dur  17.33  at  44.77  type speed x0.62
+s5   TITLE      dur  19.19  at  62.10  type speed x0.62
+s6   LOG ENTRY  dur  20.73  at  81.30  type speed x0.62
+s7   LOG ENTRY  dur  21.65  at 102.03  type speed x0.62
+s8   LOG ENTRY  dur  17.01  at 123.70  type speed x0.62
+s9   LOG ENTRY  dur  19.84  at 140.70  type speed x0.62
+s10  LOG ENTRY  dur  23.68  at 160.53  type speed x0.62
+s11  TABLE      dur  27.85  at 184.20  type speed x0.62
+s12  DATA PAGE  dur  24.88  at 212.03  type speed x0.62
+s13  TABLE      dur  26.61  at 236.90  type speed x0.62
+s14  DIRECTIVE  dur  20.05  at 263.50  type speed x0.62
+s15  DIRECTIVE  dur  17.37  at 283.53  type speed x0.62
+s16  ENDING     dur  14.68  at 300.90  type speed x0.62
+s17  CREDITS    dur   4.90  at 315.57  type speed x1.00
+total 320.47
+== mass
+s1   DISK       dur  11.30  at   0.00  type speed x1.00
+s2   BOOT       dur  13.27  at  11.30  type speed x0.62
+s3   TITLE      dur  19.06  at  24.57  type speed x0.62
+s4   DATA PAGE  dur  18.38  at  43.63  type speed x0.62
+s5   LOG ENTRY  dur  17.11  at  62.00  type speed x0.62
+s6   DATA PAGE  dur  21.30  at  79.10  type speed x0.62
+s7   DIRECTIVE  dur  21.13  at 100.40  type speed x0.62
+s8   LOG ENTRY  dur  16.54  at 121.53  type speed x0.62
+s9   LOG ENTRY  dur  14.27  at 138.07  type speed x0.62
+s10  DATA PAGE  dur  19.15  at 152.33  type speed x0.62
+s11  DATA PAGE  dur  18.89  at 171.47  type speed x0.62
+s12  LOG ENTRY  dur  21.91  at 190.37  type speed x0.62
+s13  ENDING     dur   8.54  at 212.27  type speed x0.65
+s14  CREDITS    dur   4.60  at 220.80  type speed x1.00
+total 225.4
+== periphery
+s1   DISK       dur  11.30  at   0.00  type speed x1.00
+s2   BOOT       dur  18.10  at  11.30  type speed x0.62
+s3   TITLE      dur  24.16  at  29.40  type speed x0.62
+s4   DATA PAGE  dur  21.42  at  53.57  type speed x0.62
+s5   TABLE      dur  24.97  at  75.00  type speed x0.62
+s6   DATA PAGE  dur  22.35  at  99.97  type speed x0.62
+s7   LOG ENTRY  dur  28.97  at 122.30  type speed x0.62
+s8   DATA PAGE  dur  26.77  at 151.27  type speed x0.62
+s9   TABLE      dur  26.26  at 178.03  type speed x0.62
+s10  DATA PAGE  dur  23.19  at 204.30  type speed x0.62
+s11  DIRECTIVE  dur  23.94  at 227.50  type speed x0.62
+s12  DATA PAGE  dur  27.08  at 251.43  type speed x0.62
+s13  DATA PAGE  dur  23.64  at 278.50  type speed x0.62
+s14  DATA PAGE  dur  24.80  at 302.13  type speed x0.62
+s15  DATA PAGE  dur  19.17  at 326.93  type speed x0.62
+s16  TABLE      dur  25.29  at 346.10  type speed x0.62
+s17  TABLE      dur  12.58  at 371.40  type speed x0.62
+s18  ENDING     dur  11.52  at 383.97  type speed x0.62
+s19  CREDITS    dur   4.60  at 395.50  type speed x1.00
+total 400.1
+== scp-094
+s1   DISK       dur  11.30  at   0.00  type speed x1.00
+s2   BOOT       dur  16.43  at  11.30  type speed x0.62
+s3   TITLE      dur  17.24  at  27.73  type speed x0.62
+s4   DATA PAGE  dur  14.86  at  44.97  type speed x0.62
+s5   DATA PAGE  dur  14.20  at  59.83  type speed x0.62
+s6   DATA PAGE  dur  14.41  at  74.03  type speed x0.62
+s7   DIRECTIVE  dur  12.83  at  88.43  type speed x0.62
+s8   DIRECTIVE  dur  17.82  at 101.27  type speed x0.62
+s9   DIRECTIVE  dur  11.39  at 119.10  type speed x0.62
+s10  LOG ENTRY  dur  17.67  at 130.50  type speed x0.62
+s11  TABLE      dur  14.46  at 148.17  type speed x0.62
+s12  LOG ENTRY  dur  14.06  at 162.63  type speed x0.62
+s13  FRAGMENT   dur  12.78  at 176.70  type speed x0.62
+s14  ENDING     dur  14.91  at 189.47  type speed x0.62
+s15  CREDITS    dur   4.60  at 204.37  type speed x1.00
+total 208.97
+== λ-0331
+s1   DISK       dur  11.30  at   0.00  type speed x1.00
+s2   BOOT       dur  13.27  at  11.30  type speed x0.62
+s3   TITLE      dur  10.87  at  24.57  type speed x0.62
+s4   DATA PAGE  dur  19.53  at  35.43  type speed x0.62
+s5   TABLE      dur  19.74  at  54.97  type speed x0.62
+s6   DIRECTIVE  dur  17.29  at  74.70  type speed x0.62
+s7   DATA PAGE  dur  22.77  at  92.00  type speed x0.62
+s8   LOG ENTRY  dur  22.25  at 114.77  type speed x0.62
+s9   LOG ENTRY  dur  23.77  at 137.03  type speed x0.62
+s10  LOG ENTRY  dur  18.79  at 160.80  type speed x0.62
+s11  LOG ENTRY  dur  17.61  at 179.60  type speed x0.62
+s12  LOG ENTRY  dur  17.53  at 197.20  type speed x0.62
+s13  LOG ENTRY  dur  12.19  at 214.73  type speed x0.62
+s14  ENDING     dur   7.62  at 226.93  type speed x0.82
+s15  CREDITS    dur   4.30  at 234.57  type speed x1.00
+total 238.87
