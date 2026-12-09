@@ -126,7 +126,7 @@ def thump(f=55, d=0.4, amp=0.25):
     n = int(d * SR)
     return (np.sin(2 * np.pi * f * np.arange(n) / SR) * np.exp(-np.linspace(0, 6, n)) * amp).astype(np.float32)
 
-def disk_cues(sfx, T, off):
+def disk_cues(sfx, T, off, T_disk={}):
     """Sounds for the disk intro; T = the scene's timeline (DISK in terminal_render.py)."""
     at = lambda k: off + T[k]
     add(sfx, click() * 1.5, at('reach'))  # disk edge touches the slot
@@ -134,7 +134,8 @@ def disk_cues(sfx, T, off):
     add(sfx, bp(rng.normal(0, 1, n).astype(np.float32), 600, 3000) * np.sin(np.linspace(0, np.pi, n)).astype(np.float32) * 0.05, at('reach') + 0.3)
     add(sfx, thump(75, 0.25, 0.35), at('ins1')); add(sfx, click() * 3, at('ins1'))  # clunk
     add(sfx, click() * 1.5, at('led'))
-    add(sfx, thump(), at('on')); add(sfx, static(0.35, 0.3), at('on'))  # CRT power-on
+    if 'after' not in T_disk:  # after a hook the screen is already on
+        add(sfx, thump(), at('on')); add(sfx, static(0.35, 0.3), at('on'))  # CRT power-on
     n = int((T['load1'] - T['load0']) * SR)  # drive motor + head seeks
     motor = lp(np.sign(np.sin(2 * np.pi * 90 * np.arange(n) / SR)).astype(np.float32), 400) * 0.05 * env(n, 0.05, 0.1)
     add(sfx, motor, at('load0'))
@@ -145,6 +146,14 @@ def disk_cues(sfx, T, off):
     for k, dt in (('ok', 0), ('dbl', 0), ('dbl', 0.15), ('open', 0), ('open', 0.15)):  # mouse clicks
         add(sfx, click() * 2.5, at(k) + dt)
     add(sfx, tone(900, 0.05, 0.05), at('win')); add(sfx, tone(1400, 0.05, 0.05), at('win') + 0.06)
+
+def hook_cues(sfx, h, off):
+    """Hook opener: camera room tone, static flicks at each pull-back, relay clicks as the terminal lands."""
+    n = int(h['full_end'] * SR)
+    add(sfx, bp(rng.normal(0, 1, n).astype(np.float32), 80, 600) * 0.03, off)
+    add(sfx, static(0.3, 0.35), off + h['full_end'])
+    add(sfx, static(0.3, 0.35), off + h['full_end'] + h['pull1'])
+    add(sfx, click() * 2, off + h['full_end'] + h['pull1'] * 0.8)
 
 def make_audio(S, total, path):
     N = int(total * SR) + SR
@@ -201,7 +210,9 @@ def make_audio(S, total, path):
         if 'voice_audio' in s:
             add(voice, s['voice_audio'], off + s['voice_at'])
         if 'disk' in s:
-            disk_cues(sfx, s['disk']['tl'], off)
+            disk_cues(sfx, s['disk']['tl'], off, s['disk'])
+        if 'hook' in s:
+            hook_cues(sfx, s['hook'], off)
 
     if not any('disk' in s for s in S):
         add(sfx, thump(), 0.02)  # power-on thump (an intro has its own at power-on)

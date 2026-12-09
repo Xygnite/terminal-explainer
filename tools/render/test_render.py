@@ -253,6 +253,32 @@ def test_disk_without_hook_unchanged():
         assert [md5(R.draw_desktop(s, tt)) for tt in (R.DISK['load0'] + 0.5, 9.5)] == [
             '49022dee525f03f3b5ef4dd28f78a6de', '35a12f898e7a8a15dab5be88de78a07f']
 
+def audio_fixture(tmp, scenes):
+    import terminal_audio as A
+    A.rng = np.random.default_rng(5)  # module rng: fixed seed so output is repeatable across processes
+    S = hook_scenes(scenes)
+    out = Path(tmp) / 'a.wav'
+    A.make_audio(S, S[-1]['offset'] + S[-1]['dur'], out)
+    return S, out
+
+def test_audio_without_hook_unchanged():
+    with tempfile.TemporaryDirectory() as tmp:
+        t = make_topic(tmp, {'header': ['T', 'T'], 'theme': 'amber', 'voice_style': 'terminal-archivist',
+                             'scenes': [DISK_SC, {'type': 'x', 'page': 'P :: 1', 'events': [{'text': 'hello'}]}]}, {})
+        S, out = audio_fixture(tmp, t)
+        assert hashlib.md5(out.read_bytes()).hexdigest() == 'da5b96b7d48fe0afd2adecde0176d4d2', hashlib.md5(out.read_bytes()).hexdigest()
+
+def test_hook_audio():
+    import wave
+    with tempfile.TemporaryDirectory() as tmp:
+        S, out = audio_fixture(tmp, hook_fixture(tmp, seg=True, extra=[DISK_SC]))
+        with wave.open(str(out)) as w:
+            x = np.frombuffer(w.readframes(w.getnframes()), np.int16)[::2].astype(float)
+        h = S[0]['hook']; sr = 48000
+        rms = lambda t0: np.sqrt((x[int(t0 * sr):int((t0 + 0.2) * sr)] ** 2).mean())
+        for t in (h['full_end'], h['full_end'] + h['pull1']):
+            assert rms(t) > 2 * rms(t - 0.2), (t, rms(t), rms(t - 0.2))
+
 if __name__ == '__main__':
     if '--baseline' in sys.argv:  # regenerate; only when the output is meant to change
         names = [d.name for d in sorted((ROOT / 'videos').iterdir()) if d.is_dir() and not d.name.startswith('_')]
