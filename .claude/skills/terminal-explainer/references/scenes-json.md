@@ -1,7 +1,8 @@
 # scenes.json reference
 
-Read by `load_scenes()` in `tools/render/terminal_render.py`. Working example:
-`videos/λ-0331/narration/scenes.json` (13 voiced scenes + credits).
+Read by `load_scenes()` in `tools/render/terminal_render.py`. Working examples:
+`videos/λ-0331/narration/scenes.json` (13 voiced scenes + credits) and
+`videos/scp-094/narration/scenes.json` (HOOK, DISK, video panels, CAM FEEDs).
 
 ## Top level
 | key | meaning |
@@ -16,7 +17,7 @@ Read by `load_scenes()` in `tools/render/terminal_render.py`. Working example:
 | key | default | meaning |
 |---|---|---|
 | `seg` | none | narration line number; links `voices/segNN.wav` and times the scene to it. Omit for unvoiced scenes (credits) |
-| `type` | `""` | label only (BOOT, TITLE, DATA PAGE, TABLE, DIRECTIVE, FRAGMENT, LOG ENTRY, ENDING, CREDITS) |
+| `type` | `""` | label only (HOOK, DISK, CAM FEED, BOOT, TITLE, DATA PAGE, TABLE, DIRECTIVE, FRAGMENT, LOG ENTRY, ENDING, CREDITS) |
 | `page` | `""` | bottom-left status bar text, e.g. `"broodmother.abc :: DETAINMENT RECORD"` |
 | `window` | `page` before ` :: ` | amber theme: the content window's title (a file name reads best) |
 | `events` | required | the on-screen lines, typed one after another |
@@ -26,7 +27,7 @@ Read by `load_scenes()` in `tools/render/terminal_render.py`. Working example:
 | `hold` | 1.8 | unvoiced scenes: seconds held after the last line; ENDING: after SIGNAL LOST |
 | `image` | none | corrupted dithered picture panel on the right (keep lines ≤ ~52 chars): `{"src": "images/x.png", "label": "SPECIMEN CAPTURE 0331-01"}`. `src` is relative to the topic folder; without it the built-in larva silhouette is used. `label` defaults to "SPECIMEN CAPTURE". A missing file stops the render with its path. A `src` ending `.mp4/.mov/.webm/.mkv` makes a video panel (looping, greyscale dither, max 640x480 is plenty): REC dot, timecode and `[LIVE FEED — SIGNAL nn%]` are added automatically, nothing to set |
 | `hook` | none | opener (first scene; `seg` optional, without it the full-screen part is 4.0 s; see HOOK): `{"clip": "clips/hook.mp4", "cam": "CAM 04 :: ...", "sub": "", "status": "", "reconstruction": false, "window": cam}`. `clip` is required, relative to the topic folder. Full-screen footage while the voice plays (max(4.0, 0.4 + voice + 0.6) s, i.e. voice + 1.0 s), then two 1.2 s pull-backs onto the terminal. Readout: blinking REC, `cam` + `sub`, redacted date and timecode, optional `status` box, `RECONSTRUCTION` tag if `reconstruction`. `events` unused. The clip loops if shorter than the scene: render it at least the hook scene length + 5 s (the following DISK keeps showing the feed) |
-| `feed` | none | CAM FEED scene: `{"clip": "clips/x.mp4", "cam": "CAM 02", "status": "", "reconstruction": false}`. The clip fills the content window (dithered grey, theme colour), the text sits on a dark band: `y0` defaults to 470, so keep to 2-3 short lines. `window` defaults to `cam`. A missing clip stops the render |
+| `feed` | none | CAM FEED scene: `{"clip": "clips/x.mp4", "cam": "CAM 02", "status": "", "reconstruction": false}`. The clip fills the content window (dithered grey, theme colour), the text sits on a dark band: `y0` defaults to 470, so keep to 2-3 short lines. `window` defaults to `cam`. Staged footage showing people or events: set `"reconstruction": true`. A missing clip stops the render |
 | `crash` | false | ENDING: glitch crash after text and voice, then the `clear` event (SIGNAL LOST) |
 | `fade_in` | false | first scene only: fade from black instead of a static burst |
 | `credits` | false | no status bars, fade in/out |
@@ -89,4 +90,4 @@ ENDING (`"crash": true`): `"> END OF RECOVERED DATA."` dim, `"> OPEN FILE: ..."`
 "clear": true, "fx": "blink_slow", "y": 300}`.
 
 CREDITS (no `seg`, `credits`, `no_out`, `t0 0.5`, `y0 290`, `hold 3.2`): dim centred `speed 0` lines:
-`FAN-MADE`, source + license (size 20), game © line (size 22).
+`FAN-MADE`, source + license (size 20), optional rights line from the topic's Topic rules (size 22).

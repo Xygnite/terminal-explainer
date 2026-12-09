@@ -1,6 +1,6 @@
 ---
 name: terminal-explainer
-description: Make "Corrupted Terminal" explainer videos about any written source (game lore, SCP files, ...) in this video-ai project, from source notes to a finished voiced MP4. Use this whenever the user wants a new video topic, wants to write or change narration, scenes or on-screen text, generate, redo or tune the AI voice-over (Chatterbox, reference clip, glitches, stutter, effects), render or re-render a video, fix something in a render (no voice, clicks too loud, timing, fonts, loudness), or asks how the video pipeline works, even if they don't name the pipeline or the scripts.
+description: Make "Corrupted Terminal" explainer videos about any written source (game lore, SCP files, ...) in this video-ai project, from source notes to a finished voiced MP4. Use this whenever the user wants a new video topic, wants to write or change narration, scenes or on-screen text, generate, redo or tune the AI voice-over (Chatterbox, reference clip, glitches, stutter, effects), add a CCTV hook opener, video panels, camera-feed scenes or Blender clips, change the renderer, render or re-render a video, fix something in a render (no voice, clicks too loud, timing, fonts, loudness), or asks how the video pipeline works, even if they don't name the pipeline or the scripts.
 ---
 
 # Corrupted Terminal explainer videos
@@ -23,6 +23,8 @@ Read these before changing look or voice; they are the house style and the reaso
 ```
 references/ ─► narration/narration.txt ─► voices/segNN.wav ─► narration/scenes.json ─► result/<output>.mp4
  (sources)       one line = one scene       Chatterbox clone     on-screen text            terminal_render.py all
+                                                                      ▲
+                                            clips/*.mp4 (optional) ───┘  our own Blender renders: hook, panels, feeds
 ```
 
 All commands run from the project root in PowerShell. `PY` below means
@@ -51,6 +53,8 @@ One line = one scene = one voice file, 8-20 s spoken (roughly 25-60 words). Rule
   sixteen"): the TTS reads text literally.
 - No em dashes or brackets; commas and full stops make the pauses.
 - Past tense for records, present tense for standing orders.
+- With a hook (see Hook), line 1 is the hook line: one short factual sentence or three that make
+  the viewer stay ("Anything that moves into it is gone. Light included. And it is still growing.").
 - The generator joins sentences under 6 words onto the next one, because Chatterbox babbles on
   1-3 word inputs. Lists like "A: the Broodmother. B: the Aunt." are fine for that reason.
   `split_line()` asserts every word is spoken once, in order: a past bug there dropped one sentence
@@ -73,7 +77,9 @@ so re-running the same text gives the same take: reword the sentence slightly, t
 A sentence the model repeats inside normal timing is not caught; the user hears those.
 
 Cutting a narration line: delete it, rename the later `segNN.wav` files down by one and renumber
-their `"seg"` in scenes.json, instead of regenerating lines that didn't change.
+their `"seg"` in scenes.json, instead of regenerating lines that didn't change. Inserting one (e.g. a
+hook line 1 into a finished topic): rename the later files up by one, highest first so nothing is
+overwritten, bump their `"seg"`, then generate only the new line with `--only N`.
 
 **Tuning** (when the user dislikes how it sounds): `PY tools\tts\chatterbox\tune_voice.py <topic>
 --lines 4,9` renders delivery presets × post-FX variants into `voices\tuning\index.html`. Edit the
@@ -89,8 +95,9 @@ One entry per narration line with `"seg": n`, plus an unvoiced CREDITS scene at 
 text is a terse "file" version of what the voice says, not a transcript: field rows with leader dots,
 UPPERCASE, about 52 chars per line next to an image panel and 75 without. Read
 `references/scenes-json.md` (in this skill folder) for every key, the scene types and a worked example; copy
-the closest scene from `videos/λ-0331/narration/scenes.json` or `videos/mass/narration/scenes.json`
-(a creature with linked entries for its other forms) rather than starting blank.
+the closest scene from `videos/λ-0331/narration/scenes.json`, `videos/mass/narration/scenes.json`
+(a creature with linked entries for its other forms) or `videos/scp-094/narration/scenes.json`
+(hook, video panels, CAM FEEDs) rather than starting blank.
 
 `"voice_glitch"` per scene scales the voice glitches: raise it on corrupted scenes, 0 for clean ones.
 
@@ -114,16 +121,24 @@ An optional opener before the DISK intro: a first scene `{"seg": 1, "type": "HOO
 shows full-screen CCTV footage while the first voice line plays, then pulls back onto the terminal. Rule:
 recreate a written event as closely as the text allows. If the sources hold no usable event, invent one from
 the sources' facts and set `"reconstruction": true` (the readout then shows RECONSTRUCTION). The spoken hook
-line stays factual either way. Follow the hook with the DISK scene (it continues from the hook by itself).
+line stays factual either way. Follow the hook with the DISK scene (it continues from the hook by itself,
+from the console view, without the CRT power-on). The hook is built for the amber theme; in `"theme": "green"`
+it still shows the amber window frame during the pull-back.
 
 ### Clips
 Footage is our own or the user's, never game art, wiki images or third-party video. Made in Blender: one
-low-poly grey room per topic, fixed cameras, flat mannequins. Hook 1280x720, panels at most 640x480, 30 fps,
-3-8 s, loopable. Hook clips loop when shorter than the scene, so render them at least the hook's scene
-length + 5 s (the following DISK keeps showing the feed; `info` prints the scene length). Build with a bpy script, run headless:
+low-poly grey room per topic, fixed cameras, flat mannequins, sizes from `sources.md`. All 30 fps H.264:
+- hook: 1280x720, at least the hook scene length + 5 s (it loops when shorter, and the following DISK keeps
+  showing it; `info` prints the scene length). Animate the event, then hold.
+- CAM FEED: 1280x720, 6-10 s, seamless loop (last frame flows into the first).
+- video panel: 640x480, 4-6 s, seamless loop.
+The renderer decodes at most 30 s of a clip. Build everything from one bpy script, run headless:
 `"C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python-exit-code 1 -P videos/<topic>/clips/build_<name>.py`
-(engine BLENDER_EEVEE). Keep the script and the `.blend` in `videos/<topic>/clips/`; the script is the
-record. The Blender MCP may help when connected, but don't depend on it.
+(engine BLENDER_EEVEE; `videos/scp-094/clips/build_room094.py` is a worked example with `--stills` for quick
+checks and per-clip args). Rendering all clips takes 10-30 min; run it in the background. The script is
+the record and is tracked in git; the `.blend` and `.mp4` files are git-ignored. The Blender MCP may help
+when connected, but don't depend on it. Check each clip: ffprobe (size, fps, duration), a few extracted
+frames, and first vs last frame for loops.
 
 ### 5. Render
 ```
@@ -145,8 +160,23 @@ You can't watch or listen, so check what can be measured and say plainly what yo
 - Video and audio stream durations match (`ffprobe -show_entries stream=codec_type,duration`).
 - Loudness around -16 LUFS, true peak below about -1 dB
   (`ffmpeg -i out.mp4 -af ebur128=peak=true -vn -f null NUL`).
-- Look at 3-5 stills: λ and █▓▒░ glyphs render, nothing runs off screen, corrupted rows look corrupted.
+- Look at 3-5 stills (`stills s1@0.5 s4@end`: scenes are `s1`, `s2`, ... in play order, time in s or
+  `end`): λ and █▓▒░ glyphs render, nothing runs off screen, corrupted rows look corrupted. With a hook,
+  also the hook at 0.5 s and in each pull-back, the DISK at 0.3 s and ~4 s (footage must not jump back),
+  and each CAM FEED (text inside the band, tags not overlapping).
 - Send the MP4 with SendUserFile; files over 30 MB only reach the desktop app, so tell the user that.
+
+## Changing the renderer or audio
+New topics never need code changes. When `tools/render/` does change:
+- Run `PY -W ignore tools\render\test_render.py` (plain asserts, prints `N passed`; several minutes).
+  `test_existing_topics_unchanged` compares every topic's `info` with `tools/render/test_baseline_info.txt`,
+  and md5 tests pin the no-hook audio and DISK frames, so finished videos can't drift silently.
+- Changed a topic's scenes.json on purpose? Regenerate with `test_render.py --baseline`, then check
+  `git diff` touches only that topic's section.
+- Keep LF line endings (`core.autocrlf` is false): a CRLF rewrite shows the whole file as changed.
+  Exception: `test_baseline_info.txt` is CRLF; keep it that way.
+- The project is a local git repo (`master`, no remote). Work on a branch, commit with the
+  Co-Authored-By trailer, merge when the user says so.
 
 ## Content and legal rules
 - Fan-made: end on the credits card (source, license and credit line from `sources.md`'s Topic rules).
