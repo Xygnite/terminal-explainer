@@ -55,22 +55,23 @@ s18  ENDING     dur  11.52  at 383.97  type speed x0.62
 s19  CREDITS    dur   4.60  at 395.50  type speed x1.00
 total 400.1
 == scp-094
-s1   DISK       dur  11.30  at   0.00  type speed x1.00
-s2   BOOT       dur  16.43  at  11.30  type speed x0.62
-s3   TITLE      dur  17.24  at  27.73  type speed x0.62
-s4   DATA PAGE  dur  14.86  at  44.97  type speed x0.62
-s5   DATA PAGE  dur  14.20  at  59.83  type speed x0.62
-s6   DATA PAGE  dur  14.41  at  74.03  type speed x0.62
-s7   DIRECTIVE  dur  12.83  at  88.43  type speed x0.62
-s8   DIRECTIVE  dur  17.82  at 101.27  type speed x0.62
-s9   DIRECTIVE  dur  11.39  at 119.10  type speed x0.62
-s10  LOG ENTRY  dur  17.67  at 130.50  type speed x0.62
-s11  TABLE      dur  14.46  at 148.17  type speed x0.62
-s12  LOG ENTRY  dur  14.06  at 162.63  type speed x0.62
-s13  FRAGMENT   dur  12.78  at 176.70  type speed x0.62
-s14  ENDING     dur  14.91  at 189.47  type speed x0.62
-s15  CREDITS    dur   4.60  at 204.37  type speed x1.00
-total 208.97
+s1   HOOK       dur   9.75  at   0.00  type speed x1.00
+s2   DISK       dur  11.30  at   9.73  type speed x1.00
+s3   BOOT       dur  16.74  at  21.03  type speed x0.62
+s4   TITLE      dur  17.10  at  37.77  type speed x0.62
+s5   DATA PAGE  dur  14.86  at  54.87  type speed x0.62
+s6   DATA PAGE  dur  14.03  at  69.73  type speed x0.62
+s7   CAM FEED   dur  14.14  at  83.77  type speed x0.62
+s8   DIRECTIVE  dur  13.22  at  97.90  type speed x0.62
+s9   DIRECTIVE  dur  17.82  at 111.13  type speed x0.62
+s10  CAM FEED   dur  11.91  at 128.97  type speed x0.62
+s11  LOG ENTRY  dur  17.54  at 140.87  type speed x0.62
+s12  TABLE      dur  14.69  at 158.40  type speed x0.62
+s13  LOG ENTRY  dur  13.83  at 173.10  type speed x0.62
+s14  FRAGMENT   dur  12.78  at 186.93  type speed x0.62
+s15  ENDING     dur  15.43  at 199.70  type speed x0.62
+s16  CREDITS    dur   4.60  at 215.13  type speed x1.00
+total 219.73
 == λ-0331
 s1   DISK       dur  11.30  at   0.00  type speed x1.00
 s2   BOOT       dur  13.27  at  11.30  type speed x0.62

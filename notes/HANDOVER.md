@@ -124,3 +124,14 @@ DONE 2026-12-09 (fourth topic: SCP-094, first non-White-Knuckle topic)
   vertical CCTV/dossier plan there is not done). Source: scp-wiki page SCP-094 only, wiki facts only,
   no invented incident. 13 voiced scenes + disk intro + credits (CC BY-SA 3.0, no game © line).
   v1 3:29, -15.5 LUFS, TP -1.5 dB. Image panel: our own drawn sphere-in-cube (images/sphere.png).
+
+DONE 2026-12-09 (SCP-094 v2 and the hook / video-panel features)
+- New pipeline features: HOOK opener scene (full-screen CCTV clip with readout, two pull-backs onto
+  the terminal, hook audio), DISK after a hook, video panels (`image.src` = .mp4 etc., looping with
+  REC/timecode), CAM FEED scenes (`feed` key). Keys in .claude/skills/terminal-explainer/references/scenes-json.md.
+- videos/scp-094 v2 (scp-094-v2.mp4, v1 untouched): factual hook line "Anything that moves into it is
+  gone. Light included. And it is still growing." over the tagged-reconstruction clip (tethered worker
+  stops as the tether goes taut), DISK, then the old scenes; sphere/door as video panels, CAM FEED
+  scenes for the sounds (room.mp4) and tether (top.mp4). Clips are our own Blender renders
+  (clips/build_room094.py). 14 voice lines; voices renamed seg01..13 -> seg02..14, new seg01 only.
+- test_baseline_info.txt: only the scp-094 section was regenerated.

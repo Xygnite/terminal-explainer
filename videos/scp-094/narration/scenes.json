@@ -1,11 +1,13 @@
 {
-  "output": "scp-094-v1.mp4",
+  "output": "scp-094-v2.mp4",
   "theme": "amber",
   "header": ["SITE-094 :: TERM 02", "ANOMALY ARCHIVE"],
   "scenes": [
+    {"seg": 1, "type": "HOOK", "hook": {"clip": "clips/hook.mp4", "cam": "CAM 03 // TEST 094", "sub": "SCP-094 :: ROOM 094", "status": "TETHER: TAUT", "reconstruction": true, "window": "CAM 03 // ROOM 094"}},
+
     {"type": "DISK", "disk": {"label": "SITE_094", "files": ["SCP-094.doc", "addendum.doc", "llewelyn.doc"], "open": 0}, "events": []},
 
-    {"seg": 1, "type": "BOOT", "page": "ARCHIVE SEARCH", "t0": 0.5, "y0": 110, "events": [
+    {"seg": 2, "type": "BOOT", "page": "ARCHIVE SEARCH", "t0": 0.5, "y0": 110, "events": [
       {"text": "> BOOT SEQUENCE ............................ OK", "speed": 80, "beep": "hi"},
       {"text": "> MOUNTING /SITE094/ANOMALY_ARCHIVE ........ OK", "speed": 80},
       {"text": "> QUERY: \"SCP-094\"", "speed": 22, "gap": 0.4},
@@ -15,15 +17,15 @@
       {"text": "! DATA INTEGRITY: PARTIAL", "col": "amber", "speed": 60, "glitch": 0.4}
     ]},
 
-    {"seg": 2, "type": "TITLE", "page": "SCP-094.doc :: PAGE 01", "t0": 0.35, "y0": 190, "events": [
+    {"seg": 3, "type": "TITLE", "page": "SCP-094.doc :: PAGE 01", "t0": 0.35, "y0": 190, "events": [
       {"text": "OBJECT CLASS: KETER // LEVEL-4 ACCESS", "col": "red", "size": 28, "bold": true, "center": true, "speed": 45, "beep": "hi", "gap": 0.35, "dy": 70},
       {"text": "SCP-094", "size": 150, "bold": true, "center": true, "speed": 0, "glitch": 1.0, "gap": 0.6, "dy": 210, "fx": "title"},
       {"text": "PERFECTLY BLACK SPHERE // DIAMETER 163 CM", "col": "dim", "center": true, "speed": 45, "dy": 46},
       {"text": "SUSPENDED ~3 M // NO SUPPORT // IMMOVABLE", "col": "dim", "size": 22, "center": true, "speed": 55}
     ]},
 
-    {"seg": 3, "type": "DATA PAGE", "page": "SCP-094.doc :: PAGE 02 / DESCRIPTION", "y0": 100,
-     "image": {"src": "images/sphere.png", "label": "CAM 01 // ROOM 094"}, "events": [
+    {"seg": 4, "type": "DATA PAGE", "page": "SCP-094.doc :: PAGE 02 / DESCRIPTION", "y0": 100,
+     "image": {"src": "clips/sphere.mp4", "label": "CAM 03 // SPHERE"}, "events": [
       {"text": "FILE SCP-094.doc :: PAGE 02", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
       {"text": "CLASSIFIED AS .. MINIATURE"},
       {"text": "                 EVENT HORIZON", "glitch": 0.5, "dy": 58},
@@ -33,7 +35,7 @@
       {"text": "GRAVITY ....... NONE DETECTED", "col": "amber", "speed": 35}
     ]},
 
-    {"seg": 4, "type": "DATA PAGE", "page": "SCP-094.doc :: PAGE 03 / ACOUSTIC", "y0": 100, "voice_glitch": 1.3, "events": [
+    {"seg": 5, "type": "DATA PAGE", "page": "SCP-094.doc :: PAGE 03 / ACOUSTIC", "y0": 100, "voice_glitch": 1.3, "events": [
       {"text": "FILE SCP-094.doc :: PAGE 03", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
       {"text": "ACOUSTIC EMISSIONS :: OCCASIONAL", "dy": 58},
       {"text": "  > AMBIENT SOUNDS OF NATURE", "col": "dim", "speed": 60},
@@ -42,16 +44,13 @@
       {"text": "COMMUNICATION ATTEMPTS ...... 0 SUCCEEDED", "col": "red", "fx": "blink", "beep": "warn"}
     ]},
 
-    {"seg": 5, "type": "DATA PAGE", "page": "SCP-094.doc :: PAGE 03 / ACOUSTIC", "y0": 110, "voice_glitch": 1.5, "events": [
-      {"text": "SOURCE OF SOUNDS :: UNKNOWN", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
-      {"text": "  A. SCP-094 ITSELF ................... ?"},
-      {"text": "  B. SOMETHING INSIDE SCP-094 ......... ?"},
-      {"text": "  C. AREA CONNECTING THROUGH ██████ ... ?", "col": "red", "fx": "corrupt", "speed": 35, "dy": 70},
-      {"text": "SIDE EFFECT :: A SMALL PERCENTAGE OF PERSONS", "col": "amber", "speed": 40},
-      {"text": "               ARE DRAWN TOWARD THE SPHERE", "col": "amber", "speed": 32, "glitch": 0.6}
+    {"seg": 6, "type": "CAM FEED", "page": "SCP-094.doc :: PAGE 03 / ACOUSTIC", "voice_glitch": 1.5,
+     "feed": {"clip": "clips/room.mp4", "cam": "CAM 01 // ROOM 094"}, "events": [
+      {"text": "SOURCE OF SOUNDS :: UNKNOWN", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 46},
+      {"text": "SIDE EFFECT :: SOME PERSONS ARE DRAWN TOWARD IT", "col": "amber", "speed": 35, "glitch": 0.6}
     ]},
 
-    {"seg": 6, "type": "DIRECTIVE", "page": "SPECIAL CONTAINMENT PROCEDURES", "window": "SCP-094.doc", "y0": 120, "events": [
+    {"seg": 7, "type": "DIRECTIVE", "page": "SPECIAL CONTAINMENT PROCEDURES", "window": "SCP-094.doc", "y0": 120, "events": [
       {"text": ">> STANDING ORDER // SITE", "col": "amber", "bold": true, "speed": 55, "beep": "warn", "dy": 62},
       {"text": "OBJECT IMMOVABLE :: FACILITY BUILT AROUND IT"},
       {"text": "LOCATION ...... 4█.██████°S, 6█.██████°W", "col": "red", "fx": "corrupt", "speed": 40},
@@ -60,25 +59,24 @@
       {"text": "NO UNAUTHORIZED PERSONS OR AIRCRAFT", "col": "red", "fx": "blink", "speed": 45, "beep": "alarm", "glitch": 0.6}
     ]},
 
-    {"seg": 7, "type": "DIRECTIVE", "page": "SPECIAL CONTAINMENT PROCEDURES", "window": "SCP-094.doc", "y0": 120, "events": [
+    {"seg": 8, "type": "DIRECTIVE", "page": "SPECIAL CONTAINMENT PROCEDURES", "window": "SCP-094.doc", "y0": 120,
+     "image": {"src": "clips/door.mp4", "label": "CAM 04 // DOOR"}, "events": [
       {"text": ">> STANDING ORDER // ENCLOSURE", "col": "amber", "bold": true, "speed": 55, "beep": "warn", "dy": 62},
-      {"text": "CUBE .......... PLEXIGLASS, STEEL-REINFORCED"},
-      {"text": "                GAS-PERMEABLE, 3 M PER SIDE", "col": "dim", "speed": 90},
-      {"text": "DOOR .......... 1, LOCKED AT ALL TIMES", "col": "white", "dy": 52},
-      {"text": "                EXCEPTION: O5 AUTHORIZATION", "col": "amber", "speed": 35, "dy": 58},
-      {"text": "ROOM .......... 20 M x 20 M, CUBE AT CENTER"},
-      {"text": "ACCESS ........ LEVEL 4", "col": "dim"}
+      {"text": "CUBE ...... PLEXIGLASS, STEEL-REINFORCED"},
+      {"text": "            GAS-PERMEABLE, 3 M PER SIDE", "col": "dim", "speed": 90},
+      {"text": "DOOR ...... 1, LOCKED AT ALL TIMES", "col": "white", "dy": 52},
+      {"text": "            EXCEPTION: O5 AUTHORIZATION", "col": "amber", "speed": 35, "dy": 58},
+      {"text": "ROOM ...... 20 M x 20 M, CUBE AT CENTER"},
+      {"text": "ACCESS .... LEVEL 4", "col": "dim"}
     ]},
 
-    {"seg": 8, "type": "DIRECTIVE", "page": "SPECIAL CONTAINMENT PROCEDURES", "window": "SCP-094.doc", "y0": 130, "events": [
-      {"text": ">> STANDING ORDER // PERSONNEL", "col": "amber", "bold": true, "speed": 55, "beep": "warn", "dy": 66},
-      {"text": "SECURE TETHER TO WALL ANCHOR", "col": "white", "speed": 40},
-      {"text": "BEFORE STEPPING ONTO THE FLOOR", "col": "white", "speed": 40, "dy": 70},
-      {"text": "SECURITY :: TRANQUILIZER GUNS + STANDARD ARMS", "dy": 70},
+    {"seg": 9, "type": "CAM FEED", "page": "SPECIAL CONTAINMENT PROCEDURES",
+     "feed": {"clip": "clips/top.mp4", "cam": "CAM 02 // ROOM TOP", "status": "TETHER: SECURED"}, "events": [
+      {"text": ">> SECURE TETHER BEFORE STEPPING ONTO THE FLOOR", "col": "white", "bold": true, "speed": 40, "dy": 46},
       {"text": "NO TETHER :: NO ENTRY", "col": "red", "fx": "blink", "beep": "alarm", "glitch": 0.7}
     ]},
 
-    {"seg": 9, "type": "LOG ENTRY", "page": "SCP-094.doc :: DISCOVERY", "y0": 110, "events": [
+    {"seg": 10, "type": "LOG ENTRY", "page": "SCP-094.doc :: DISCOVERY", "y0": 110, "events": [
       {"text": "DISCOVERY RECORD — 192█", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
       {"text": "LOCATION :: CHUBUT PROVINCE, SOUTHERN ARGENTINA"},
       {"text": "YEAR ..... 192█", "col": "red", "fx": "corrupt", "speed": 30, "dy": 62},
@@ -87,7 +85,7 @@
       {"text": "DIAMETER DOUBLES EVERY ~31 YEARS", "col": "amber", "speed": 32, "glitch": 0.6}
     ]},
 
-    {"seg": 10, "type": "TABLE", "page": "SCP-094.doc :: GROWTH", "window": "SCP-094.doc", "y0": 110, "dy": 46, "events": [
+    {"seg": 11, "type": "TABLE", "page": "SCP-094.doc :: GROWTH", "window": "SCP-094.doc", "y0": 110, "dy": 46, "events": [
       {"text": "GROWTH MONITOR", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 60},
       {"text": "DIAMETER, RECORDED AND PROJECTED", "col": "dim", "size": 22, "speed": 70, "dy": 54},
       {"text": "192█ .......... 20-25 CM (EST.)", "size": 28},
@@ -98,7 +96,7 @@
       {"text": "[ERROR: CORRUPTED SEGMENT]", "col": "red", "fx": "blink", "beep": "warn"}
     ]},
 
-    {"seg": 11, "type": "LOG ENTRY", "page": "SCP-094.doc :: ADDENDUM", "window": "addendum.doc", "y0": 110, "voice_glitch": 1.4, "events": [
+    {"seg": 12, "type": "LOG ENTRY", "page": "SCP-094.doc :: ADDENDUM", "window": "addendum.doc", "y0": 110, "voice_glitch": 1.4, "events": [
       {"text": "ADDENDUM :: PROJECTION", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
       {"text": "AT CURRENT RATE OF EXPANSION:"},
       {"text": "FULL ENGULFMENT OF EARTH :: ~2690", "col": "red", "fx": "blink", "beep": "alarm", "glitch": 0.9, "speed": 32, "dy": 70},
@@ -107,14 +105,14 @@
       {"text": "                   DATES APPROXIMATELY MATCH", "col": "dim", "speed": 60}
     ]},
 
-    {"seg": 12, "type": "FRAGMENT", "page": "SCP-094.doc :: NOTE", "window": "llewelyn.doc", "y0": 130, "events": [
+    {"seg": 13, "type": "FRAGMENT", "page": "SCP-094.doc :: NOTE", "window": "llewelyn.doc", "y0": 130, "events": [
       {"text": "ATTACHED NOTE — DR. LLEWELYN-GARCIA", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 70},
       {"text": "PROJECTIONS ASSUME NO FASTER GROWTH.", "dy": 70},
       {"text": "\"AN ASSUMPTION THAT ALMOST NO ONE HERE MAKES.\"", "col": "amber", "speed": 28, "glitch": 0.6, "dy": 80},
       {"text": "> ANALYSIS: ALL DATES ABOVE ARE BEST CASE.", "col": "dim", "speed": 45}
     ]},
 
-    {"seg": 13, "type": "ENDING", "page": "SCP-094", "y0": 170, "crash": true, "voice_glitch": 2.0, "events": [
+    {"seg": 14, "type": "ENDING", "page": "SCP-094", "y0": 170, "crash": true, "voice_glitch": 2.0, "events": [
       {"text": "> PRIMARY RESEARCH: STOP OR REVERSE GROWTH", "col": "g", "speed": 45, "dy": 50},
       {"text": "  WITHOUT CATACLYSMIC FAILURE", "col": "dim", "speed": 45, "dy": 50},
       {"text": "> METHOD: DATA UNAVAILABLE", "col": "amber", "speed": 35, "dy": 70},
