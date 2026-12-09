@@ -99,6 +99,21 @@ def scaled(it, f):
     it['gap'] *= f; it['wait'] *= f
     return it
 
+def load_voice(topic, sc, s, post):
+    """Voice line of a scene with "seg" -> its length in seconds (0 if not recorded yet); sets voice_audio/voice_at."""
+    if 'seg' not in sc:
+        return 0.0
+    wav = topic / 'voices' / ('seg%02d.wav' % sc['seg'])
+    if not wav.exists():
+        print('no voice yet for %s (%s): using text timing' % (s['name'], wav.name))
+        return 0.0
+    # FX applied here, not at mix time: stutters lengthen the line and the scene must fit it
+    from terminal_audio import voice_fx, SR
+    audio = voice_fx(wav, **{**post, 'seed': sc['seg'],
+                             'glitch': post.get('glitch', 1.0) * sc.get('voice_glitch', 1.0)})
+    s.update(voice_audio=audio, voice_at=VOICE_AT)
+    return len(audio) / SR
+
 def load_scenes(topic):
     cfg = json.loads((topic / 'narration' / 'scenes.json').read_text(encoding='utf-8'))
     set_theme(cfg.get('theme', 'amber'))
@@ -121,22 +136,26 @@ def load_scenes(topic):
                                open=dk.get('open', 0), tl=DISK), events=[], dur=DISK['end'], fade_in=True)
             S.append(s)
             continue
-        vlen = 0.0
-        if 'seg' in sc:
-            wav = topic / 'voices' / ('seg%02d.wav' % sc['seg'])
-            if wav.exists():
-                # FX applied here, not at mix time: stutters lengthen the line and the scene must fit it
-                from terminal_audio import voice_fx, SR
-                audio = voice_fx(wav, **{**post, 'seed': sc['seg'],
-                                         'glitch': post.get('glitch', 1.0) * sc.get('voice_glitch', 1.0)})
-                vlen = len(audio) / SR
-                s.update(voice_audio=audio, voice_at=VOICE_AT)
-                # fit typing to the voice: finish by 85% of the line, slow down at most 1.6x
-                f = min(1.6, (VOICE_AT + 0.85 * vlen - t0) / (e[-1]['end'] - t0))
-                e = stack(t0, y0, [scaled(it, f) for it in items], dy)
-                s['fit'] = f
-            else:
-                print('no voice yet for %s (%s): using text timing' % (s['name'], wav.name))
+        if 'hook' in sc:  # opener: full-screen camera footage, pulled back onto the terminal and the console
+            hk = sc['hook']
+            src = topic / hk['clip']
+            if not src.exists():
+                sys.exit('%s: hook clip not found: %s' % (s['name'], src))
+            full_end = max(HOOK['min_full'], VOICE_AT + load_voice(topic, sc, s, post) + HOOK['tail'])
+            s.update(hook=dict(clip=load_clip(src, W, H, 'cover'), colour=load_clip(src, W, H, 'cover', gray=False),
+                               cam=hk.get('cam', ''), sub=hk.get('sub', ''), status=hk.get('status', ''),
+                               recon=bool(hk.get('reconstruction')), window=hk.get('window', hk.get('cam', '')),
+                               full_end=full_end, pull1=HOOK['pull1'], pull2=HOOK['pull2']),
+                     events=[], dur=full_end + HOOK['pull1'] + HOOK['pull2'], fade_in=True, no_out=True)
+            s['window'] = s['hook']['window']  # chrome() title of the content window
+            S.append(s)
+            continue
+        vlen = load_voice(topic, sc, s, post)
+        if vlen:
+            # fit typing to the voice: finish by 85% of the line, slow down at most 1.6x
+            f = min(1.6, (VOICE_AT + 0.85 * vlen - t0) / (e[-1]['end'] - t0))
+            e = stack(t0, y0, [scaled(it, f) for it in items], dy)
+            s['fit'] = f
         text_end = e[-1]['end']
         dur = max(VOICE_AT + vlen + VOICE_TAIL, text_end + 0.8) if vlen else text_end + sc.get('hold', 1.8)
         if sc.get('crash'):
@@ -240,10 +259,10 @@ PANEL_W, PANEL_H = 300, 220
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0 * 255
 
 def dither(im, seed=3):
-    """Grey PIL image of panel size -> 0/1 ordered-dither mask (the panel's phosphor look).
+    """Grey PIL image -> 0/1 ordered-dither mask of its size (the panel's phosphor look).
     Pixel themes dither on their coarser grid so the pixelation step keeps every dot."""
     p = THEME['pixel'] or 1
-    h, w = PANEL_H // p, PANEL_W // p
+    h, w = im.height // p, im.width // p
     a = np.asarray(im.resize((w, h), Image.BOX)).astype(np.float32)
     a += np.random.default_rng(seed).normal(0, 28, a.shape)
     th = np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w]
@@ -259,15 +278,17 @@ def panel_image(path):
 
 VIDEO_EXT = ('.mp4', '.mov', '.webm', '.mkv')
 
-def load_clip(path, w, h, fit):
-    """Video -> uint8 (n, h, w) greyscale at FPS. contain = letterbox on black, cover = scale + centre-crop."""
-    fit_vf = ('scale=%d:%d:force_original_aspect_ratio=decrease,format=gray,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:color=0x080808'
-              if fit == 'contain' else 'scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,format=gray') % (w, h, w, h)
+def load_clip(path, w, h, fit, gray=True):
+    """Video -> uint8 (n, h, w) greyscale at FPS, or (n, h, w, 3) rgb24 if not gray.
+    contain = letterbox on black, cover = scale + centre-crop."""
+    pf = 'gray' if gray else 'rgb24'
+    fit_vf = ('scale={w}:{h}:force_original_aspect_ratio=decrease,format={pf},pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color=0x080808'
+              if fit == 'contain' else 'scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},format={pf}').format(w=w, h=h, pf=pf)
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-vf', 'fps=%d,%s' % (FPS, fit_vf),
-                        '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True)
+                        '-f', 'rawvideo', '-pix_fmt', pf, '-'], capture_output=True)
     if r.returncode or not r.stdout:
         sys.exit('cannot decode clip %s: %s' % (path, r.stderr.decode(errors='replace')))
-    return np.frombuffer(r.stdout, np.uint8).reshape(-1, h, w)
+    return np.frombuffer(r.stdout, np.uint8).reshape((-1, h, w) if gray else (-1, h, w, 3))
 
 def panel_video(path):
     """Clip -> stack of panel masks (n, PANEL_H, PANEL_W): one autocontrast for the clip, dither noise varies per frame."""
@@ -369,6 +390,11 @@ def draw_text_layer(scene, t, frame):
         img = img.resize((W // p, H // p), Image.NEAREST).resize((W, H), Image.NEAREST)
     return img
 
+def cam_clock(t, offset):
+    """CCTV readout state: REC dot shown (blinks), timecode running from 14:02:17."""
+    sec = 14 * 3600 + 2 * 60 + 17 + int(offset + t)
+    return int(t) % 2 == 0, '%02d:%02d:%02d' % (sec // 3600 % 24, sec // 60 % 60, sec % 60)
+
 def draw_cam_readout(d, box, t, offset, rec_only=True):
     """CCTV readout inside box: blinking REC top-left, timecode bottom-right. (rec_only=False: status box, added later.)"""
     f, red, dark = font(18, True), (230, 40, 40), (0, 0, 0)
@@ -378,11 +404,10 @@ def draw_cam_readout(d, box, t, offset, rec_only=True):
             d.text((x + dx, y + dy), s, font=f, fill=dark)
         d.text((x, y), s, font=f, fill=col)
     x0, y0, x1, y1 = box
-    if int(t) % 2 == 0:
+    rec, tc = cam_clock(t, offset)
+    if rec:
         d.ellipse([x0 + 8, y0 + 10, x0 + 20, y0 + 22], fill=red, outline=dark)
         txt(x0 + 26, y0 + 5, 'REC', red)
-    sec = 14 * 3600 + 2 * 60 + 17 + int(offset + t)
-    tc = '%02d:%02d:%02d' % (sec // 3600 % 24, sec // 60 % 60, sec % 60)
     txt(x1 - 8 - f.getlength(tc), y1 - 26, tc, COL['white'])
 
 def draw_image(img, e, t, rng):
@@ -486,7 +511,10 @@ def draw_hardware(scene, t):
               fill=(30, 26, 21))                                            # glass reflection
     d.rectangle([430, 470, 850, 610], fill=(80, 71, 60), outline=(44, 38, 32), width=3)  # drive
     d.rectangle([480, SLOT_Y - 8, 800, SLOT_Y + 8], fill=(6, 5, 4))         # slot
-    d.rectangle([812, SLOT_Y - 4, 826, SLOT_Y + 4], fill=(60, 230, 90) if t >= DISK['led'] else (230, 50, 40))
+    disk = 'disk' in scene  # no disk (HOOK pull-back): empty console, camera level, red LED
+    d.rectangle([812, SLOT_Y - 4, 826, SLOT_Y + 4], fill=(60, 230, 90) if disk and t >= DISK['led'] else (230, 50, 40))
+    if not disk:
+        return img.crop((0, 0, W, H)).resize((W // 3, H // 3), Image.BOX).resize((W, H), Image.NEAREST)
     T = DISK
     fl = floppy(scene['disk']['label'])
     # carried up to the slot, a short pause, then pushed in
@@ -630,6 +658,90 @@ def draw_desktop(scene, t):
         img = img.resize((W // p, H // p), Image.NEAREST).resize((W, H), Image.NEAREST)
     return img
 
+# ---------------------------------------------------------------- hook
+# seconds: full-screen footage for min_full (or until the voice ends + tail), then two pull-backs
+HOOK = dict(min_full=4.0, tail=0.6, pull1=1.2, pull2=1.2)
+HOOK_WIN = (37, 143, W - 37, H - 65)  # the terminal's content window, inside chrome()'s borders
+_cy, _hh = (HOOK_WIN[1] + HOOK_WIN[3]) / 2, (HOOK_WIN[2] - HOOK_WIN[0]) * 9 / 32
+HOOK_COVER = (HOOK_WIN[0], _cy - _hh, HOOK_WIN[2], _cy + _hh)  # the 16:9 frame cover-fitted to the window
+
+def lerp_box(a, b, u):
+    return tuple(p + (q - p) * u for p, q in zip(a, b))
+
+def view_of(a, z):
+    """Box a in the coordinates of a W x H view of box z."""
+    sx, sy = W / (z[2] - z[0]), H / (z[3] - z[1])
+    return ((a[0] - z[0]) * sx, (a[1] - z[1]) * sy, (a[2] - z[0]) * sx, (a[3] - z[1]) * sy)
+
+def hook_index(scene, t):
+    return int(round(t * FPS)) % len(scene['hook']['clip'])  # the clip loops
+
+def draw_readout(d, hk, t, offset):
+    """Full-screen CCTV readout: camera + sub-line, blinking REC, RECONSTRUCTION tag, redacted date + timecode, status."""
+    red, wh, k = (230, 40, 40), (255, 255, 255), dict(stroke_width=2, stroke_fill=(0, 0, 0))
+    rec, tc = cam_clock(t, offset)
+    f, fs = font(26, True), font(20, True)
+    d.text((40, 30), hk['cam'], font=f, fill=wh, **k)
+    d.text((40, 66), hk['sub'], font=fs, fill=wh, **k)
+    x = W - 40 - f.getlength('REC')
+    if rec:
+        d.ellipse([x - 30, 36, x - 10, 56], fill=red, outline=(0, 0, 0), width=2)
+        d.text((x, 30), 'REC', font=f, fill=red, **k)
+    if hk['recon']:
+        w = fs.getlength('RECONSTRUCTION')
+        d.rectangle([W - 52 - w, 72, W - 40, 104], outline=red, width=2)
+        d.text((W - 46 - w, 76), 'RECONSTRUCTION', font=fs, fill=red, **k)
+    d.text((40, H - 64), '█/█/20█  ' + tc, font=f, fill=wh, **k)
+    if hk['status']:
+        w = fs.getlength(hk['status'])
+        d.rectangle([W - 64 - w, H - 72, W - 40, H - 36], fill=(170, 22, 22), outline=red, width=2)
+        d.text((W - 52 - w, H - 66), hk['status'], font=fs, fill=wh)
+
+def cam_look(scene, t):
+    """The footage at t as a security camera: colour 30% desaturated, slightly soft, readout on top."""
+    hk = scene['hook']
+    c = hk['colour'][hook_index(scene, t)].astype(np.float32)
+    c = c * 0.7 + (c @ np.float32([0.299, 0.587, 0.114]))[..., None] * 0.3
+    img = Image.fromarray(c.astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))
+    draw_readout(ImageDraw.Draw(img), hk, t, scene['offset'])
+    return img
+
+def hook_terminal(scene, t):
+    """The amber terminal with the live feed (amber dither) filling its content window: the end of pull-back 1."""
+    x0, y0, x1, y1 = HOOK_WIN
+    i = hook_index(scene, t)
+    fr = ImageOps.fit(Image.fromarray(scene['hook']['clip'][i]), (x1 - x0, y1 - y0))
+    arr = np.zeros((y1 - y0, x1 - x0, 3), np.uint8)
+    m = dither(fr, 3 + i)
+    arr[:m.shape[0], :m.shape[1]][m == 1] = COL['g']
+    img = chrome(scene).copy()
+    img.paste(Image.fromarray(arr), (x0, y0))
+    p = THEME['pixel'] or 1
+    return img.resize((W // p, H // p), Image.NEAREST).resize((W, H), Image.NEAREST) if p > 1 else img
+
+def draw_hook(scene, t):
+    hk = scene['hook']
+    u = (t - hk['full_end']) / hk['pull1']
+    if u < 0:
+        return cam_look(scene, t)
+    # the terminal is a screen filmed by the camera: it already has its CRT look
+    # (fading the CRT in over the whole frame ghosted: barrel-distorted and straight copies overlap)
+    img = Image.fromarray(crt_post(hook_terminal(scene, t), scene, t, int(round((scene['offset'] + t) * FPS))))
+    if u < 1:  # pull-back 1: the camera frame shrinks into the terminal's window, turning amber as it lands
+        u = smooth(u)
+        c = tuple(round(v) for v in lerp_box((0, 0, W, H), HOOK_WIN, u))
+        x0, y0, x1, y1 = view_of(c, lerp_box((0, 0, W, H), HOOK_COVER, u))
+        src = (max(0, x0), max(0, y0), min(W, x1), min(H, y1))  # c is rounded: may poke out by a fraction
+        cam = cam_look(scene, t).resize((c[2] - c[0], c[3] - c[1]), Image.BILINEAR, box=src)
+        img.paste(Image.blend(cam, img.crop(c), u * u), c[:2])
+        return img
+    # pull-back 2: the terminal is the monitor on the console (the disk intro's zoom, reversed)
+    z = lerp_box(SCREEN, (0, 0, W, H), smooth((t - hk['full_end'] - hk['pull1']) / hk['pull2']))
+    hw = draw_hardware(scene, t).resize((W, H), Image.NEAREST, box=z)
+    s = tuple(round(v) for v in view_of(SCREEN, z))
+    hw.paste(img.resize((s[2] - s[0], s[3] - s[1]), Image.BILINEAR), s[:2])
+    return hw
+
 def glitch_level(scene, t):
     g = 0.0
     for e in scene['events']:
@@ -657,12 +769,23 @@ def static_level(scene, t):
             s = max(s, 0.85)
     return min(1.0, s)
 
+def cam_post(a, t, frame, grain=6):
+    """A camera, not a screen: grain + vignette only, fading in from black over the first 0.5 s."""
+    a = a + NOISE[frame % 10] * grain
+    if t < 0.5:
+        a *= t / 0.5
+    return np.clip(a * VIG, 0, 255).astype(np.uint8)
+
 def post(img, scene, t, frame):
-    if 'disk' in scene and t < DISK['on']:  # hardware view: a camera, not a screen: grain + vignette only
-        a = np.asarray(img).astype(np.float32) + NOISE[frame % 10] * 6
-        if t < 0.5:
-            a *= t / 0.5
-        return np.clip(a * VIG, 0, 255).astype(np.uint8)
+    if 'hook' in scene:  # a camera throughout (draw_hook gives the terminal its CRT look), static flick at the cut
+        flick = max(0.0, 1 - abs(t - scene['hook']['full_end']) / 0.12)
+        return cam_post(np.asarray(img).astype(np.float32), t, frame, 6 + 60 * flick)
+    if 'disk' in scene and t < DISK['on']:  # hardware view
+        return cam_post(np.asarray(img).astype(np.float32), t, frame)
+    return crt_post(img, scene, t, frame)
+
+def crt_post(img, scene, t, frame):
+    """The screen look: bloom, grimy background, refresh band, scanlines, glitches, static, barrel, vignette."""
     rng = np.random.default_rng(frame * 31 + hash(scene['name']) % 1000)
     a = np.asarray(img).astype(np.float32)
     small = img.reduce(4).filter(ImageFilter.GaussianBlur(2.5)).resize((W, H), Image.BILINEAR)
@@ -705,6 +828,8 @@ def post(img, scene, t, frame):
     return np.clip(a, 0, 255).astype(np.uint8)
 
 def frame_at(scene, t, frame):
+    if 'hook' in scene:
+        return post(draw_hook(scene, t), scene, t, frame)
     if 'disk' in scene:
         img = draw_hardware(scene, t) if t < DISK['on'] else draw_desktop(scene, t)
         return post(img, scene, t, frame)

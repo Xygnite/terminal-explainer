@@ -91,6 +91,69 @@ def test_panel_readout():
             return int(((a[..., 0] > 200) & (a[..., 1] < 110)).sum())
         assert red(2.2) > 0 and red(3.2) < red(2.2)
 
+def hook_fixture(tmp, seg=False, size=(640, 360), extra=()):
+    hook = {'type': 'HOOK', 'hook': {'clip': 'clips/h.mp4', 'cam': 'CAM 03 // TEST 094', 'sub': 'SCP-094 :: ROOM 094',
+                                     'status': 'TETHER: 2.1 M LEFT', 'reconstruction': True, 'window': 'CAM 03 // ROOM 094'}}
+    if seg:
+        hook['seg'] = 1
+    return make_topic(tmp, {'header': ['T', 'T'], 'theme': 'amber', 'voice_style': 'terminal-archivist',
+                            'scenes': [hook, *extra]}, {'h.mp4': (size[0], size[1], 6)})
+
+def hook_scenes(t):
+    cfg, S = R.load_scenes(t)
+    R.assign_offsets(S)
+    return S
+
+def test_hook_unvoiced_duration():
+    with tempfile.TemporaryDirectory() as tmp:
+        s = hook_scenes(hook_fixture(tmp))[0]
+        assert abs(s['dur'] - (4.0 + 1.2 + 1.2)) < 1e-6
+        assert (s['hook']['full_end'], s['hook']['pull1'], s['hook']['pull2']) == (4.0, 1.2, 1.2)
+        assert s['hook']['clip'].shape[1:] == (720, 1280) and s['hook']['colour'].shape[1:] == (720, 1280, 3)
+        assert s['hook']['recon'] is True and s['window'] == 'CAM 03 // ROOM 094'
+
+def test_hook_voiced_duration():
+    from terminal_audio import SR
+    with tempfile.TemporaryDirectory() as tmp:
+        s = hook_scenes(hook_fixture(tmp, seg=True))[0]
+        vlen = len(s['voice_audio']) / SR
+        assert abs(s['hook']['full_end'] - max(4.0, R.VOICE_AT + vlen + 0.6)) < 1e-6
+        assert abs(s['dur'] - (s['hook']['full_end'] + 2.4)) < 1e-6
+
+def test_hook_frame_shapes():
+    with tempfile.TemporaryDirectory() as tmp:
+        s = hook_scenes(hook_fixture(tmp, size=(360, 640)))[0]  # portrait clip
+        fe = s['hook']['full_end']
+        for t in (0.5, fe + 0.6, fe + 1.8, s['dur'] - 0.05):
+            assert R.frame_at(s, t, int(t * 30)).shape == (720, 1280, 3)
+        assert R.hook_terminal(s, fe).size == (1280, 720)
+
+def test_hook_pullback_changes():
+    with tempfile.TemporaryDirectory() as tmp:
+        s = hook_scenes(hook_fixture(tmp))[0]
+        a, b = (R.frame_at(s, t, int(t * 30)).astype(int) for t in (0.5, s['dur'] - 0.05))
+        assert np.abs(a - b).mean() > 10
+
+def test_hook_alone():
+    with tempfile.TemporaryDirectory() as tmp:
+        S = hook_scenes(hook_fixture(tmp, extra=[{'type': 'x', 'page': 'P :: 1', 'events': [{'text': 'hello'}]}]))
+        assert 'hook' not in S[1] and S[1]['window'] == 'P'
+        for s in S:
+            assert R.frame_at(s, 1.0, 30).shape == (720, 1280, 3)
+
+def test_hook_missing_clip_exits():
+    with tempfile.TemporaryDirectory() as tmp:
+        t = hook_fixture(tmp)
+        sc = json.loads((t / 'narration' / 'scenes.json').read_text(encoding='utf-8'))
+        sc['scenes'][0]['hook']['clip'] = 'clips/gone.mp4'
+        (t / 'narration' / 'scenes.json').write_text(json.dumps(sc), encoding='utf-8')
+        try:
+            R.load_scenes(t)
+        except SystemExit as e:
+            assert 'gone.mp4' in str(e)
+        else:
+            assert False, 'no exit'
+
 if __name__ == '__main__':
     if '--baseline' in sys.argv:  # regenerate; only when the output is meant to change
         names = [d.name for d in sorted((ROOT / 'videos').iterdir()) if d.is_dir() and not d.name.startswith('_')]
