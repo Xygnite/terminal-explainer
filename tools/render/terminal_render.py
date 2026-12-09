@@ -157,8 +157,10 @@ def load_scenes(topic):
             continue
         if 'feed' in sc:  # text scene over CCTV footage filling the window
             fd = sc['feed']
-            src = topic / fd.get('clip', '')
-            if 'clip' not in fd or not src.exists():
+            if 'clip' not in fd:
+                sys.exit('%s: feed needs "clip"' % s['name'])
+            src = topic / fd['clip']
+            if not src.exists():
                 sys.exit('%s: feed clip not found: %s' % (s['name'], src))
             g = stretch(load_clip(src, FW, FH, 'cover'))
             s.update(feed=dict(masks=np.stack([dither(Image.fromarray(f), 3 + i)[:FH, :FW] for i, f in enumerate(g)]),
@@ -299,7 +301,8 @@ def load_clip(path, w, h, fit, gray=True):
     pf = 'gray' if gray else 'rgb24'
     fit_vf = ('scale={w}:{h}:force_original_aspect_ratio=decrease,format={pf},pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color=0x080808'
               if fit == 'contain' else 'scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},format={pf}').format(w=w, h=h, pf=pf)
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-vf', 'fps=%d,%s' % (FPS, fit_vf),
+    # shortcut: clips longer than 30 s are cut (whole clip is held in memory); stream frames if long clips are ever needed
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-t', '30', '-i', str(path), '-vf', 'fps=%d,%s' % (FPS, fit_vf),
                         '-f', 'rawvideo', '-pix_fmt', pf, '-'], capture_output=True)
     if r.returncode or not r.stdout:
         sys.exit('cannot decode clip %s: %s' % (path, r.stderr.decode(errors='replace')))
@@ -342,7 +345,7 @@ def draw_text_layer(scene, t, frame):
         arr[m == 1] = COL['g']
         img.paste(Image.fromarray(arr), FEED_BOX[:2])
         ys = [e['y'] for e in scene['events'] if e['text'] != '__image__' and not e.get('clear')]
-        band = (FEED_BOX[0], min(ys or [FEED_BOX[3] - 60]) + CONTENT_DY - 15, FEED_BOX[2], FEED_BOX[3])  # dark band under the text
+        band = (FEED_BOX[0], min(ys or [FEED_BOX[3] - 60]) + dy0 - 15, FEED_BOX[2], FEED_BOX[3])  # dark band under the text
         img.paste(Image.blend(img.crop(band), Image.new('RGB', (band[2] - band[0], band[3] - band[1])), 0.82), band[:2])
         draw_cam_readout(d, FEED_BOX, t, scene['offset'], rec_only=False, status=fd['status'], recon=fd['recon'], size=22)
     if framed:
@@ -720,7 +723,7 @@ def view_of(a, z):
     return ((a[0] - z[0]) * sx, (a[1] - z[1]) * sy, (a[2] - z[0]) * sx, (a[3] - z[1]) * sy)
 
 def hook_index(scene, t):
-    # shortcut: clips loop when shorter than the scene, visibly mid pull-back under full_end + 2.4 s; render hook clips at least that long
+    # shortcut: clips loop when shorter than the scene (the following DISK keeps showing the feed); render hook clips at least the hook scene length + 5 s
     return int(round(t * FPS)) % len(scene['hook']['clip'])
 
 def stretch(g):

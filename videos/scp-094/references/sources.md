@@ -29,7 +29,7 @@ they are the only facts the video uses. SCP-1032 was not opened (the addendum gi
 - Note, Dr. Llewelyn-Garcia: growth is a few millimetres a month, not visible day to day; if
   exponential, under 250 years to a kilometre wide; that assumes it does not grow faster, which
   almost no one there assumes. (Direct quote used: "an assumption that almost no one here makes".)
-- The page has no experiment logs or incident reports. The video invents none.
+- The page has no experiment logs or incident reports. The video invents none, except the hook and CAM FEED reconstructions, which are tagged RECONSTRUCTION.
 
 License / credit line:
 "SCP-094" by Unknown author, rewritten by Quikngruvn, from the SCP Wiki.

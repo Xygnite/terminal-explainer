@@ -45,7 +45,7 @@
     ]},
 
     {"seg": 6, "type": "CAM FEED", "page": "SCP-094.doc :: PAGE 03 / ACOUSTIC", "voice_glitch": 1.5,
-     "feed": {"clip": "clips/room.mp4", "cam": "CAM 01 // ROOM 094"}, "events": [
+     "feed": {"clip": "clips/room.mp4", "cam": "CAM 01 // ROOM 094", "reconstruction": true}, "events": [
       {"text": "SOURCE OF SOUNDS :: UNKNOWN", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 46},
       {"text": "SIDE EFFECT :: SOME PERSONS ARE DRAWN TOWARD IT", "col": "amber", "speed": 35, "glitch": 0.6}
     ]},
@@ -71,7 +71,7 @@
     ]},
 
     {"seg": 9, "type": "CAM FEED", "page": "SPECIAL CONTAINMENT PROCEDURES",
-     "feed": {"clip": "clips/top.mp4", "cam": "CAM 02 // ROOM TOP", "status": "TETHER: SECURED"}, "events": [
+     "feed": {"clip": "clips/top.mp4", "cam": "CAM 02 // ROOM TOP", "status": "TETHER: SECURED", "reconstruction": true}, "events": [
       {"text": ">> SECURE TETHER BEFORE STEPPING ONTO THE FLOOR", "col": "white", "bold": true, "speed": 40, "dy": 46},
       {"text": "NO TETHER :: NO ENTRY", "col": "red", "fx": "blink", "beep": "alarm", "glitch": 0.7}
     ]},

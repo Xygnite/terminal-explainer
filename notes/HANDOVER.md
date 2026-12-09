@@ -135,3 +135,5 @@ DONE 2026-12-09 (SCP-094 v2 and the hook / video-panel features)
   scenes for the sounds (room.mp4) and tether (top.mp4). Clips are our own Blender renders
   (clips/build_room094.py). 14 voice lines; voices renamed seg01..13 -> seg02..14, new seg01 only.
 - test_baseline_info.txt: only the scp-094 section was regenerated.
+- Loudness (re-rendered after the final review fixes): -15.6 LUFS integrated, true peak -1.9 dBFS. hook.mp4 is 15 s
+  (hook scene + 5 s) so the DISK after the hook no longer wraps the clip; both CAM FEEDs carry RECONSTRUCTION.

@@ -5,6 +5,9 @@ videos/*/build/
 videos/*/result/
 videos/*/voices/
 *.mp4
+*.mov
+*.webm
+*.mkv
 *.wav
 *.mp3
 *.blend

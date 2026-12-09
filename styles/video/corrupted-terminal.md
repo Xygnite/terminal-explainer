@@ -61,7 +61,7 @@ Borrow the aesthetic only; never the game's own name, logo, icons or art.
 3. DATA PAGE — "FILE <name> :: PAGE nn", field rows, optional corrupted image panel on the right
    (dithered picture, "IMAGE DATA CORRUPTED — nn% RECOVERED"). The picture comes from
    videos/<topic>/images/ ("image": {"src", "label"} in scenes.json) and must be the user's own or
-   generic; without one, the built-in larva silhouette. Never use the game's art.
+   generic; without one, the built-in larva silhouette (only if the topic's rules allow it). Never use the game's art.
    Video panel: a `.mp4/.mov/.webm/.mkv` `src` plays looping footage instead, labelled
    "[LIVE FEED — SIGNAL nn%]", with REC top-left and a timecode bottom-right added automatically.
 4. TABLE — designations / lists; last row corrupted + "[ERROR: CORRUPTED SEGMENT]".
@@ -71,7 +71,8 @@ Borrow the aesthetic only; never the game's own name, logo, icons or art.
 8. ENDING — "> OPEN FILE: ..." → "ACCESS DENIED" → crash glitch → "SIGNAL LOST".
 9. CAM FEED (2-3 per video, for moments where the footage matters more than the text) — CCTV clip fills the
    content window with the same readout; the text sits on a dark band at the bottom (y0 470), 2-3 short lines.
-10. CREDITS — dim, centred: "FAN-MADE", source + license, game © line.
+   Staged or rendered footage showing people or events gets `"reconstruction": true` (RECONSTRUCTION tag), as on hooks.
+10. CREDITS — dim, centred: "FAN-MADE", source + license, optional rights line (from the topic's sources.md).
 
 ## Timing with voice-over
 - One narration line = one scene = one voice file (seg01.wav ...).

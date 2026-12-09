@@ -1,7 +1,7 @@
 """SCP-094 containment room: builds the set from code, saves room094.blend, renders the CCTV clips.
 
 Run headless (Blender 5.2):
-  "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup -P videos/scp-094/clips/build_room094.py -- [clip ...] [--stills DIR]
+  "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python-exit-code 1 -P videos/scp-094/clips/build_room094.py -- [clip ...] [--stills DIR]
 No clip names = all (hook room top door sphere). --stills DIR renders first/middle/last frame PNGs instead of mp4s.
 
 Facts (references/sources.md): 20 m x 20 m room, 3 m steel-framed plexiglass cube with one door in the centre,
@@ -320,7 +320,7 @@ def anim_sphere(coll, n, cam):
         cam.data.keyframe_insert("lens", frame=f)
 
 CLIPS = {  # name: (w, h, seconds, camera loc, target, lens); room/top keep subjects above the CAM FEED text band
-    "hook": (1280, 720, 10, (-9.6, -9.6, 6.4), (-3.6, 0.2, 1.0), 21),
+    "hook": (1280, 720, 15, (-9.6, -9.6, 6.4), (-3.6, 0.2, 1.0), 21),
     "room": (1280, 720, 8, (9.6, 9.6, 6.4), (-1.0, -1.0, -0.8), 18),
     "top": (1280, 720, 8, (0.0, -0.4, 7.9), (0.0, -0.4, 0.0), 12),
     "door": (640, 480, 5, (2.6, -7.2, 2.7), (-0.3, -1.6, 1.9), 30),

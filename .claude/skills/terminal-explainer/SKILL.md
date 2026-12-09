@@ -106,10 +106,11 @@ or wiki images. Put it in `videos/<topic>/images/`.
 Video panel: the same `image` key with a `.mp4/.mov/.webm/.mkv` `src` (`clips/x.mp4`) plays looping footage in the
 panel, with REC and a timecode added automatically. CAM FEED scene: `"feed": {"clip", "cam", "status",
 "reconstruction"}` fills the content window with footage and puts the text on a dark band; use it for 2-3
-moments where the footage matters more than the text. Keys: `references/scenes-json.md`.
+moments where the footage matters more than the text. Staged or rendered footage showing people or events gets
+`"reconstruction": true`, on feeds as on hooks. Keys: `references/scenes-json.md`.
 
 ### Hook
-An optional opener before the DISK intro: a first scene `{"seg": 1, "hook": {"clip": "clips/hook.mp4", "cam": ..., "sub": ..., "status": ..., "reconstruction": true}}`
+An optional opener before the DISK intro: a first scene `{"seg": 1, "type": "HOOK", "hook": {"clip": "clips/hook.mp4", "cam": ..., "sub": ..., "status": ..., "reconstruction": true}}`
 shows full-screen CCTV footage while the first voice line plays, then pulls back onto the terminal. Rule:
 recreate a written event as closely as the text allows. If the sources hold no usable event, invent one from
 the sources' facts and set `"reconstruction": true` (the readout then shows RECONSTRUCTION). The spoken hook
@@ -118,9 +119,9 @@ line stays factual either way. Follow the hook with the DISK scene (it continues
 ### Clips
 Footage is our own or the user's, never game art, wiki images or third-party video. Made in Blender: one
 low-poly grey room per topic, fixed cameras, flat mannequins. Hook 1280x720, panels at most 640x480, 30 fps,
-3-8 s, loopable. Hook clips loop when shorter than the scene, so render them at least the hook's full
-length + 2.4 s (`info` prints the scene length). Build with a bpy script, run headless:
-`"C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b -P videos/<topic>/clips/build_<name>.py`
+3-8 s, loopable. Hook clips loop when shorter than the scene, so render them at least the hook's scene
+length + 5 s (the following DISK keeps showing the feed; `info` prints the scene length). Build with a bpy script, run headless:
+`"C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python-exit-code 1 -P videos/<topic>/clips/build_<name>.py`
 (engine BLENDER_EEVEE). Keep the script and the `.blend` in `videos/<topic>/clips/`; the script is the
 record. The Blender MCP may help when connected, but don't depend on it.
 
