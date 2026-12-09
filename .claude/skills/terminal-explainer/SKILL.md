@@ -1,6 +1,6 @@
 ---
 name: terminal-explainer
-description: Make "Corrupted Terminal" lore explainer videos in this video-ai project, from source notes to a finished voiced MP4. Use this whenever the user wants a new video topic, wants to write or change narration, scenes or on-screen text, generate, redo or tune the AI voice-over (Chatterbox, reference clip, glitches, stutter, effects), render or re-render a video, fix something in a render (no voice, clicks too loud, timing, fonts, loudness), or asks how the video pipeline works, even if they don't name the pipeline or the scripts.
+description: Make "Corrupted Terminal" explainer videos about any written source (game lore, SCP files, ...) in this video-ai project, from source notes to a finished voiced MP4. Use this whenever the user wants a new video topic, wants to write or change narration, scenes or on-screen text, generate, redo or tune the AI voice-over (Chatterbox, reference clip, glitches, stutter, effects), render or re-render a video, fix something in a render (no voice, clicks too loud, timing, fonts, loudness), or asks how the video pipeline works, even if they don't name the pipeline or the scripts.
 ---
 
 # Corrupted Terminal explainer videos
@@ -32,7 +32,9 @@ pillow and librosa, so the renderer uses it too. Topics can be named by part of 
 
 ### 1. New topic
 Copy `videos\_template` to `videos\<topic>`. Put source captures in `references\` and fill in
-`references\sources.md` (links, license, credit line). Plain HTTP fetching of the wiki is blocked,
+`references\sources.md` (links, license, credit line), then add a `## Topic rules` section there:
+the license and credit line, what to leave out (mechanics, invented events, ...), anything the user ruled
+for this topic. Read that section before writing narration and keep it current. Plain HTTP fetching of the wiki is blocked,
 but the pages the user names load normally in the built-in browser pane: open each with
 `preview_start {url}` / `navigate` and read it with `get_page_text` (this is how `videos/mass` was
 sourced, 2026-12-08). Write your own summary of each page into `sources.md`; that file is then the
@@ -43,13 +45,8 @@ ask the user to capture it as PDF/text instead.
 One line = one scene = one voice file, 8-20 s spoken (roughly 25-60 words). Rules, with reasons:
 - Facts only from `references/`; unknowns become "data unavailable", never invented. The videos are
   lore explainers and fans will check them.
-- Lore only, no game mechanics (the user's rule, 2026-12-08). Leave out speeds, damage and health
-  numbers, attack phases, Hard/Endless mode changes, debug stats, player tips, and developer comments
-  about game design ("built to make you panic"). Wiki "Behavior", "Speed", "Damage", "Tips" sections
-  are mechanics; "Lore", "Origin", "Present" are what to use. In-story events count as lore (the Mother
-  warns of a beast, the Mass splits into the Face).
-- Paraphrase; at most one short direct quote per source document (the wiki is CC BY-SA, the game
-  text is someone else's).
+- Follow the topic's `## Topic rules` in `references/sources.md` (scope, license, what to leave out).
+- Paraphrase; at most one short direct quote per source document.
 - Spell codes as they should be spoken ("lambda zero three three one", "U zero one", "Day two hundred
   sixteen"): the TTS reads text literally.
 - No em dashes or brackets; commas and full stops make the pauses.
@@ -103,9 +100,29 @@ topic's real source documents; the label is our own invention, keep it in the to
 
 Image panel: `"image": {"src": "images/hatch.png", "label": "ACCESS HATCH 07-A"}` shows any picture
 from the topic folder, converted to the panel's dithered look in the theme colour (any size or colour works; high
-contrast shapes read best). Without `src` it shows the built-in larva silhouette, so only use that
-for grub/larva topics. The picture must be the user's own or generic: never game art, screenshots
+contrast shapes read best). Without `src` it shows the built-in larva silhouette (only if the topic's rules allow it). The picture must be the user's own or generic: never game art, screenshots
 or wiki images. Put it in `videos/<topic>/images/`.
+
+Video panel: the same `image` key with a `.mp4/.mov/.webm/.mkv` `src` (`clips/x.mp4`) plays looping footage in the
+panel, with REC and a timecode added automatically. CAM FEED scene: `"feed": {"clip", "cam", "status",
+"reconstruction"}` fills the content window with footage and puts the text on a dark band; use it for 2-3
+moments where the footage matters more than the text. Keys: `references/scenes-json.md`.
+
+### Hook
+An optional opener before the DISK intro: a first scene `{"seg": 1, "hook": {"clip": "clips/hook.mp4", "cam": ..., "sub": ..., "status": ..., "reconstruction": true}}`
+shows full-screen CCTV footage while the first voice line plays, then pulls back onto the terminal. Rule:
+recreate a written event as closely as the text allows. If the sources hold no usable event, invent one from
+the sources' facts and set `"reconstruction": true` (the readout then shows RECONSTRUCTION). The spoken hook
+line stays factual either way. Follow the hook with the DISK scene (it continues from the hook by itself).
+
+### Clips
+Footage is our own or the user's, never game art, wiki images or third-party video. Made in Blender: one
+low-poly grey room per topic, fixed cameras, flat mannequins. Hook 1280x720, panels at most 640x480, 30 fps,
+3-8 s, loopable. Hook clips loop when shorter than the scene, so render them at least the hook's full
+length + 2.4 s (`info` prints the scene length). Build with a bpy script, run headless:
+`"C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b -P videos/<topic>/clips/build_<name>.py`
+(engine BLENDER_EEVEE). Keep the script and the `.blend` in `videos/<topic>/clips/`; the script is the
+record. The Blender MCP may help when connected, but don't depend on it.
 
 ### 5. Render
 ```
@@ -131,8 +148,8 @@ You can't watch or listen, so check what can be measured and say plainly what yo
 - Send the MP4 with SendUserFile; files over 30 MB only reach the desktop app, so tell the user that.
 
 ## Content and legal rules
-- Fan-made: end on the credits card (source + CC BY-SA 4.0 + game © line from `sources.md`).
-- No game art or wiki images on screen; the image panel is a generic dithered silhouette.
+- Fan-made: end on the credits card (source, license and credit line from `sources.md`'s Topic rules).
+- No game art, wiki images or third-party footage on screen.
 - Don't use a voice clip the user doesn't have rights to.
 
 ## Environment notes (Windows)

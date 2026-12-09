@@ -35,3 +35,9 @@ License / credit line:
 "SCP-094" by Unknown author, rewritten by Quikngruvn, from the SCP Wiki.
 Source: https://scpwiki.com/scp-094. Licensed under CC BY-SA 3.0. This video is a derivative work
 and is likewise CC BY-SA 3.0. Put this in the video description.
+
+## Topic rules
+- Source text is CC BY-SA 3.0: credit line above on the credits card and in the description; the video is likewise CC BY-SA 3.0.
+- Paraphrase; at most one short quote.
+- No invented events, except a hook tagged `"reconstruction": true`. The spoken hook line stays factual.
+- No SCP Foundation logos or wiki images on screen.

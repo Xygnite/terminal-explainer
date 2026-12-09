@@ -44,6 +44,11 @@ Borrow the aesthetic only; never the game's own name, logo, icons or art.
 - Scene changes: 0.25s static burst out and in.
 
 ## Scene types (reusable)
+-1. HOOK (optional opener, voiced) — full-screen grey CCTV footage (our own Blender clip) with a camera
+   readout: blinking REC top-right, camera name + sub-line top-left, redacted date + running timecode,
+   optional red status box. It pulls back twice (onto the terminal window, then the console) into the DISK.
+   RECONSTRUCTION rule: a hook that recreates an event the text describes needs no tag; an invented one
+   shows a red RECONSTRUCTION tag under REC. The voiced hook line stays factual.
 0. DISK (intro, unvoiced) — first-person: a gloved hand brings a generic 3.5" floppy up (camera tilts up
    with it) and pushes it into a console drive, LED
    red→green, zoom into the dark screen, CRT power-on line, "NEW DISK DETECTED. LOADING.." dialog with
@@ -57,12 +62,16 @@ Borrow the aesthetic only; never the game's own name, logo, icons or art.
    (dithered picture, "IMAGE DATA CORRUPTED — nn% RECOVERED"). The picture comes from
    videos/<topic>/images/ ("image": {"src", "label"} in scenes.json) and must be the user's own or
    generic; without one, the built-in larva silhouette. Never use the game's art.
+   Video panel: a `.mp4/.mov/.webm/.mkv` `src` plays looping footage instead, labelled
+   "[LIVE FEED — SIGNAL nn%]", with REC top-left and a timecode bottom-right added automatically.
 4. TABLE — designations / lists; last row corrupted + "[ERROR: CORRUPTED SEGMENT]".
 5. DIRECTIVE — amber header ">> STANDING ORDER // ...", rules, red blinking consequence.
 6. FRAGMENT — scanned note; one short amber quote (under ~15 words), then "> ANALYSIS:" in our own words.
 7. LOG ENTRY — "DETAINMENT RECORD — DAY nnn" header + 3-5 short summary lines (for long record sets).
 8. ENDING — "> OPEN FILE: ..." → "ACCESS DENIED" → crash glitch → "SIGNAL LOST".
-9. CREDITS — dim, centred: "FAN-MADE", source + license, game © line.
+9. CAM FEED (2-3 per video, for moments where the footage matters more than the text) — CCTV clip fills the
+   content window with the same readout; the text sits on a dark band at the bottom (y0 470), 2-3 short lines.
+10. CREDITS — dim, centred: "FAN-MADE", source + license, game © line.
 
 ## Timing with voice-over
 - One narration line = one scene = one voice file (seg01.wav ...).

@@ -105,3 +105,13 @@ Game: White Knuckle © Dark Machine Games / DreadXP.
 Credit line for video descriptions:
   Source: White Knuckle Wiki (whiteknuckle.miraheze.org), pages Periphery, Delta Periphery,
   Lambda Periphery, Rho Periphery. CC BY-SA 4.0.
+
+## Topic rules
+- Lore only, no game mechanics (user's rule, 2026-12-08). Leave out speeds, damage and health numbers,
+  attack phases, Hard/Endless mode changes, debug stats, player tips, and developer comments about game
+  design. Wiki "Behavior", "Speed", "Damage", "Tips" sections are mechanics; "Lore", "Origin", "Present"
+  are what to use. In-story events count as lore.
+- Wiki text is CC BY-SA 4.0, the game text is someone else's: paraphrase, at most one short quote per source.
+- Credits card: source + CC BY-SA 4.0 + "White Knuckle © Dark Machine Games / DreadXP" (credit line above).
+- No game art or wiki images on screen.
+- The built-in larva panel is for grub topics only; use `image.src` with our own picture or footage otherwise.
