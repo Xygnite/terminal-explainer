@@ -342,7 +342,7 @@ def draw_text_layer(scene, t, frame):
         arr[m == 1] = COL['g']
         img.paste(Image.fromarray(arr), FEED_BOX[:2])
         ys = [e['y'] for e in scene['events'] if e['text'] != '__image__' and not e.get('clear')]
-        band = (FEED_BOX[0], min(ys + [FEED_BOX[3] - 60]) + CONTENT_DY - 15, FEED_BOX[2], FEED_BOX[3])  # dark band under the text
+        band = (FEED_BOX[0], min(ys or [FEED_BOX[3] - 60]) + CONTENT_DY - 15, FEED_BOX[2], FEED_BOX[3])  # dark band under the text
         img.paste(Image.blend(img.crop(band), Image.new('RGB', (band[2] - band[0], band[3] - band[1])), 0.82), band[:2])
         draw_cam_readout(d, FEED_BOX, t, scene['offset'], rec_only=False, status=fd['status'], recon=fd['recon'], size=22)
     if framed:

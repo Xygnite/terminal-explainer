@@ -209,6 +209,8 @@ def test_feed_band_follows_y0():
         top = 400 + R.CONTENT_DY - 15
         mean = lambda y: np.asarray(a)[y:y + 10, 100:1180].mean()
         assert mean(top - 12) > 1.5 * mean(top + 2), (mean(top - 12), mean(top + 2))  # band darker than footage just above
+        txt = np.asarray(a)[450:478, 100:1180].mean()  # the typed text row (y0 400 + CONTENT_DY)
+        assert top < 450 and txt < 0.6 * mean(top - 12), (txt, mean(top - 12))  # text row lies inside the dark band
 
 def test_feed_recon_tag():
     with tempfile.TemporaryDirectory() as tmp:
