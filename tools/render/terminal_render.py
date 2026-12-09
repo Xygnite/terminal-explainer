@@ -124,7 +124,7 @@ def load_scenes(topic):
         items = [ev(**{**e, 'text': progress if e['text'] == '__progress__' else e['text']})
                  for e in sc.get('events', []) if not e.get('clear')]
         clears = [ev(**e) for e in sc.get('events', []) if e.get('clear')]
-        t0, y0, dy = sc.get('t0', 0.3), sc.get('y0', 110), sc.get('dy', 42)
+        t0, y0, dy = sc.get('t0', 0.3), sc.get('y0', 470 if 'feed' in sc else 110), sc.get('dy', 42)
         e = stack(t0, y0, items, dy)
         s = dict(name='s%d' % i, type=sc.get('type', ''), page=sc.get('page', ''), hdr=cfg['header'],
                  window=sc.get('window', sc.get('page', '').split(' :: ')[0]),
@@ -155,6 +155,16 @@ def load_scenes(topic):
             s['window'] = s['hook']['window']  # chrome() title of the content window
             S.append(s)
             continue
+        if 'feed' in sc:  # text scene over CCTV footage filling the window
+            fd = sc['feed']
+            src = topic / fd.get('clip', '')
+            if 'clip' not in fd or not src.exists():
+                sys.exit('%s: feed clip not found: %s' % (s['name'], src))
+            g = stretch(load_clip(src, FW, FH, 'cover'))
+            s.update(feed=dict(masks=np.stack([dither(Image.fromarray(f), 3 + i)[:FH, :FW] for i, f in enumerate(g)]),
+                               cam=fd.get('cam', ''), status=fd.get('status', ''), recon=bool(fd.get('reconstruction'))))
+            if 'window' not in sc:
+                s['window'] = s['feed']['cam']
         vlen = load_voice(topic, sc, s, post)
         if vlen:
             # fit typing to the voice: finish by 85% of the line, slow down at most 1.6x
@@ -325,6 +335,15 @@ def draw_text_layer(scene, t, frame):
     if THEME['pixel']:
         d.fontmode = '1'
     dy0 = CONTENT_DY if framed else 0
+    fd = scene.get('feed')
+    if fd and not cleared:
+        m = fd['masks'][int(t * FPS) % len(fd['masks'])]
+        arr = np.zeros(m.shape + (3,), np.uint8)
+        arr[m == 1] = COL['g']
+        img.paste(Image.fromarray(arr), FEED_BOX[:2])
+        band = (FEED_BOX[0], 455 + CONTENT_DY - 10, FEED_BOX[2], FEED_BOX[3])  # dark band under the text
+        img.paste(Image.blend(img.crop(band), Image.new('RGB', (band[2] - band[0], band[3] - band[1])), 0.7), band[:2])
+        draw_cam_readout(d, FEED_BOX, t, scene['offset'], rec_only=False, status=fd['status'], recon=fd['recon'])
     if framed:
         f = font(22, True)
         c = '[T+%05.1f]' % (t + scene['offset'])
@@ -400,8 +419,16 @@ def cam_clock(t, offset):
     sec = 14 * 3600 + 2 * 60 + 17 + int(offset + t)
     return int(t) % 2 == 0, '%02d:%02d:%02d' % (sec // 3600 % 24, sec // 60 % 60, sec % 60)
 
-def draw_cam_readout(d, box, t, offset, rec_only=True):
-    """CCTV readout inside box: blinking REC top-left, timecode bottom-right. (rec_only=False: status box, added later.)"""
+def red_tag(d, right, y, h, s, pad, fill, **k):
+    """Red-framed tag ending at x=right: status (fill True) or RECONSTRUCTION (red text; fill = plate colour or None)."""
+    fs = font(20, True)
+    w = fs.getlength(s)
+    d.rectangle([right - pad - w, y, right, y + h], fill=(170, 22, 22) if fill is True else fill, outline=(230, 40, 40), width=2)
+    d.text((right - pad / 2 - w, y + (h - 24) // 2), s, font=fs, fill=(255, 255, 255) if fill is True else (230, 40, 40), **k)
+
+def draw_cam_readout(d, box, t, offset, rec_only=True, status='', recon=False):
+    """CCTV readout inside box: blinking REC top-left, timecode bottom-right.
+    rec_only=False adds the red status box top-right and, when recon, the RECONSTRUCTION tag under it."""
     f, red, dark = font(18, True), (230, 40, 40), (0, 0, 0)
     def txt(x, y, s, col):  # 1-px dark outline so it reads on bright footage
         d.rectangle([x - 4, y - 2, x + f.getlength(s) + 4, y + 22], fill=dark)  # plate: the outline alone drowns on bright footage
@@ -414,6 +441,12 @@ def draw_cam_readout(d, box, t, offset, rec_only=True):
         d.ellipse([x0 + 8, y0 + 10, x0 + 20, y0 + 22], fill=red, outline=dark)
         txt(x0 + 26, y0 + 5, 'REC', red)
     txt(x1 - 8 - f.getlength(tc), y1 - 26, tc, COL['white'])
+    if not rec_only:
+        y = y0 + 8
+        if status:
+            red_tag(d, x1 - 10, y, 36, status, 24, True); y += 44
+        if recon:
+            red_tag(d, x1 - 10, y, 32, 'RECONSTRUCTION', 12, dark, stroke_width=2, stroke_fill=dark)
 
 def draw_image(img, e, t, rng):
     p = THEME['pixel'] or 1
@@ -672,6 +705,8 @@ def draw_desktop(scene, t):
 # seconds: full-screen footage for min_full (or until the voice ends + tail), then two pull-backs
 HOOK = dict(min_full=4.0, tail=0.6, pull1=1.2, pull2=1.2)
 HOOK_WIN = (37, 143, W - 37, H - 65)  # the terminal's content window, inside chrome()'s borders
+FEED_BOX = HOOK_WIN  # CAM FEED scenes fill the same window
+FW, FH = FEED_BOX[2] - FEED_BOX[0], FEED_BOX[3] - FEED_BOX[1]
 _cy, _hh = (HOOK_WIN[1] + HOOK_WIN[3]) / 2, (HOOK_WIN[2] - HOOK_WIN[0]) * 9 / 32
 HOOK_COVER = (HOOK_WIN[0], _cy - _hh, HOOK_WIN[2], _cy + _hh)  # the 16:9 frame cover-fitted to the window
 
@@ -687,12 +722,15 @@ def hook_index(scene, t):
     # shortcut: clips loop when shorter than the scene, visibly mid pull-back under full_end + 2.4 s; render hook clips at least that long
     return int(round(t * FPS)) % len(scene['hook']['clip'])
 
+def stretch(g):
+    """Grey frame stack with its 1/99 percentiles stretched to 0..255 once per clip (dark Blender renders)."""
+    lo, hi = np.percentile(g[:, ::4, ::4], (1, 99))
+    return np.clip((np.arange(256) - lo) * 255 / max(hi - lo, 1), 0, 255).astype(np.uint8)[g]  # as a lookup table
+
 def hook_feed(colour):
     """Colour stack -> grey frames cover-fitted to the terminal window, contrast-stretched once per clip (as panels)."""
     x0, y0, x1, y1 = HOOK_WIN
-    g = np.stack([np.asarray(ImageOps.fit(Image.fromarray(f).convert('L'), (x1 - x0, y1 - y0))) for f in colour])
-    lo, hi = np.percentile(g[:, ::4, ::4], (1, 99))
-    return np.clip((np.arange(256) - lo) * 255 / max(hi - lo, 1), 0, 255).astype(np.uint8)[g]  # stretch as a lookup table
+    return stretch(np.stack([np.asarray(ImageOps.fit(Image.fromarray(f).convert('L'), (x1 - x0, y1 - y0))) for f in colour]))
 
 def draw_readout(d, hk, t, offset):
     """Full-screen CCTV readout: camera + sub-line, blinking REC, RECONSTRUCTION tag, redacted date + timecode, status."""
@@ -706,14 +744,10 @@ def draw_readout(d, hk, t, offset):
         d.ellipse([x - 30, 36, x - 10, 56], fill=red, outline=(0, 0, 0), width=2)
         d.text((x, 30), 'REC', font=f, fill=red, **k)
     if hk['recon']:
-        w = fs.getlength('RECONSTRUCTION')
-        d.rectangle([W - 52 - w, 72, W - 40, 104], outline=red, width=2)
-        d.text((W - 46 - w, 76), 'RECONSTRUCTION', font=fs, fill=red, **k)
+        red_tag(d, W - 40, 72, 32, 'RECONSTRUCTION', 12, None, **k)
     d.text((40, H - 64), '█/█/20█  ' + tc, font=f, fill=wh, **k)
     if hk['status']:
-        w = fs.getlength(hk['status'])
-        d.rectangle([W - 64 - w, H - 72, W - 40, H - 36], fill=(170, 22, 22), outline=red, width=2)
-        d.text((W - 52 - w, H - 66), hk['status'], font=fs, fill=wh)
+        red_tag(d, W - 40, H - 72, 36, hk['status'], 24, True)
 
 def cam_look(scene, t):
     """The footage at t as a security camera: colour 30% desaturated, slightly soft, readout on top."""

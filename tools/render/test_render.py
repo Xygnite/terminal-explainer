@@ -182,6 +182,33 @@ def test_hook_missing_clip_exits():
 
 DISK_SC = {'type': 'DISK', 'disk': {'label': 'SCP-094', 'files': ['A.TXT', 'B.TXT'], 'open': 1}}
 
+def feed_scenes(tmp, recon=False):
+    sc = {'type': 'FEED', 'page': 'P :: 1', 'seg': 1, 'events': [{'text': 'THE ROOM WAS EMPTY', 'size': 28}],
+          'feed': {'clip': 'clips/f.mp4', 'cam': 'CAM 07 // DOCK', 'status': 'TETHER: 2.1 M LEFT', 'reconstruction': recon}}
+    t = make_topic(tmp, {'header': ['T', 'T'], 'theme': 'amber', 'voice_style': 'terminal-archivist', 'scenes': [sc]}, {'f.mp4': (640, 360, 3)})
+    return hook_scenes(t)[0]
+
+def test_feed_fills_window():
+    with tempfile.TemporaryDirectory() as tmp:
+        s = feed_scenes(tmp)
+        f = R.frame_at(s, 1.0, 0); x0, y0, x1, y1 = R.FEED_BOX
+        assert f[y0 + 20:y0 + 200, x0 + 20:x1 - 20].std() > 15
+        assert s['window'] == 'CAM 07 // DOCK' and s['feed']['masks'].shape[1:] == (y1 - y0, x1 - x0)
+
+def test_feed_text_on_band():
+    with tempfile.TemporaryDirectory() as tmp:
+        s = feed_scenes(tmp)
+        f = R.frame_at(s, 2.5, 0)
+        row = f[470 + R.CONTENT_DY:470 + R.CONTENT_DY + 30, 100:1180].astype(int)
+        assert (row.max(axis=2) > 150).sum() > 200  # typed text lit on the dark band
+
+def test_feed_recon_tag():
+    with tempfile.TemporaryDirectory() as tmp:
+        x0, y0, x1, y1 = R.FEED_BOX
+        red = lambda recon: (lambda a: int(((a[..., 0] > 200) & (a[..., 1] < 110)).sum()))(
+            np.asarray(R.draw_text_layer(feed_scenes(tmp, recon), 2.0, 60).convert('RGB'))[y0:y0 + 120, x1 - 420:x1].astype(int))
+        assert red(True) > red(False) > 0  # status box always, RECONSTRUCTION outline when set
+
 def test_disk_after_hook_not_black():
     with tempfile.TemporaryDirectory() as tmp:
         h, d = hook_scenes(hook_fixture(tmp, extra=[DISK_SC]))
