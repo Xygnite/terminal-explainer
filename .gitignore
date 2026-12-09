@@ -4,7 +4,6 @@ tools/tts/models/
 videos/*/build/
 videos/*/result/
 videos/*/voices/
-videos/*/clips/
 *.mp4
 *.wav
 *.mp3

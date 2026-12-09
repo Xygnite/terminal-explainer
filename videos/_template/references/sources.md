@@ -8,4 +8,4 @@ License / credit line:
 - License and credit line: (as above)
 - Leave out: <mechanics, invented events, ...>
 - Other rules for this topic: <...>
-- Clips go in `clips/` (git-ignored: create the folder) with their Blender build script; see the skill's Clips section.
+- Clips go in `clips/` (rendered clips and `.blend` files are git-ignored; the Blender build script is tracked); see the skill's Clips section.
