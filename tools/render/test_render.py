@@ -191,6 +191,14 @@ def test_disk_after_hook_not_black():
         last = R.frame_at(h, tl, round((h['offset'] + tl) * 30)).astype(int)
         first = R.frame_at(d, 0, round(d['offset'] * 30)).astype(int)
         assert np.abs(last - first).mean() < 12, np.abs(last - first).mean()
+        # the zoom's last frame cuts to the desktop without a jump; full-screen dither + grain differ ~21 per frame
+        # anyway, so compare 8x block averages, and the raw cut against the frame pair before it
+        on = R.DISK['on']
+        f0, f1, f2 = (R.frame_at(d, tt, round((d['offset'] + tt) * 30)) for tt in (on - 2 / 30, on - 1 / 30, on))
+        blk = lambda a: np.asarray(R.Image.fromarray(a).reduce(8)).astype(int)
+        assert np.abs(blk(f1) - blk(f2)).mean() < 15, np.abs(blk(f1) - blk(f2)).mean()
+        raw = lambda a, b: np.abs(a.astype(int) - b).mean()
+        assert raw(f1, f2) < 1.1 * raw(f0, f1), (raw(f1, f2), raw(f0, f1))
 
 def test_disk_without_hook_unchanged():
     with tempfile.TemporaryDirectory() as tmp:

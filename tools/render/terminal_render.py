@@ -603,8 +603,8 @@ def draw_desktop(scene, t):
     """The terminal OS after power-on: mount dialogs, disk icon, file window."""
     T, dk = DISK, scene['disk']
     img = Image.new('RGB', (W, H), (0, 0, 0))
-    if 'after' in dk:  # dialogs open over the dimmed live feed
-        img = Image.blend(img, hook_terminal(dk['after'], dk['after']['dur'] + t), 0.35)
+    if 'after' in dk:  # dialogs open over the live feed, dimming to 35% just after the zoom lands
+        img = Image.blend(img, hook_terminal(dk['after'], dk['after']['dur'] + t), 1 - 0.65 * smooth((t - T['on']) / 0.3))
     draw_topbar(img, scene['hdr'])
     d = ImageDraw.Draw(img); d.fontmode = '1'
     f = font(22, True)
@@ -807,6 +807,8 @@ def post(img, scene, t, frame):
         return cam_post(np.asarray(img).astype(np.float32), t, frame, 6 + 60 * flick)
     if 'disk' in scene and t < DISK['on']:  # hardware view
         return cam_post(np.asarray(img).astype(np.float32), t, frame, fade=0 if 'after' in scene['disk'] else 0.5)
+    if 'disk' in scene and 'after' in scene['disk'] and t < DISK['on'] + 0.3:  # the camera's vignette fades as the zoom lands
+        return (crt_post(img, scene, t, frame) * VIG ** (1 - smooth((t - DISK['on']) / 0.3))).astype(np.uint8)
     return crt_post(img, scene, t, frame)
 
 def crt_post(img, scene, t, frame):
