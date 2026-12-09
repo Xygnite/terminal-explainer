@@ -341,9 +341,10 @@ def draw_text_layer(scene, t, frame):
         arr = np.zeros(m.shape + (3,), np.uint8)
         arr[m == 1] = COL['g']
         img.paste(Image.fromarray(arr), FEED_BOX[:2])
-        band = (FEED_BOX[0], 455 + CONTENT_DY - 10, FEED_BOX[2], FEED_BOX[3])  # dark band under the text
-        img.paste(Image.blend(img.crop(band), Image.new('RGB', (band[2] - band[0], band[3] - band[1])), 0.7), band[:2])
-        draw_cam_readout(d, FEED_BOX, t, scene['offset'], rec_only=False, status=fd['status'], recon=fd['recon'])
+        ys = [e['y'] for e in scene['events'] if e['text'] != '__image__' and not e.get('clear')]
+        band = (FEED_BOX[0], min(ys + [FEED_BOX[3] - 60]) + CONTENT_DY - 15, FEED_BOX[2], FEED_BOX[3])  # dark band under the text
+        img.paste(Image.blend(img.crop(band), Image.new('RGB', (band[2] - band[0], band[3] - band[1])), 0.82), band[:2])
+        draw_cam_readout(d, FEED_BOX, t, scene['offset'], rec_only=False, status=fd['status'], recon=fd['recon'], size=22)
     if framed:
         f = font(22, True)
         c = '[T+%05.1f]' % (t + scene['offset'])
@@ -398,7 +399,7 @@ def draw_text_layer(scene, t, frame):
             if age < 0.6:
                 x += int(rng.integers(-14, 14))
         y = e['y'] + (0 if e.get('clear') else dy0)
-        d.text((x, y), txt, font=fnt, fill=col)
+        d.text((x, y), txt, font=fnt, fill=col, **(dict(stroke_width=1, stroke_fill=(0, 0, 0)) if fd else {}))
         if typing and e['speed']:
             cx = x + fnt.getlength(txt)
             d.rectangle([cx + 2, y + 4, cx + e['size'] * 0.58, y + e['size'] + 2], fill=col)
@@ -426,12 +427,12 @@ def red_tag(d, right, y, h, s, pad, fill, **k):
     d.rectangle([right - pad - w, y, right, y + h], fill=(170, 22, 22) if fill is True else fill, outline=(230, 40, 40), width=2)
     d.text((right - pad / 2 - w, y + (h - 24) // 2), s, font=fs, fill=(255, 255, 255) if fill is True else (230, 40, 40), **k)
 
-def draw_cam_readout(d, box, t, offset, rec_only=True, status='', recon=False):
+def draw_cam_readout(d, box, t, offset, rec_only=True, status='', recon=False, size=18):
     """CCTV readout inside box: blinking REC top-left, timecode bottom-right.
     rec_only=False adds the red status box top-right and, when recon, the RECONSTRUCTION tag under it."""
-    f, red, dark = font(18, True), (230, 40, 40), (0, 0, 0)
+    f, red, dark = font(size, True), (230, 40, 40), (0, 0, 0)
     def txt(x, y, s, col):  # 1-px dark outline so it reads on bright footage
-        d.rectangle([x - 4, y - 2, x + f.getlength(s) + 4, y + 22], fill=dark)  # plate: the outline alone drowns on bright footage
+        d.rectangle([x - 4, y - 2, x + f.getlength(s) + 4, y + size + 4], fill=dark)  # plate: the outline alone drowns on bright footage
         for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
             d.text((x + dx, y + dy), s, font=f, fill=dark)
         d.text((x, y), s, font=f, fill=col)
@@ -440,7 +441,7 @@ def draw_cam_readout(d, box, t, offset, rec_only=True, status='', recon=False):
     if rec:
         d.ellipse([x0 + 8, y0 + 10, x0 + 20, y0 + 22], fill=red, outline=dark)
         txt(x0 + 26, y0 + 5, 'REC', red)
-    txt(x1 - 8 - f.getlength(tc), y1 - 26, tc, COL['white'])
+    txt(x1 - 8 - f.getlength(tc), y1 - size - 8, tc, COL['white'])
     if not rec_only:
         y = y0 + 8
         if status:

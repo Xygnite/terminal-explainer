@@ -182,8 +182,8 @@ def test_hook_missing_clip_exits():
 
 DISK_SC = {'type': 'DISK', 'disk': {'label': 'SCP-094', 'files': ['A.TXT', 'B.TXT'], 'open': 1}}
 
-def feed_scenes(tmp, recon=False):
-    sc = {'type': 'FEED', 'page': 'P :: 1', 'seg': 1, 'events': [{'text': 'THE ROOM WAS EMPTY', 'size': 28}],
+def feed_scenes(tmp, recon=False, y0=None):
+    sc = {'type': 'FEED', 'page': 'P :: 1', 'seg': 1, 'events': [{'text': 'THE ROOM WAS EMPTY', 'size': 28}], **({'y0': y0} if y0 else {}),
           'feed': {'clip': 'clips/f.mp4', 'cam': 'CAM 07 // DOCK', 'status': 'TETHER: 2.1 M LEFT', 'reconstruction': recon}}
     t = make_topic(tmp, {'header': ['T', 'T'], 'theme': 'amber', 'voice_style': 'terminal-archivist', 'scenes': [sc]}, {'f.mp4': (640, 360, 3)})
     return hook_scenes(t)[0]
@@ -201,6 +201,14 @@ def test_feed_text_on_band():
         f = R.frame_at(s, 2.5, 0)
         row = f[470 + R.CONTENT_DY:470 + R.CONTENT_DY + 30, 100:1180].astype(int)
         assert (row.max(axis=2) > 150).sum() > 200  # typed text lit on the dark band
+
+def test_feed_band_follows_y0():
+    with tempfile.TemporaryDirectory() as tmp:
+        s = feed_scenes(tmp, y0=400)
+        a = R.draw_text_layer(s, 1.0, 30).convert('L')
+        top = 400 + R.CONTENT_DY - 15
+        mean = lambda y: np.asarray(a)[y:y + 10, 100:1180].mean()
+        assert mean(top - 12) > 1.5 * mean(top + 2), (mean(top - 12), mean(top + 2))  # band darker than footage just above
 
 def test_feed_recon_tag():
     with tempfile.TemporaryDirectory() as tmp:
