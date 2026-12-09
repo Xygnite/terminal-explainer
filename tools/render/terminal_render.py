@@ -134,6 +134,8 @@ def load_scenes(topic):
             dk = sc['disk']
             s.update(disk=dict(label=dk.get('label', 'ARCHIVE'), files=dk.get('files', []),
                                open=dk.get('open', 0), tl=DISK), events=[], dur=DISK['end'], fade_in=True)
+            if S and 'hook' in S[-1]:  # continue from the hook's console view: no tilt, the terminal already on
+                s['disk']['after'] = S[-1]
             S.append(s)
             continue
         if 'hook' in sc:  # opener: full-screen camera footage, pulled back onto the terminal and the console
@@ -535,11 +537,14 @@ def draw_hardware(scene, t):
     ay += 700 * smooth((t - T['ins1'] - 0.15) / 0.7)
     if ay < HC + 40:
         draw_hand(d, x + 200, ay)
-    cy = int(TILT * (1 - smooth((t - T['reach'] + 0.3) / 0.9)))  # tilt up to the console
+    hk = scene['disk'].get('after')
+    cy = 0 if hk else int(TILT * (1 - smooth((t - T['reach'] + 0.3) / 0.9)))  # tilt up to the console
     img = img.crop((0, cy, W, cy + H))
     p = 3  # chunkier than the OS text: a low-res "camera"
     img = img.resize((W // p, H // p), Image.BOX).resize((W, H), Image.NEAREST)
     z = smooth((t - DISK['zoom0']) / (DISK['on'] - DISK['zoom0']))
+    if hk:  # the monitor keeps showing the hook's terminal, its footage still playing
+        return on_monitor(img, monitor_feed(hk, hk['dur'] + t), lerp_box((0, 0, W, H), SCREEN, z))
     if z > 0:
         box = tuple(a + (b - a) * z for a, b in zip((0, 0, W, H), SCREEN))
         img = img.resize((W, H), Image.NEAREST, box=box)
@@ -598,6 +603,8 @@ def draw_desktop(scene, t):
     """The terminal OS after power-on: mount dialogs, disk icon, file window."""
     T, dk = DISK, scene['disk']
     img = Image.new('RGB', (W, H), (0, 0, 0))
+    if 'after' in dk:  # dialogs open over the dimmed live feed
+        img = Image.blend(img, hook_terminal(dk['after'], dk['after']['dur'] + t), 0.35)
     draw_topbar(img, scene['hdr'])
     d = ImageDraw.Draw(img); d.fontmode = '1'
     f = font(22, True)
@@ -730,14 +737,24 @@ def hook_terminal(scene, t):
     p = THEME['pixel'] or 1
     return img.resize((W // p, H // p), Image.NEAREST).resize((W, H), Image.NEAREST) if p > 1 else img
 
+def monitor_feed(scene, t):
+    """hook_terminal as a screen filmed by the camera: it already has its CRT look
+    (fading the CRT in over the whole frame ghosted: barrel-distorted and straight copies overlap)."""
+    return Image.fromarray(crt_post(hook_terminal(scene, t), scene, t, int(round((scene['offset'] + t) * FPS))))
+
+def on_monitor(hw, screen, z):
+    """The pixelated console view hw seen through box z, with screen pasted sharp on the monitor."""
+    hw = hw.resize((W, H), Image.NEAREST, box=z)
+    s = tuple(round(v) for v in view_of(SCREEN, z))
+    hw.paste(screen.resize((s[2] - s[0], s[3] - s[1]), Image.BILINEAR), s[:2])
+    return hw
+
 def draw_hook(scene, t):
     hk = scene['hook']
     u = (t - hk['full_end']) / hk['pull1']
     if u < 0:
         return cam_look(scene, t)
-    # the terminal is a screen filmed by the camera: it already has its CRT look
-    # (fading the CRT in over the whole frame ghosted: barrel-distorted and straight copies overlap)
-    img = Image.fromarray(crt_post(hook_terminal(scene, t), scene, t, int(round((scene['offset'] + t) * FPS))))
+    img = monitor_feed(scene, t)
     if u < 1:  # pull-back 1: the camera frame shrinks into the terminal's window, turning amber as it lands
         u = smooth(u)
         c = tuple(round(v) for v in lerp_box((0, 0, W, H), HOOK_WIN, u))
@@ -748,10 +765,7 @@ def draw_hook(scene, t):
         return img
     # pull-back 2: the terminal is the monitor on the console (the disk intro's zoom, reversed)
     z = lerp_box(SCREEN, (0, 0, W, H), smooth((t - hk['full_end'] - hk['pull1']) / hk['pull2']))
-    hw = draw_hardware(scene, t).resize((W, H), Image.NEAREST, box=z)
-    s = tuple(round(v) for v in view_of(SCREEN, z))
-    hw.paste(img.resize((s[2] - s[0], s[3] - s[1]), Image.BILINEAR), s[:2])
-    return hw
+    return on_monitor(draw_hardware(scene, t), img, z)
 
 def glitch_level(scene, t):
     g = 0.0
@@ -780,11 +794,11 @@ def static_level(scene, t):
             s = max(s, 0.85)
     return min(1.0, s)
 
-def cam_post(a, t, frame, grain=6):
-    """A camera, not a screen: grain + vignette only, fading in from black over the first 0.5 s."""
+def cam_post(a, t, frame, grain=6, fade=0.5):
+    """A camera, not a screen: grain + vignette only, fading in from black over the first fade s."""
     a = a + NOISE[frame % 10] * grain
-    if t < 0.5:
-        a *= t / 0.5
+    if t < fade:
+        a *= t / fade
     return np.clip(a * VIG, 0, 255).astype(np.uint8)
 
 def post(img, scene, t, frame):
@@ -792,7 +806,7 @@ def post(img, scene, t, frame):
         flick = max(0.0, 1 - abs(t - scene['hook']['full_end']) / 0.12)
         return cam_post(np.asarray(img).astype(np.float32), t, frame, 6 + 60 * flick)
     if 'disk' in scene and t < DISK['on']:  # hardware view
-        return cam_post(np.asarray(img).astype(np.float32), t, frame)
+        return cam_post(np.asarray(img).astype(np.float32), t, frame, fade=0 if 'after' in scene['disk'] else 0.5)
     return crt_post(img, scene, t, frame)
 
 def crt_post(img, scene, t, frame):
@@ -832,7 +846,7 @@ def crt_post(img, scene, t, frame):
     a = a[MAPY, MAPX]
     a[OUTSIDE] = 0
     a *= VIG
-    if 'disk' in scene and t < DISK['on'] + 0.35:  # CRT power-on: a bright line opening out from the middle
+    if 'disk' in scene and 'after' not in scene['disk'] and t < DISK['on'] + 0.35:  # CRT power-on: a bright line opening out from the middle
         u = smooth((t - DISK['on']) / 0.35)
         band = (np.abs(np.arange(H) - H / 2) < 2 + u * H / 2)[:, None, None]
         a = (a * (1 + 1.5 * (1 - u)) + 160 * (1 - u) * np.array(THEME['tint'], np.float32)) * band * VIG

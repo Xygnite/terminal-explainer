@@ -180,6 +180,30 @@ def test_hook_missing_clip_exits():
         else:
             assert False, 'no exit'
 
+DISK_SC = {'type': 'DISK', 'disk': {'label': 'SCP-094', 'files': ['A.TXT', 'B.TXT'], 'open': 1}}
+
+def test_disk_after_hook_not_black():
+    with tempfile.TemporaryDirectory() as tmp:
+        h, d = hook_scenes(hook_fixture(tmp, extra=[DISK_SC]))
+        assert d['disk']['after'] is h
+        assert R.frame_at(d, 0.1, 3).mean() > 20
+        tl = (round(h['dur'] * 30) - 1) / 30  # the hook's last rendered frame cuts to the disk's first
+        last = R.frame_at(h, tl, round((h['offset'] + tl) * 30)).astype(int)
+        first = R.frame_at(d, 0, round(d['offset'] * 30)).astype(int)
+        assert np.abs(last - first).mean() < 12, np.abs(last - first).mean()
+
+def test_disk_without_hook_unchanged():
+    with tempfile.TemporaryDirectory() as tmp:
+        t = make_topic(tmp, {'header': ['T', 'T'], 'theme': 'amber', 'voice_style': 'terminal-archivist', 'scenes': [DISK_SC]}, {})
+        s = hook_scenes(t)[0]
+        assert 'after' not in s['disk']
+        md5 = lambda a: hashlib.md5(a.tobytes()).hexdigest()
+        # pre-change hashes; crt_post seeds with hash(name), random per process, so desktop frames are hashed before post
+        assert [md5(R.frame_at(s, tt, int(tt * 30))) for tt in (0.1, 2.0, 3.8)] == [
+            '73e58adf2dea1a62266adb7e2cc2411c', '76e3c274b48c18039bccb193164dad50', 'aed2b873eb9ef1770d0a7ddff46362f4']
+        assert [md5(R.draw_desktop(s, tt)) for tt in (R.DISK['load0'] + 0.5, 9.5)] == [
+            '49022dee525f03f3b5ef4dd28f78a6de', '35a12f898e7a8a15dab5be88de78a07f']
+
 if __name__ == '__main__':
     if '--baseline' in sys.argv:  # regenerate; only when the output is meant to change
         names = [d.name for d in sorted((ROOT / 'videos').iterdir()) if d.is_dir() and not d.name.startswith('_')]
