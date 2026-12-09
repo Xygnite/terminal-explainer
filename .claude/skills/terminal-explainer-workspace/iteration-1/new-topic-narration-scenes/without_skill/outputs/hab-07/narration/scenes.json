@@ -1,0 +1,77 @@
+{
+  "output": "hab-07-v1.mp4",
+  "header": ["SUBSTRUCTURE 9 :: MAINT-TERM 03", "SB02 HABITATION SVCS"],
+  "scenes": [
+    {"seg": 1, "type": "BOOT", "page": "ARCHIVE SEARCH", "fade_in": true, "t0": 0.5, "y0": 110, "events": [
+      {"text": "> BOOT SEQUENCE ............................ OK", "speed": 80, "beep": "hi"},
+      {"text": "> MOUNTING /SB02/HABITATION/ARCHIVE ....... OK", "speed": 80},
+      {"text": "> QUERY: \"HAB BLOCK 07\"", "speed": 22, "gap": 0.4},
+      {"text": "> 1 MATCH :: H07-QRT.abc", "col": "white", "speed": 60, "beep": "hi", "dy": 60},
+      {"text": "__progress__", "speed": 1.8, "gap": 0.25, "dy": 60},
+      {"text": "! PAGES RECOVERED: 01, 03, 04 // PAGE 02 MISSING", "col": "amber", "speed": 60, "beep": "warn", "glitch": 0.6}
+    ]},
+    {"seg": 2, "type": "TITLE", "page": "H07-QRT.abc :: PAGE 01", "t0": 0.35, "y0": 170, "events": [
+      {"text": "QUARANTINE REPORT / SB02 HABITATION SERVICES", "col": "red", "size": 28, "bold": true, "center": true, "speed": 45, "beep": "hi", "gap": 0.35, "dy": 70},
+      {"text": "HAB-07", "size": 150, "bold": true, "center": true, "speed": 0, "glitch": 1.0, "gap": 0.6, "dy": 210, "fx": "title"},
+      {"text": "FILED BY ... SUPERVISOR OWEN DRAYCOTT", "col": "dim", "center": true, "speed": 45}
+    ]},
+    {"seg": 3, "type": "DATA PAGE", "page": "H07-QRT.abc :: PAGE 01 / INITIAL REPORT", "y0": 100, "events": [
+      {"text": "FILE H07-QRT.abc :: PAGE 01", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "LOCATION ...... SUBSTRUCTURE 9, LOWER RING"},
+      {"text": "OCCUPANTS ..... 212 MAINTENANCE WORKERS", "dy": 58},
+      {"text": "CYCLE 4417 .... AIR SCRUBBERS VENTING", "col": "white", "beep": "hi"},
+      {"text": "                GREY PARTICULATE", "col": "dim", "speed": 90, "glitch": 0.5},
+      {"text": "WORKER TERM ... \"ASH\"", "col": "amber", "speed": 35, "gap": 0.3}
+    ]},
+    {"seg": 4, "type": "LOG ENTRY", "page": "H07-QRT.abc :: PAGE 01 / INITIAL REPORT", "y0": 150, "events": [
+      {"text": "CYCLE 4417 + 2", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
+      {"text": "RESIDENT REPORTS ...... 31", "speed": 45},
+      {"text": "COMPLAINT ............. KNOCKING", "col": "amber", "speed": 35},
+      {"text": "SOURCE ................ INSIDE THE WALLS", "col": "red", "speed": 30, "glitch": 0.7, "beep": "warn"}
+    ]},
+    {"seg": 5, "type": "MISSING PAGE", "page": "H07-QRT.abc :: PAGE 02", "y0": 150, "voice_glitch": 1.5, "events": [
+      {"text": "FILE H07-QRT.abc :: PAGE 02", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "█▓▒░ %&@ ░▒▓█ #?/ █▓▒░ &&@ ▒▓█", "col": "red", "fx": "corrupt", "glitch": 0.9, "speed": 30},
+      {"text": "▒░#% ▓█ @&?/ ░▒▓ █%#& ▒░", "col": "red", "fx": "corrupt", "speed": 30, "dy": 70},
+      {"text": "[ERROR: PAGE NOT FOUND]", "col": "red", "fx": "blink", "beep": "warn", "speed": 70},
+      {"text": "DATA UNAVAILABLE", "col": "dim", "speed": 45}
+    ]},
+    {"seg": 6, "type": "DIRECTIVE", "page": "H07-QRT.abc :: PAGE 03 / SEALING ORDER", "y0": 120, "events": [
+      {"text": ">> ORDER // AUTHORITY BOARD // CYCLE 4421", "col": "amber", "bold": true, "speed": 55, "beep": "warn", "dy": 70, "gap": 0.35},
+      {"text": "HABITATION BLOCK 07 IS SEALED.", "col": "white", "speed": 45, "dy": 70, "gap": 0.4},
+      {"text": "CODE :: SAPS-12", "col": "amber", "speed": 40},
+      {"text": "FULL QUARANTINE", "col": "red", "fx": "blink", "speed": 40, "beep": "alarm", "glitch": 0.7}
+    ]},
+    {"seg": 7, "type": "TABLE", "page": "H07-QRT.abc :: PAGE 03 / SEALING ORDER", "y0": 110, "events": [
+      {"text": "BLOCK 07 :: AT TIME OF SEALING", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "RESIDENTS INSIDE ........ 188", "size": 28, "dy": 46, "col": "red"},
+      {"text": "EVACUATED BEFORE SEAL ... 24", "size": 28, "dy": 46},
+      {"text": "TOTAL ................... 212", "size": 28, "col": "dim", "dy": 66, "gap": 0.5},
+      {"text": "ACCESS HATCHES .......... 4 / 4 DRONE GUARD", "col": "amber", "speed": 45}
+    ]},
+    {"seg": 8, "type": "LOG ENTRY", "page": "H07-QRT.abc :: PAGE 03 / SUPPLY LOG", "y0": 130, "events": [
+      {"text": "SUPPLY LOG — BLOCK 07", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
+      {"text": "FOOD DELIVERIES :: CONTINUED FOR 9 CYCLES"},
+      {"text": "CYCLE 4430      :: DELIVERIES STOPPED", "col": "red", "speed": 35, "glitch": 0.6, "beep": "warn", "dy": 66},
+      {"text": "REASON          :: DATA UNAVAILABLE", "col": "dim", "speed": 40}
+    ]},
+    {"seg": 9, "type": "FRAGMENT", "page": "H07-QRT.abc :: PAGE 04 / FINAL ENTRY", "y0": 150, "voice_glitch": 0.5, "events": [
+      {"text": "FINAL ENTRY :: UNSIGNED", "col": "white", "bold": true, "speed": 45, "beep": "hi", "dy": 80, "gap": 0.5},
+      {"text": "\"THE KNOCKING HAS STOPPED.", "col": "amber", "speed": 28, "gap": 0.6},
+      {"text": " WE ARE NOT OPENING IT.\"", "col": "amber", "speed": 28, "dy": 80, "glitch": 0.5},
+      {"text": "> ANALYSIS: AUTHOR UNKNOWN. BLOCK NOT REOPENED.", "col": "dim", "speed": 50}
+    ]},
+    {"seg": 10, "type": "ENDING", "page": "H07-QRT.abc :: PAGE 04", "y0": 170, "crash": true, "events": [
+      {"text": "BLOCK 07 STATUS ...... SEALED", "col": "white", "speed": 45, "dy": 50},
+      {"text": "RESIDENT STATUS ...... NOT RECORDED", "col": "red", "speed": 35, "glitch": 0.6, "dy": 70, "gap": 0.4},
+      {"text": "> OPEN HATCH 01 :: BLOCK 07", "col": "white", "speed": 45, "gap": 0.4, "dy": 50},
+      {"text": "  ACCESS DENIED — SAPS-12 SEAL ACTIVE", "col": "red", "fx": "blink", "speed": 60, "beep": "alarm", "glitch": 0.8},
+      {"text": "SIGNAL LOST", "col": "red", "size": 90, "bold": true, "center": true, "speed": 0, "clear": true, "fx": "blink_slow", "y": 300}
+    ], "hold": 2.4},
+    {"type": "CREDITS", "page": "", "credits": true, "no_out": true, "t0": 0.5, "y0": 290, "hold": 3.2, "events": [
+      {"text": "FAN-MADE", "col": "dim", "center": true, "speed": 0, "gap": 0.3, "dy": 46},
+      {"text": "SOURCE: WHITE KNUCKLE WIKI — whiteknuckle.miraheze.org (CC BY-SA 4.0)", "col": "dim", "size": 20, "center": true, "speed": 0, "gap": 0.3, "dy": 40},
+      {"text": "WHITE KNUCKLE © DARK MACHINE GAMES / DREADXP", "col": "dim", "size": 22, "center": true, "speed": 0}
+    ]}
+  ]
+}

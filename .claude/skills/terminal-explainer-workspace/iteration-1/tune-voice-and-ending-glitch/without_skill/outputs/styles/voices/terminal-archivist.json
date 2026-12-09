@@ -1,0 +1,19 @@
+{
+  "model": "original",
+  "exaggeration": 0.15,
+  "cfg_weight": 0.30,
+  "temperature": 0.5,
+  "sentence_pause": 0.35,
+  "seed": 331,
+  "reference": "terminal-archivist-ref.wav",
+  "post": {
+    "highpass": 100,
+    "lowpass": 7000,
+    "drive": 1.5,
+    "room": 0.15,
+    "noise_db": -36,
+    "stutter": 0.08,
+    "dropout": 0.10,
+    "burst": 0.05
+  }
+}

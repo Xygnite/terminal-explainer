@@ -1,0 +1,229 @@
+{
+  "output": "periphery-v2.mp4",
+  "theme": "amber",
+  "header": ["SUBSTRUCTURE 17 :: MAINT-TERM 03", "SRA ALIGNMENT ARCHIVE"],
+  "scenes": [
+    {
+      "type": "DISK",
+      "disk": {"label": "PCR_INDEX", "files": ["periphery.idx", "delta.abc", "lambda.abc", "rho.abc"], "open": 0},
+      "events": []
+    },
+    {
+      "seg": 1, "type": "BOOT", "page": "ARCHIVE SEARCH", "t0": 0.5, "y0": 110,
+      "events": [
+        {"text": "> BOOT SEQUENCE ............................ OK", "speed": 80, "beep": "hi"},
+        {"text": "> MOUNTING /SRA/ALIGNMENT_ARCHIVE .......... OK", "speed": 80},
+        {"text": "> QUERY: \"PERIPHERY INDEX\"", "speed": 22, "gap": 0.4},
+        {"text": "> 10 LETTERED ENTRIES :: 3 UNCLASSIFIED", "col": "white", "speed": 60, "beep": "hi", "dy": 60},
+        {"text": "__progress__", "speed": 1.8, "gap": 0.25, "dy": 60},
+        {"text": "! DATA INTEGRITY: PARTIAL", "col": "amber", "speed": 60, "beep": "warn", "glitch": 0.6},
+        {"text": "! SOURCES: PARTLY UNVERIFIED", "col": "amber", "speed": 60}
+      ]
+    },
+    {
+      "seg": 2, "type": "TITLE", "page": "periphery.idx :: PAGE 01", "t0": 0.35, "y0": 170,
+      "events": [
+        {"text": "ALIGNMENT INDEX / SUPERSTRUCTURE RESEARCH AUTHORITY", "col": "red", "size": 28, "bold": true, "center": true, "speed": 45, "beep": "hi", "gap": 0.35, "dy": 70},
+        {"text": "PERIPHERY", "size": 130, "bold": true, "center": true, "speed": 0, "glitch": 1.0, "gap": 0.6, "dy": 190, "fx": "title"},
+        {"text": "ALTERNATE REALITIES, ROTATED ON A HIGHER AXIS", "col": "dim", "center": true, "speed": 45, "dy": 42},
+        {"text": "CLASS: NON-AXIAL // SOURCE OF ALL ANOMALIES", "col": "white", "center": true, "speed": 45, "dy": 42},
+        {"text": "CLOSER ALIGNMENT = LESS MATTER = EMPTIER WORLD", "col": "dim", "size": 22, "center": true, "speed": 55}
+      ]
+    },
+    {
+      "seg": 3, "type": "DATA PAGE", "page": "periphery.idx :: PAGE 02 / ACCESS", "y0": 100,
+      "events": [
+        {"text": "FILE periphery.idx :: PAGE 02", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+        {"text": "PHYSICS ....... VARIES PER PERIPHERY, OR ABSENT"},
+        {"text": "DIMENSIONS .... 2 OR 4 SPATIAL IN SOME CASES", "dy": 58},
+        {"text": "ACCESS ........ PROBE + PERIPHERY CATALYST REACTOR"},
+        {"text": "                (PCR) :: FILLS MOST OF A HABITATION", "col": "dim", "speed": 90, "dy": 58},
+        {"text": "ALIGNMENT ..... ENERGY SPUN AROUND AN AXIS"},
+        {"text": "\"ENOUGH POWER TO CARRY THE WHOLE DAMN WORLD\"", "col": "amber", "speed": 35},
+        {"text": "                [SRC: UNVERIFIED]", "col": "dim", "speed": 90}
+      ]
+    },
+    {
+      "seg": 4, "type": "TABLE", "page": "periphery.idx :: NOTATION", "y0": 110,
+      "events": [
+        {"text": "DESIGNATION FORMAT", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+        {"text": "<GREEK LETTER> - <4 DIGITS>", "col": "amber", "size": 28, "speed": 40, "dy": 58},
+        {"text": "LETTER ........ PERIPHERY OF ORIGIN", "size": 28, "dy": 46},
+        {"text": "DIGITS ........ ORDER OF RECOVERY", "size": 28, "dy": 62},
+        {"text": "Δ-0252 ........ 252ND ARTIFACT FROM DELTA", "col": "white", "size": 28, "dy": 46},
+        {"text": "λ-0036 ........ 36TH DENIZEN FROM LAMBDA", "col": "white", "size": 28, "dy": 62},
+        {"text": "LETTERS ISSUED ONLY TO NOTABLE PERIPHERIES :: ITAA CLEARANCE", "col": "dim", "size": 22}
+      ]
+    },
+    {
+      "seg": 5, "type": "DATA PAGE", "page": "delta.abc :: ENTRY Δ / PAGE 01", "window": "delta.abc", "y0": 100,
+      "events": [
+        {"text": "ENTRY Δ :: DELTA PERIPHERY", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+        {"text": "NATURE ........ MOSTLY EMPTY VOID  [SRC: UNVERIFIED]"},
+        {"text": "CONTENTS ...... DEBRIS OF SUBSTRUCTURES 17 + 9"},
+        {"text": "                PULLED IN DURING THE EVENTS", "col": "dim", "speed": 90, "dy": 58},
+        {"text": "BOUNDARY ...... FORCED CONTACT WITH BASELINE REALITY"},
+        {"text": "PRODUCT ....... ERSATZ MATTER OBJECTS", "col": "white"},
+        {"text": "                INERT / USEFUL /", "col": "dim", "speed": 90},
+        {"text": "                SEVERE HEALTH RISK", "col": "red", "speed": 40, "glitch": 0.5}
+      ]
+    },
+    {
+      "seg": 6, "type": "LOG ENTRY", "page": "delta.abc :: THE EVENTS", "window": "delta.abc", "y0": 110, "voice_glitch": 1.4,
+      "events": [
+        {"text": "INCIDENT LOG — THE EVENTS", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
+        {"text": "2000 :: FIRST EVENT :: SB17 UNDERWORKS -> DELTA, RIFT OPENED", "dy": 58},
+        {"text": "2033-12-14 :: SECOND EVENT", "col": "white"},
+        {"text": "    Δ-0458 + DELTA PCR :: EVACUATION TO SURFACE", "col": "dim", "speed": 90},
+        {"text": "    RESULT :: FAILED", "col": "red", "fx": "blink", "beep": "alarm", "glitch": 0.8},
+        {"text": "    HABITATION YELLOW :: LOST. PIERS TORN INTO DELTA", "col": "amber", "speed": 40, "dy": 58},
+        {"text": "ACCESS TO DELTA ......... NO LONGER POSSIBLE", "col": "red", "speed": 35}
+      ]
+    },
+    {
+      "seg": 7, "type": "DATA PAGE", "page": "lambda.abc :: ENTRY λ / PAGE 01", "window": "lambda.abc", "y0": 100,
+      "events": [
+        {"text": "ENTRY λ :: LAMBDA PERIPHERY", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+        {"text": "NATURE ........ ENDLESS SEA OF ROCK, MATTER-DENSE"},
+        {"text": "FEATURES ...... PLANET-SIZED CAVE SYSTEMS"},
+        {"text": "                ONE = SRA ACCESS POINT", "col": "dim", "speed": 90, "dy": 58},
+        {"text": "BIOSPHERE ..... VAST, ALIEN, EARTH-LIKE", "col": "white"},
+        {"text": "STUDIED BY .... SUBSTRUCTURE 3 / HABITATION BLUE", "dy": 58},
+        {"text": "OUTPUT ........ PRODUCTS FROM LAMBDA LIFE"},
+        {"text": "COST .......... BORNE BY THE TEST SUBJECTS", "col": "red", "speed": 35, "glitch": 0.5}
+      ]
+    },
+    {
+      "seg": 8, "type": "TABLE", "page": "lambda.abc :: SPECIES REGISTER", "window": "lambda.abc", "y0": 110,
+      "events": [
+        {"text": "SPECIES REGISTER (DESIGNATION = SPECIES)", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+        {"text": "λ-0003 ...... STRIDER", "size": 28, "dy": 46},
+        {"text": "λ-0034 ...... ROACH (NYMPH / BREEDER / SOLDIER)", "size": 28, "dy": 46},
+        {"text": "λ-0331 ...... BROODMOTHER FAMILY", "size": 28, "dy": 46},
+        {"text": "λ-3234 ...... DIVER :: SKIMS BETWEEN PERIPHERIES", "col": "white", "size": 28, "dy": 46},
+        {"text": "              LAST OF ITS KIND, SEEKING A MATE", "col": "amber", "size": 24, "speed": 35, "dy": 52},
+        {"text": "λ-█3█1-█ ...... █&█ █.█", "col": "red", "size": 28, "fx": "corrupt", "glitch": 0.9, "speed": 30, "dy": 46},
+        {"text": "[ERROR: CORRUPTED SEGMENT]", "col": "red", "fx": "blink", "beep": "warn"}
+      ]
+    },
+    {
+      "seg": 9, "type": "DATA PAGE", "page": "rho.abc :: ENTRY ρ / PAGE 01", "window": "rho.abc", "y0": 100, "voice_glitch": 1.3,
+      "events": [
+        {"text": "ENTRY ρ :: RHO PERIPHERY", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+        {"text": "STUDIED BY .... SUBSTRUCTURE 7 / HABITATION RED"},
+        {"text": "CONTENTS ...... DATA UNAVAILABLE", "col": "amber", "fx": "blink"},
+        {"text": "EXPLORATION ... NEVER COMPLETED. REASON: ██████", "col": "red", "fx": "corrupt", "speed": 35, "dy": 58},
+        {"text": "OCCUPANT ...... ENTITY OR COLLECTIVE", "col": "white", "glitch": 0.5},
+        {"text": "  RHO CULT .... \"RHO\"", "col": "dim", "speed": 70},
+        {"text": "  THE KNIGHT .. \"THE ONES BEYOND\"", "col": "dim", "speed": 70},
+        {"text": "  THE MOTHER .. \"THE BROKER\"", "col": "amber", "speed": 35}
+      ]
+    },
+    {
+      "seg": 10, "type": "DIRECTIVE", "page": "rho.abc :: THE BROKER", "window": "rho.abc", "y0": 110, "voice_glitch": 1.4,
+      "events": [
+        {"text": ">> TERMS OF TRADE // THE BROKER", "col": "amber", "bold": true, "speed": 55, "beep": "warn", "dy": 62},
+        {"text": "ACCEPTS ....... OBJECTS, MEMORIES"},
+        {"text": "VALUE ......... WHAT IT MEANS TO THE GIVER"},
+        {"text": "GRANTS ........ GIFTS / STRENGTH / PROTECTION"},
+        {"text": "CATCH ......... NEARLY ALWAYS", "col": "red", "speed": 35, "dy": 66},
+        {"text": ">> FINAL ACT // SHELTER IN RHO", "col": "amber", "bold": true, "speed": 55, "dy": 58},
+        {"text": "PRICE ......... ONE PERSON STAYS BEHIND", "col": "white"},
+        {"text": "PAID BY ....... JEREMIAH DAHL :: HUMANITY REMOVED", "col": "red", "fx": "blink", "beep": "alarm", "glitch": 0.7}
+      ]
+    },
+    {
+      "seg": 11, "type": "DATA PAGE", "page": "periphery.idx :: ENTRY ζ", "y0": 100,
+      "events": [
+        {"text": "ENTRY ζ :: ZETA PERIPHERY", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+        {"text": "STUDIED BY .... SUBSTRUCTURE 10 / HAB. ORANGE (PRISON)"},
+        {"text": "NATURE ........ BRINE SEA, GARGANTUAN LIFEFORMS"},
+        {"text": "SCALE ......... HUMAN = BACTERIUM", "col": "white", "dy": 58},
+        {"text": "1990s ......... BIOMASS SAMPLE TAKEN"},
+        {"text": "                GREW OUT OF CONTROL :: LIVING PIT", "col": "red", "glitch": 0.5},
+        {"text": "SPREAD ........ BEYOND SUBSTRUCTURE 10", "col": "amber", "dy": 58},
+        {"text": "> MOTHER: IT WILL CONSUME THIS PLACE, IN TIME.", "col": "amber", "speed": 35}
+      ]
+    },
+    {
+      "seg": 12, "type": "DATA PAGE", "page": "periphery.idx :: ENTRY κ", "y0": 100,
+      "events": [
+        {"text": "ENTRY κ :: KAPPA PERIPHERY", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+        {"text": "STUDIED BY .... SUBSTRUCTURE 12 / HABITATION GREEN"},
+        {"text": "NATURE ........ ENDLESS EXPANSE OF K-COOLANT", "dy": 58},
+        {"text": "PROPERTY ...... IMPOSSIBLY COLD", "col": "white"},
+        {"text": "                ABSORBS ALL HEAT, NEVER WARMS", "col": "dim", "speed": 90},
+        {"text": "HEAT GOES TO .. UNKNOWN", "col": "amber", "fx": "blink", "dy": 58},
+        {"text": "RATING ........ CLASS 3 FLUID"},
+        {"text": "                (UNCAT-1 \"THE MASS\": CLASS 7)", "col": "red", "speed": 60}
+      ]
+    },
+    {
+      "seg": 13, "type": "DATA PAGE", "page": "periphery.idx :: ENTRY Γ", "y0": 100, "voice_glitch": 1.2,
+      "events": [
+        {"text": "ENTRY Γ :: GAMMA PERIPHERY", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+        {"text": "STUDIED AT .... SUBSTRUCTURE 8"},
+        {"text": "SUBJECTS ...... 1 :: Γ-0001", "col": "white", "dy": 58},
+        {"text": "MOVEMENT ...... SEISMIC ACTIVITY"},
+        {"text": "IF SIGHTED .... COVER YOUR EYES", "col": "red", "fx": "blink", "beep": "alarm", "glitch": 0.7},
+        {"text": "HEADING ....... SUBSTRUCTURE 7", "col": "amber", "speed": 40, "dy": 58},
+        {"text": "SB8 RUIN ...... ATTRIBUTED  [UNCONFIRMED]", "col": "dim"}
+      ]
+    },
+    {
+      "seg": 14, "type": "DATA PAGE", "page": "periphery.idx :: ENTRY π", "y0": 100,
+      "events": [
+        {"text": "ENTRY π :: PI PERIPHERY", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+        {"text": "LOCAL TO ...... SUBSTRUCTURE 5"},
+        {"text": "NATURE ........ DATA UNAVAILABLE", "col": "amber", "dy": 58},
+        {"text": "INTERFACE ..... \"SEMBLANCE\"", "col": "white", "glitch": 0.4},
+        {"text": "EFFECT ........ TRAINING FACILITY REARRANGED"},
+        {"text": "                COURSES WITHOUT END", "col": "dim", "speed": 90, "dy": 58},
+        {"text": "ALSO LINKED ... MUNITION PRINTER"},
+        {"text": "                LEAVES WRITTEN NOTES", "col": "amber", "speed": 35}
+      ]
+    },
+    {
+      "seg": 15, "type": "TABLE", "page": "periphery.idx :: MINOR ENTRIES", "y0": 110,
+      "events": [
+        {"text": "MINOR ENTRIES  [SRC: UNVERIFIED]", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+        {"text": "ι IOTA ..... SB15 / HAB. MAGENTA", "size": 28, "dy": 40},
+        {"text": "             NO FURTHER DATA", "col": "dim", "size": 24, "speed": 90, "dy": 56},
+        {"text": "θ THETA .... SB9 / HAB. LIME :: EMPTY VOID", "size": 28, "dy": 40},
+        {"text": "             PCR SCRAPPED FOR PARTS", "col": "amber", "size": 24, "speed": 40, "dy": 56},
+        {"text": "β BETA ..... PHYSICAL SCIENCE (?)", "size": 28, "dy": 40},
+        {"text": "             SITE: ██████", "col": "red", "size": 24, "fx": "corrupt", "speed": 30, "dy": 56},
+        {"text": "[ERROR: RECORDS INCOMPLETE]", "col": "red", "fx": "blink", "beep": "warn"}
+      ]
+    },
+    {
+      "seg": 16, "type": "TABLE", "page": "periphery.idx :: UNCLASSIFIED", "y0": 120, "voice_glitch": 1.5,
+      "events": [
+        {"text": "UNCLASSIFIED ORIGINS", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+        {"text": "?-████ ...... SPECIES X", "col": "red", "size": 28, "fx": "corrupt", "speed": 35, "glitch": 0.5, "dy": 46},
+        {"text": "?-████ ...... UNCAT-1 \"THE MASS\"", "col": "red", "size": 28, "fx": "corrupt", "speed": 35, "glitch": 0.5, "dy": 46},
+        {"text": "?-████ ...... THE ENGRAVED DOOR", "col": "red", "size": 28, "fx": "corrupt", "speed": 35, "glitch": 0.5, "dy": 62},
+        {"text": "PERIPHERY OF ORIGIN :: DATA UNAVAILABLE", "col": "amber", "fx": "blink", "beep": "warn"}
+      ]
+    },
+    {
+      "seg": 17, "type": "ENDING", "page": "periphery.idx", "y0": 200, "crash": true, "voice_glitch": 2.0,
+      "events": [
+        {"text": "> END OF PERIPHERY INDEX.", "col": "dim", "speed": 50, "dy": 50, "gap": 0.3},
+        {"text": "> OPEN FILE: ALIGNMENT RECORDS", "col": "white", "speed": 45, "gap": 0.4, "dy": 50},
+        {"text": "  ACCESS DENIED — RECORDS SEALED", "col": "red", "fx": "blink", "speed": 60, "beep": "alarm", "glitch": 0.8},
+        {"text": "SIGNAL LOST", "col": "red", "size": 90, "bold": true, "center": true, "speed": 0, "clear": true, "fx": "blink_slow", "y": 300}
+      ],
+      "hold": 2.4
+    },
+    {
+      "type": "CREDITS", "page": "", "credits": true, "no_out": true, "t0": 0.5, "y0": 280, "hold": 3.2,
+      "events": [
+        {"text": "FAN-MADE", "col": "dim", "center": true, "speed": 0, "gap": 0.3, "dy": 46},
+        {"text": "SOURCE: WHITE KNUCKLE WIKI — PERIPHERY, DELTA, LAMBDA, RHO PERIPHERY", "col": "dim", "size": 20, "center": true, "speed": 0, "gap": 0.3, "dy": 40},
+        {"text": "CC BY-SA 4.0 :: whiteknuckle.miraheze.org", "col": "dim", "size": 20, "center": true, "speed": 0, "gap": 0.3, "dy": 40},
+        {"text": "WHITE KNUCKLE © DARK MACHINE GAMES / DREADXP", "col": "dim", "size": 22, "center": true, "speed": 0}
+      ]
+    }
+  ]
+}

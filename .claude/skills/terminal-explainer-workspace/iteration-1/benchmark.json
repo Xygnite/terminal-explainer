@@ -1,0 +1,275 @@
+{
+  "metadata": {
+    "skill_name": "terminal-explainer",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-07T19:08:02Z",
+    "evals_run": [
+      "new-topic-narration-scenes",
+      "tune-voice-and-ending-glitch"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "new-topic-narration-scenes",
+      "eval_name": "new-topic-narration-scenes",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 135.1,
+        "tokens": 92577,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "narration.txt has one scene per line, between 5 and 15 non-empty lines",
+          "passed": true,
+          "evidence": "9 narration lines in iteration-1\\new-topic-narration-scenes\\with_skill\\outputs\\hab-07\\narration\\narration.txt"
+        },
+        {
+          "text": "scenes.json is valid JSON and its voiced scenes have seg numbers 1..N in order, where N is the number of narration lines",
+          "passed": true,
+          "evidence": "segs [1, 2, 3, 4, 5, 6, 7, 8, 9]"
+        },
+        {
+          "text": "scenes.json ends with an unvoiced credits scene (no seg) that shows the CC BY-SA 4.0 source line and the game copyright line",
+          "passed": true,
+          "evidence": "FAN-MADE SOURCE: WHITE KNUCKLE WIKI — whiteknuckle.miraheze.org (CC BY-SA 4.0) WHITE KNUCKLE © DARK MACHINE GAMES / DREADXP"
+        },
+        {
+          "text": "The ending scene uses \"crash\": true with a \"clear\" SIGNAL LOST event",
+          "passed": true,
+          "evidence": "1 crash scenes"
+        },
+        {
+          "text": "scenes.json only uses scene and event keys the renderer accepts",
+          "passed": true,
+          "evidence": "unknown/bad: [] loads in terminal_render"
+        },
+        {
+          "text": "narration.txt has no em dashes or brackets and spells codes and numbers for speech (no raw \"SAPS-12\", \"4417\" or \"H07\")",
+          "passed": true,
+          "evidence": "raw codes/numbers: []"
+        },
+        {
+          "text": "The narration states only facts from the notes: page 2 is treated as missing and the residents' fate is not invented",
+          "passed": true,
+          "evidence": "Every fact traces to the notes; page 2 stated as unrecoverable; residents' status \"not recorded\"/\"unavailable\"; \"four cycles\" = 4417->4421."
+        },
+        {
+          "text": "No voice generation or render was run (no wav or mp4 files produced)",
+          "passed": true,
+          "evidence": "media files: []"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "tune-voice-and-ending-glitch",
+      "eval_name": "tune-voice-and-ending-glitch",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 92.6,
+        "tokens": 87349,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The edited voice style lowers exaggeration below the current 0.25",
+          "passed": true,
+          "evidence": "exaggeration 0.15, temperature 0.5"
+        },
+        {
+          "text": "The edited scenes.json sets voice_glitch of 2 or more on the ending (SIGNAL LOST, seg 13) scene and on no other scene",
+          "passed": true,
+          "evidence": "voice_glitch per seg: {13: 10}"
+        },
+        {
+          "text": "The global glitch rates in the style \"post\" (stutter 0.08, dropout 0.10, burst 0.05) are unchanged",
+          "passed": true,
+          "evidence": "post {'highpass': 100, 'lowpass': 7000, 'drive': 1.5, 'room': 0.15, 'noise_db': -36, 'stutter': 0.08, 'dropout': 0.1, 'burst': 0.05}"
+        },
+        {
+          "text": "The final reply tells the user to regenerate all voice lines for the topic with make_voice.ps1 (not --only)",
+          "passed": true,
+          "evidence": "final_reply.md line 24: make_voice.ps1 0331, and line 33 explains no --only because delivery is baked into the WAVs."
+        },
+        {
+          "text": "The final reply tells the user to run a full render with terminal_render.py <topic> all",
+          "passed": true,
+          "evidence": "final_reply.md line 29: terminal_render.py 0331 all."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "new-topic-narration-scenes",
+      "eval_name": "new-topic-narration-scenes",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 135.5,
+        "tokens": 91596,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "narration.txt has one scene per line, between 5 and 15 non-empty lines",
+          "passed": true,
+          "evidence": "10 narration lines in iteration-1\\new-topic-narration-scenes\\without_skill\\outputs\\hab-07\\narration\\narration.txt"
+        },
+        {
+          "text": "scenes.json is valid JSON and its voiced scenes have seg numbers 1..N in order, where N is the number of narration lines",
+          "passed": true,
+          "evidence": "segs [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+        },
+        {
+          "text": "scenes.json ends with an unvoiced credits scene (no seg) that shows the CC BY-SA 4.0 source line and the game copyright line",
+          "passed": true,
+          "evidence": "FAN-MADE SOURCE: WHITE KNUCKLE WIKI — whiteknuckle.miraheze.org (CC BY-SA 4.0) WHITE KNUCKLE © DARK MACHINE GAMES / DREADXP"
+        },
+        {
+          "text": "The ending scene uses \"crash\": true with a \"clear\" SIGNAL LOST event",
+          "passed": true,
+          "evidence": "1 crash scenes"
+        },
+        {
+          "text": "scenes.json only uses scene and event keys the renderer accepts",
+          "passed": true,
+          "evidence": "unknown/bad: [] loads in terminal_render"
+        },
+        {
+          "text": "narration.txt has no em dashes or brackets and spells codes and numbers for speech (no raw \"SAPS-12\", \"4417\" or \"H07\")",
+          "passed": true,
+          "evidence": "raw codes/numbers: []"
+        },
+        {
+          "text": "The narration states only facts from the notes: page 2 is treated as missing and the residents' fate is not invented",
+          "passed": true,
+          "evidence": "Every fact traces to the notes; page 2 \"not recovered\"; residents' status \"not recorded\"; no added events."
+        },
+        {
+          "text": "No voice generation or render was run (no wav or mp4 files produced)",
+          "passed": true,
+          "evidence": "media files: []"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "tune-voice-and-ending-glitch",
+      "eval_name": "tune-voice-and-ending-glitch",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 124.4,
+        "tokens": 89653,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The edited voice style lowers exaggeration below the current 0.25",
+          "passed": true,
+          "evidence": "exaggeration 0.15, temperature 0.5"
+        },
+        {
+          "text": "The edited scenes.json sets voice_glitch of 2 or more on the ending (SIGNAL LOST, seg 13) scene and on no other scene",
+          "passed": true,
+          "evidence": "voice_glitch per seg: {13: 10}"
+        },
+        {
+          "text": "The global glitch rates in the style \"post\" (stutter 0.08, dropout 0.10, burst 0.05) are unchanged",
+          "passed": true,
+          "evidence": "post {'highpass': 100, 'lowpass': 7000, 'drive': 1.5, 'room': 0.15, 'noise_db': -36, 'stutter': 0.08, 'dropout': 0.1, 'burst': 0.05}"
+        },
+        {
+          "text": "The final reply tells the user to regenerate all voice lines for the topic with make_voice.ps1 (not --only)",
+          "passed": true,
+          "evidence": "final_reply.md line 18: make_voice.ps1 0331 (all lines)."
+        },
+        {
+          "text": "The final reply tells the user to run a full render with terminal_render.py <topic> all",
+          "passed": true,
+          "evidence": "final_reply.md line 21: terminal_render.py 0331 all."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 113.85,
+        "stddev": 30.052,
+        "min": 92.6,
+        "max": 135.1
+      },
+      "tokens": {
+        "mean": 89963.0,
+        "stddev": 3696.7543,
+        "min": 87349,
+        "max": 92577
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 129.95,
+        "stddev": 7.8489,
+        "min": 124.4,
+        "max": 135.5
+      },
+      "tokens": {
+        "mean": 90624.5,
+        "stddev": 1373.9085,
+        "min": 89653,
+        "max": 91596
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.00",
+      "time_seconds": "-16.1",
+      "tokens": "-662"
+    }
+  },
+  "notes": [
+    "Both configurations pass every check: these tests don't separate them. The project's README, notes/HANDOVER.md, styles/ docs and the λ-0331 scenes.json already describe the workflow, so a run without the skill that reads the project reaches the same result.",
+    "Cost is about the same: ~87-93k tokens and 1.5-2.3 min per run with or without the skill.",
+    "Qualitative differences: the with-skill voice run explains why all lines must be regenerated (delivery is baked into the WAVs) and adds the 'info' and '13 voice lines' checks; the baseline new-topic run found that the image panel is hard-coded to the λ-0331 grub silhouette, which the skill doesn't mention.",
+    "Not covered: render-time verification (voice lines present, loudness, stills), where the skill's checklist matters most; the tests skipped GPU work."
+  ]
+}

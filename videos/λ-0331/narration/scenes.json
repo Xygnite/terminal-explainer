@@ -1,0 +1,115 @@
+{
+  "output": "lambda-0331-v5.mp4",
+  "theme": "amber",
+  "header": ["SUBSTRUCTURE 17 :: MAINT-TERM 03", "SB03 LAMBDA LABS"],
+  "scenes": [
+    {"type": "DISK", "disk": {"label": "LAMBDA_ARCHIVE", "files": ["0331-REP.abc", "broodmother.abc"], "open": 0}, "events": []},
+    {"seg": 1, "type": "BOOT", "page": "ARCHIVE SEARCH", "t0": 0.5, "y0": 110, "events": [
+      {"text": "> BOOT SEQUENCE ............................ OK", "speed": 80, "beep": "hi"},
+      {"text": "> MOUNTING /SB03/LAMBDA_LABS/ARCHIVE ...... OK", "speed": 80},
+      {"text": "> QUERY: \"λ-0331\"", "speed": 22, "gap": 0.4},
+      {"text": "> 2 MATCHES :: 0331-REP.abc, broodmother.abc", "col": "white", "speed": 60, "beep": "hi", "dy": 60},
+      {"text": "__progress__", "speed": 1.8, "gap": 0.25, "dy": 60},
+      {"text": "! DATA INTEGRITY: PARTIAL", "col": "amber", "speed": 60, "beep": "warn", "glitch": 0.6}
+    ]},
+    {"seg": 2, "type": "TITLE", "page": "0331-REP.abc :: PAGE 01", "t0": 0.35, "y0": 190, "events": [
+      {"text": "CLASSIFIED / SB03 LAMBDA LABS", "col": "red", "size": 28, "bold": true, "center": true, "speed": 45, "beep": "hi", "gap": 0.35, "dy": 70},
+      {"text": "λ-0331", "size": 150, "bold": true, "center": true, "speed": 0, "glitch": 1.0, "gap": 0.6, "dy": 210, "fx": "title"},
+      {"text": "PROTECTED SPECIES // SUBSTRUCTURE 17", "col": "dim", "center": true, "speed": 45}
+    ]},
+    {"seg": 3, "type": "DATA PAGE", "page": "0331-REP.abc :: PAGE 02 / INITIAL ASSESSMENT", "image": {"label": "SPECIMEN CAPTURE 0331-01"}, "y0": 100, "events": [
+      {"text": "FILE 0331-REP.abc :: PAGE 02", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "SUBJECT ....... INITIAL ASSESSMENT"},
+      {"text": "DICTATED BY ... DR. TRISHA MACGORY"},
+      {"text": "                HEAD OF NON-AXIAL BIOLOGY", "col": "dim", "speed": 90},
+      {"text": "SOURCE ........ EXPLORATION TEAM", "dy": 58},
+      {"text": "SPECIMEN ...... MOTTLED WHITE, BUG-LIKE", "glitch": 0.5},
+      {"text": "CALL SIGN ..... \"THE GRUB\"", "col": "white", "speed": 35, "gap": 0.3},
+      {"text": "TISSUE ........ PALE PINK / WHITE"},
+      {"text": "                CEPHALOPOD-LIKE TEXTURE", "col": "dim", "speed": 90}
+    ]},
+    {"seg": 4, "type": "TABLE", "page": "0331-REP.abc :: PAGE 19 / DESIGNATIONS", "y0": 100, "events": [
+      {"text": "FILE 0331-REP.abc :: PAGE 19", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "OFFICIAL LAMBDA DESIGNATIONS REQUESTED:", "col": "dim", "speed": 60, "dy": 62, "gap": 0.35},
+      {"text": "λ-0331-A ...... \"BROODMOTHER\"", "size": 28, "dy": 46},
+      {"text": "λ-0331-B ...... \"AUNT\"", "size": 28, "dy": 46},
+      {"text": "λ-0331-C ...... \"SISTER\"", "size": 28, "dy": 46},
+      {"text": "λ-0331-D ...... \"LARVAE\"", "size": 28, "dy": 46, "gap": 0.5},
+      {"text": "λ-█3█1-█ ...... █&█ █.█...█ ██%%██", "col": "red", "size": 28, "fx": "corrupt", "glitch": 0.9, "speed": 30, "dy": 58},
+      {"text": "[ERROR: CORRUPTED SEGMENT]", "col": "red", "fx": "blink", "beep": "warn", "speed": 70}
+    ]},
+    {"seg": 5, "type": "DIRECTIVE", "page": "STANDING ORDERS", "y0": 120, "events": [
+      {"text": ">> STANDING ORDER // AUTHORITY BOARD", "col": "amber", "bold": true, "speed": 55, "beep": "warn", "dy": 70, "gap": 0.35},
+      {"text": "λ-0331 HOLDS PROTECTIVE STATUS.", "col": "white", "speed": 45},
+      {"text": "PERSONNEL MAY NOT HARM ANY GRUB.", "speed": 55, "dy": 80, "gap": 0.5},
+      {"text": "VIOLATION :: BREACH OF THE 0331 PACT", "col": "amber", "speed": 45},
+      {"text": "RESPONSE  :: SECURITY DRONES DEPLOYED", "col": "red", "fx": "blink", "speed": 45, "beep": "alarm", "glitch": 0.7, "dy": 80, "gap": 0.5},
+      {"text": "> REASON FOR PACT: SEE FILE 2", "col": "dim", "speed": 55}
+    ]},
+    {"seg": 6, "type": "DATA PAGE", "page": "broodmother.abc :: SUMMARY", "y0": 100, "events": [
+      {"text": "FILE broodmother.abc", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "SUBJECT ....... λ-0331-A \"BROODMOTHER\""},
+      {"text": "TERMS ......... COOPERATION, IN EXCHANGE FOR"},
+      {"text": "                RETURN OF THE LIVING GRUBS", "col": "dim", "speed": 90, "dy": 62},
+      {"text": "OFFICIAL ...... DIPLOMATIC MEETING"},
+      {"text": "ACTUAL ........ DETAINMENT FACILITY", "col": "red", "glitch": 0.6},
+      {"text": "SEDATIVE ...... SEVERS PSYCHIC CONTACT", "col": "amber"}
+    ]},
+    {"seg": 7, "type": "LOG ENTRY", "page": "broodmother.abc :: DETAINMENT RECORD", "y0": 110, "events": [
+      {"text": "DETAINMENT RECORD — DAY 001", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
+      {"text": "NEGOTIATIONS FAILED."},
+      {"text": "LIAISON C. LANDON (PSYCHIC RAPPORT) :: KILLED", "col": "red", "glitch": 0.7, "gap": 0.4},
+      {"text": "SUSPECTED MOTIVE: 5 GRUBS DIED IN LAB CUSTODY", "col": "dim"},
+      {"text": "RESEARCHERS TREATED: 6 / 13. ONE MORE DECEASED.", "dy": 62},
+      {"text": "SUBJECT SEDATED. DETAINED.", "col": "amber", "speed": 35}
+    ]},
+    {"seg": 8, "type": "LOG ENTRY", "page": "broodmother.abc :: DETAINMENT RECORD", "y0": 110, "events": [
+      {"text": "DAY 003 :: PERMANENT SYRINGES INSTALLED", "col": "white", "beep": "hi"},
+      {"text": "          DOSE: OBSERVABLE, NOT DANGEROUS", "col": "dim", "dy": 62},
+      {"text": "DAY 006 :: ELECTRIC SHOCK SUPPRESSES ABILITIES", "col": "white", "beep": "hi", "dy": 62},
+      {"text": "DAY 011 :: SUBJECT IMMUNE TO SEDATIVE", "col": "red", "glitch": 0.6, "beep": "warn"},
+      {"text": "          NEW MEASURE: ANTI-PSIONICS FIELD", "col": "amber"}
+    ]},
+    {"seg": 9, "type": "LOG ENTRY", "page": "broodmother.abc :: DETAINMENT RECORD", "y0": 110, "events": [
+      {"text": "DETAINMENT RECORD — DAY 216", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
+      {"text": "VIA BONDED RESEARCHER, SUBJECT REQUESTS:", "col": "dim"},
+      {"text": "  RETURN TO THE LAMBDA PERIPHERY,", "col": "amber", "speed": 35},
+      {"text": "  WITH ALL OF HER KIND.", "col": "amber", "speed": 35},
+      {"text": "  PROMISE: HARM NO ONE.", "col": "amber", "speed": 35, "dy": 66},
+      {"text": "STATUS :: DENIED", "col": "red", "fx": "blink", "beep": "warn", "glitch": 0.6},
+      {"text": "REASON :: TOO VALUABLE TO RELEASE", "col": "dim"}
+    ]},
+    {"seg": 10, "type": "LOG ENTRY", "page": "broodmother.abc :: DETAINMENT RECORD", "y0": 110, "events": [
+      {"text": "DETAINMENT RECORD — DAY 619", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
+      {"text": "FINDING :: SUBJECT REPELS U-01", "col": "white", "glitch": 0.5},
+      {"text": "INJECTED U-01 :: EVERY TRACE EXPELLED"},
+      {"text": "HYPOTHESIS :: FULL CONTROL OF U-01", "col": "amber", "speed": 35}
+    ]},
+    {"seg": 11, "type": "LOG ENTRY", "page": "broodmother.abc :: DETAINMENT RECORD", "y0": 110, "events": [
+      {"text": "DETAINMENT RECORD — DAY ███", "col": "white", "bold": true, "fx": "corrupt", "speed": 55, "beep": "hi", "dy": 66},
+      {"text": "PROGRESS STALLED."},
+      {"text": "3 GRUBS FED TO U-01", "col": "red", "speed": 35, "glitch": 0.8},
+      {"text": "SUBJECT SENSED IT ACROSS THE LAB.", "col": "dim"},
+      {"text": "STAFF ATTACKED. ESCAPE ATTEMPTED.", "col": "red", "fx": "blink", "beep": "alarm", "dy": 66},
+      {"text": "CONCLUSION :: HARSHER PUNISHMENT", "col": "amber", "speed": 35}
+    ]},
+    {"seg": 12, "type": "LOG ENTRY", "page": "broodmother.abc :: FINAL RECORD", "y0": 120, "events": [
+      {"text": "FINAL RECORD", "col": "white", "bold": true, "speed": 45, "beep": "hi", "dy": 66},
+      {"text": "SUBJECT STATUS :: LISTLESS, UNRESPONSIVE", "col": "dim", "dy": 62},
+      {"text": "PROPOSAL :: FEED SUBJECT TO U-01", "col": "red", "speed": 35, "glitch": 0.6},
+      {"text": "OBSERVE  :: AN AUNT (λ-0331-B) PROMOTED", "col": "amber", "speed": 40},
+      {"text": "            TO NEXT BROODMOTHER?", "col": "amber", "speed": 40}
+    ]},
+    {"seg": 13, "type": "ENDING", "page": "λ-0331-A", "y0": 200, "crash": true, "events": [
+      {"text": "> END OF RECOVERED DATA.", "col": "dim", "speed": 50, "dy": 50, "gap": 0.3},
+      {"text": "> OPEN FILE: λ-0331-A \"BROODMOTHER\"", "col": "white", "speed": 45, "gap": 0.4, "dy": 50},
+      {"text": "  ACCESS DENIED — RECORDS RESTRICTED", "col": "red", "fx": "blink", "speed": 60, "beep": "alarm", "glitch": 0.8},
+      {"text": "SIGNAL LOST", "col": "red", "size": 90, "bold": true, "center": true, "speed": 0, "clear": true, "fx": "blink_slow", "y": 300}
+    ], "hold": 2.4},
+    {"type": "CREDITS", "page": "", "credits": true, "no_out": true, "t0": 0.5, "y0": 290, "hold": 3.2, "events": [
+      {"text": "FAN-MADE", "col": "dim", "center": true, "speed": 0, "gap": 0.3, "dy": 46},
+      {"text": "SOURCE: WHITE KNUCKLE WIKI — whiteknuckle.miraheze.org (CC BY-SA 4.0)", "col": "dim", "size": 20, "center": true, "speed": 0, "gap": 0.3, "dy": 40},
+      {"text": "WHITE KNUCKLE © DARK MACHINE GAMES / DREADXP", "col": "dim", "size": 22, "center": true, "speed": 0}
+    ]}
+  ]
+}

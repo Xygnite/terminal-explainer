@@ -1,0 +1,146 @@
+{
+  "output": "lambda-periphery-v1.mp4",
+  "theme": "amber",
+  "header": ["SUBSTRUCTURE 3 :: MAINT-TERM 12", "HAB BLUE // LAMBDA LABS"],
+  "scenes": [
+    {"type": "DISK", "disk": {"label": "LAMBDA_ARCHIVE", "files": ["LAMBDA.abc", "L-EX-01-C.abc", "PRIORITY.abc"], "open": 0}, "events": []},
+    {"seg": 1, "type": "BOOT", "page": "ARCHIVE SEARCH", "t0": 0.5, "y0": 110, "events": [
+      {"text": "> BOOT SEQUENCE ............................ OK", "speed": 80, "beep": "hi"},
+      {"text": "> MOUNTING /SRA/PERIPHERY_ARCHIVE .......... OK", "speed": 80},
+      {"text": "> QUERY: \"LAMBDA\"", "speed": 22, "gap": 0.4},
+      {"text": "> 1 MATCH :: LAMBDA.abc (+LOGS, +RESEARCH NOTES)", "col": "white", "speed": 60, "beep": "hi", "dy": 60},
+      {"text": "__progress__", "speed": 1.8, "gap": 0.25, "dy": 60},
+      {"text": "! DATA INTEGRITY: PARTIAL", "col": "amber", "speed": 60, "beep": "warn", "glitch": 0.6}
+    ]},
+    {"seg": 2, "type": "DATA PAGE", "page": "LAMBDA.abc :: PAGE 01 / PERIPHERIES", "y0": 100, "events": [
+      {"text": "FILE LAMBDA.abc :: PAGE 01", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "TERM .......... PERIPHERY"},
+      {"text": "DEFINITION .... ALTERNATE REALITY, ROTATED ON A"},
+      {"text": "                HIGHER-DIMENSIONAL AXIS", "col": "dim", "speed": 90},
+      {"text": "CLASS ......... NON-AXIAL", "col": "white", "dy": 58},
+      {"text": "BELIEVED TO BE THE SOURCE OF ALL ANOMALIES", "col": "amber", "speed": 35, "glitch": 0.4, "dy": 58},
+      {"text": "ACCESS ........ PROBE + PERIPHERY CATALYST REACTOR"},
+      {"text": "                ENERGY SPUN AROUND AN AXIS", "col": "dim", "speed": 90}
+    ]},
+    {"seg": 3, "type": "TABLE", "page": "LAMBDA.abc :: PAGE 02 / NOTATION", "y0": 100, "events": [
+      {"text": "PERIPHERAL NOTATION", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "EVERY DENIZEN OR ARTIFACT RECOVERED IS DESIGNATED:", "col": "dim", "dy": 58},
+      {"text": "  Δ-0252", "size": 28, "dy": 46},
+      {"text": "  │└┴┴┴── ORDER OF RECOVERY", "size": 28, "col": "dim", "dy": 46},
+      {"text": "  └────── PERIPHERY OF ORIGIN", "size": 28, "col": "dim", "dy": 62},
+      {"text": "EXCEPTION :: PERIPHERY λ", "col": "amber", "speed": 40, "beep": "warn", "glitch": 0.5},
+      {"text": "NUMBER = ONE WHOLE SPECIES, NOT ONE SPECIMEN", "col": "white", "speed": 40}
+    ]},
+    {"seg": 4, "type": "TITLE", "page": "LAMBDA.abc :: PAGE 03", "t0": 0.35, "y0": 190, "events": [
+      {"text": "PERIPHERY STUDY / SUBSTRUCTURE 3 / HABITATION BLUE", "col": "red", "size": 28, "bold": true, "center": true, "speed": 45, "beep": "hi", "gap": 0.35, "dy": 70},
+      {"text": "λ", "size": 150, "bold": true, "center": true, "speed": 0, "glitch": 1.0, "gap": 0.6, "dy": 210, "fx": "title"},
+      {"text": "ENDLESS ROCK, DENSE WITH MATTER, PLANET-SIZED CAVES", "col": "dim", "center": true, "speed": 45, "dy": 46},
+      {"text": "BIOSPHERE: ALIEN, YET NOT UNLIKE EARTH'S", "col": "dim", "size": 22, "center": true, "speed": 55}
+    ]},
+    {"seg": 5, "type": "LOG ENTRY", "page": "L-EX-01-C :: LOG 01", "window": "L-EX-01-C.abc", "y0": 110, "events": [
+      {"text": "LAMBDA EXPEDITION LOG 01 — 02/14/1999", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
+      {"text": "RECORD KEEPER :: CYNTHIA LANDON"},
+      {"text": "FORMAT :: AUDIO ONLY", "dy": 58},
+      {"text": "REASON :: PHOTOGRAPHS FROM INSIDE COME BACK CORRUPTED", "col": "red", "fx": "corrupt", "speed": 35, "glitch": 0.6, "dy": 66},
+      {"text": "SURVEY PROBE :: HABITABLE ENVIRONMENT"},
+      {"text": "SURVEY PROBE :: RETURNED INTACT", "col": "amber", "speed": 40}
+    ]},
+    {"seg": 6, "type": "LOG ENTRY", "page": "L-EX-01-C :: LOGS 02-06", "window": "L-EX-01-C.abc", "y0": 110, "events": [
+      {"text": "LAMBDA EXPEDITION LOGS 02-06", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
+      {"text": "LOCATION ...... VAST CAVERN, CEILING NOT VISIBLE"},
+      {"text": "TEMPERATURE ... ~98 DEGREES"},
+      {"text": "LIGHT ......... NO SUN. BIOLUMINESCENT FLORA", "dy": 46},
+      {"text": "                PINK / ORANGE / PURPLE", "col": "dim", "speed": 90, "dy": 58},
+      {"text": "FAUNA ......... GIANT \"BUGS ON STILTS\""},
+      {"text": "                ROACH-LIKE INSECTS, EVERYWHERE", "col": "dim", "speed": 90},
+      {"text": "                SMALL PINK LARVAL CREATURE", "col": "amber", "speed": 40, "dy": 46},
+      {"text": "                -> FLAGGED FOR LIVE CAPTURE", "col": "amber", "speed": 40}
+    ]},
+    {"seg": 7, "type": "LOG ENTRY", "page": "L-EX-01-C :: LOGS 07-10", "window": "L-EX-01-C.abc", "y0": 110, "voice_glitch": 1.3, "events": [
+      {"text": "LAMBDA EXPEDITION LOGS 07-10", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
+      {"text": "LANDON :: PERSISTENT HEAD PRESSURE", "col": "amber", "speed": 40, "dy": 58},
+      {"text": "CUTLER :: FALL. ARM BROKEN. SUIT TORN"},
+      {"text": "SWARM INSIDE SUIT :: DRAWN TO BLOOD", "col": "red", "fx": "blink", "beep": "alarm", "glitch": 0.8},
+      {"text": "CUTLER :: RECOVERING", "col": "dim", "dy": 66},
+      {"text": "DECISION :: EXPEDITIONS CONTINUE", "col": "white", "speed": 40}
+    ]},
+    {"seg": 8, "type": "LOG ENTRY", "page": "L-EX-02-C :: LOGS 11-15", "window": "L-EX-02-C.abc", "y0": 110, "voice_glitch": 1.6, "events": [
+      {"text": "LAMBDA EXPEDITION LOGS 11-15", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
+      {"text": "LANDON :: HEAD PRESSURE RETURNS. NO ONE ELSE.", "col": "amber", "speed": 40},
+      {"text": "LANDON :: \"BEING WATCHED\"", "col": "amber", "speed": 35, "dy": 58},
+      {"text": "ALPHONSO :: HELMET REMOVED", "col": "red", "glitch": 0.6},
+      {"text": "[STATIC] ██ [CHIRPING] ███ [STATIC]", "col": "red", "fx": "corrupt", "speed": 30, "beep": "alarm", "glitch": 0.9},
+      {"text": "ALPHONSO :: DECEASED. BLEEDING NOT STOPPED", "col": "red", "fx": "blink", "dy": 66},
+      {"text": "NEW TEAM LEADER :: C. LANDON", "col": "white", "speed": 40}
+    ]},
+    {"seg": 9, "type": "LOG ENTRY", "page": "L-EX-02-C :: LOGS 16-19", "window": "L-EX-02-C.abc", "y0": 110, "voice_glitch": 1.2, "events": [
+      {"text": "LAMBDA EXPEDITION LOGS 16-19", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
+      {"text": "TEAM :: LANDON, MARIAH, KATE, DANA"},
+      {"text": "TRACKED :: GRUB + LARGER GUARDIAN"},
+      {"text": "FOUND :: CENTRAL HIVE", "col": "white", "glitch": 0.5, "dy": 58},
+      {"text": "CENTRE :: ONE MASSIVE CREATURE. OTHERS REVERENT.", "col": "amber", "speed": 35},
+      {"text": "LANDON :: HEAD PRESSURE EASES NEAR HER", "col": "amber", "speed": 35, "dy": 66},
+      {"text": "END OF LOGS", "col": "dim", "fx": "blink", "speed": 30}
+    ]},
+    {"seg": 10, "type": "TABLE", "page": "LAMBDA.abc :: λ-0331", "y0": 100, "events": [
+      {"text": "SPECIES λ-0331 :: GRUB FAMILY", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "λ-0331-A ...... BROODMOTHER", "size": 28, "dy": 40},
+      {"text": "                INTELLIGENT. PSYCHIC. RESISTS THE MASS", "col": "amber", "speed": 40, "dy": 50},
+      {"text": "λ-0331-B ...... AUNT", "size": 28, "dy": 46},
+      {"text": "λ-0331-C ...... SISTER", "size": 28, "dy": 46},
+      {"text": "λ-0331-D ...... LARVAE (GRUB)", "size": 28, "dy": 46},
+      {"text": "λ-█3█1-█ ...... █&█ █.█", "size": 28, "col": "red", "fx": "corrupt", "glitch": 0.9, "speed": 30, "dy": 50},
+      {"text": "[ERROR: CORRUPTED SEGMENT]", "col": "red", "fx": "blink", "beep": "warn"}
+    ]},
+    {"seg": 11, "type": "DATA PAGE", "page": "LAMBDA.abc :: λ-0034 / RESEARCH NOTES", "y0": 100, "events": [
+      {"text": "FILE λ-0034 :: RESEARCH NOTES 1999, LAB63-SB03", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "SUBJECT ....... LAMBDA ROACH"},
+      {"text": "ENTRY ......... SLIPS THROUGH ON EVERY CROSSING"},
+      {"text": "                NESTS IN WALLS AND VENTS", "col": "dim", "speed": 90},
+      {"text": "BIOLOGY ....... ABSORBS MATERIALS. PREFERS METALS"},
+      {"text": "BREEDER ....... CONSUMES ITS MATE"},
+      {"text": "                PASSES MATERIAL TASTE TO YOUNG", "col": "dim", "speed": 90, "dy": 58},
+      {"text": "MILITARY USE .. EXPLOSIVE BREEDERS IN A CITY", "col": "red", "speed": 35, "beep": "warn", "glitch": 0.7}
+    ]},
+    {"seg": 12, "type": "TABLE", "page": "LAMBDA.abc :: SPECIES INDEX", "y0": 100, "events": [
+      {"text": "SPECIES INDEX :: SURVIVING ENTRIES", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "λ-0003 ...... STRIDER ..... LARGE, DOCILE WADER", "size": 28, "dy": 46},
+      {"text": "λ-0004 ...... SPRIDER ..... AGGRESSIVE. THROAT CLAWS", "size": 28, "col": "amber", "dy": 46},
+      {"text": "λ-0016 ...... BARNACLE .... SPORES GROW IN HUMANS", "size": 28, "col": "red", "glitch": 0.5, "dy": 46},
+      {"text": "λ-0029 ...... VELVET PINE", "size": 28, "col": "dim", "dy": 46},
+      {"text": "λ-0409 ...... CINDER MOSS", "size": 28, "col": "dim", "dy": 46},
+      {"text": "λ-████ ...... SOCIAL ROACH  SAPIENT", "size": 28, "col": "white", "fx": "corrupt", "speed": 35, "dy": 46},
+      {"text": "              LANGUAGE / WRITING / TRADE", "col": "dim", "speed": 60}
+    ]},
+    {"seg": 13, "type": "DIRECTIVE", "page": "PRIORITY.abc :: λ-3234", "window": "PRIORITY.abc", "y0": 120, "events": [
+      {"text": ">> HIGH PRIORITY // λ-3234 \"DIVER\"", "col": "amber", "bold": true, "speed": 55, "beep": "warn", "dy": 62},
+      {"text": "COLOSSAL FLYER. SKIMS BETWEEN PERIPHERIES.", "dy": 58},
+      {"text": "ALIGNMENT TETHER :: LOST", "col": "red", "glitch": 0.6},
+      {"text": "ORDER :: LOCATE AND SNARE AGAIN", "col": "white", "dy": 58},
+      {"text": "RISK :: CRASH INTO ANOTHER SUBFACILITY", "col": "red", "fx": "blink", "beep": "alarm", "glitch": 0.7, "dy": 66},
+      {"text": "STATUS :: ENDLING. STILL SEEKING A MATE.", "col": "amber", "speed": 35}
+    ]},
+    {"seg": 14, "type": "DIRECTIVE", "page": "LAMBDA.abc :: LDNA", "y0": 120, "events": [
+      {"text": ">> RESEARCH YIELD // LAMBDA LABS", "col": "amber", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "PRODUCTS DERIVED FROM LAMBDA ORGANIC LIFE"},
+      {"text": "COST :: THE TEST SUBJECTS", "col": "dim", "speed": 40, "dy": 70},
+      {"text": "WARNING: USE OF LAMBDA ORGANISM LDNA", "col": "red", "fx": "blink", "beep": "warn", "glitch": 0.6},
+      {"text": "IS STILL UNDER EXPERIMENTAL TESTING.", "col": "red", "dy": 70},
+      {"text": "λ-0331-B DNA -> BONE GROWN IN HAND -> SPEAR", "col": "white", "speed": 40}
+    ]},
+    {"seg": 15, "type": "ENDING", "page": "LAMBDA", "y0": 200, "crash": true, "voice_glitch": 2.0, "hold": 2.4, "events": [
+      {"text": "> HABITATION BLUE :: ABANDONED 12/16/2005", "col": "dim", "speed": 50, "dy": 50, "gap": 0.3},
+      {"text": "> END OF RECOVERED DATA.", "col": "dim", "speed": 50, "dy": 50, "gap": 0.3},
+      {"text": "> OPEN PERIPHERY: λ", "col": "white", "speed": 45, "gap": 0.4, "dy": 50},
+      {"text": "  ACCESS UNAVAILABLE", "col": "red", "fx": "blink", "speed": 60, "beep": "alarm", "glitch": 0.8},
+      {"text": "SIGNAL LOST", "col": "red", "size": 90, "bold": true, "center": true, "speed": 0, "clear": true, "fx": "blink_slow", "y": 300}
+    ]},
+    {"type": "CREDITS", "page": "", "credits": true, "no_out": true, "t0": 0.5, "y0": 290, "hold": 3.2, "events": [
+      {"text": "FAN-MADE", "col": "dim", "center": true, "speed": 0, "gap": 0.3, "dy": 46},
+      {"text": "SOURCE: WHITE KNUCKLE WIKI — LAMBDA PERIPHERY, PERIPHERY,", "col": "dim", "size": 20, "center": true, "speed": 0, "gap": 0.3, "dy": 32},
+      {"text": "SUBSTRUCTURE 3, COMPUTER DOCUMENTS (CC BY-SA 4.0)", "col": "dim", "size": 20, "center": true, "speed": 0, "gap": 0.3, "dy": 40},
+      {"text": "whiteknuckle.miraheze.org", "col": "dim", "size": 20, "center": true, "speed": 0, "gap": 0.3, "dy": 40},
+      {"text": "WHITE KNUCKLE © DARK MACHINE GAMES / DREADXP", "col": "dim", "size": 22, "center": true, "speed": 0}
+    ]}
+  ]
+}

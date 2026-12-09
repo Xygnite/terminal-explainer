@@ -1,0 +1,21 @@
+[TEST FIXTURE - fictional source notes written for testing the skill, not real game lore]
+
+Document: H07-QRT.abc  (Habitation Block 07 quarantine report), 3 pages recovered, page 2 missing.
+
+Page 1
+Filed by: Supervisor Owen Draycott, Habitation Services, SB-02.
+Habitation Block 07 housed 212 maintenance workers on the lower ring of Substructure 9.
+On cycle 4417 the block's air scrubbers began venting a grey particulate. Workers called it "ash".
+Within two cycles, 31 residents reported hearing knocking inside the walls.
+
+Page 3
+Cycle 4421: Block 07 sealed by order of the Authority Board. Code: SAPS-12 (full quarantine).
+Residents inside at the time of sealing: 188. Residents evacuated before sealing: 24.
+Drones were posted at all four access hatches. Food deliveries continued for nine cycles.
+Cycle 4430: deliveries stopped. The report gives no reason.
+
+Page 4
+Final entry, unsigned: "The knocking has stopped. We are not opening it."
+Status of Block 07 at time of filing: sealed. Status of residents: not recorded.
+
+Credit: White Knuckle Wiki (whiteknuckle.miraheze.org), CC BY-SA 4.0. White Knuckle (c) Dark Machine Games / DreadXP.

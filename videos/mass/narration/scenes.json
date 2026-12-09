@@ -1,0 +1,588 @@
+{
+  "output": "mass-v2.mp4",
+  "theme": "amber",
+  "header": [
+    "DEEP STORAGE :: MAINT-TERM 07",
+    "SRA HAZARD ARCHIVE"
+  ],
+  "scenes": [
+    {
+      "type": "DISK",
+      "disk": {
+        "label": "SRA_CLASS7",
+        "files": [
+          "UNCAT-1.abc",
+          "face.abc",
+          "hunter.abc"
+        ],
+        "open": 0
+      },
+      "events": []
+    },
+    {
+      "seg": 1,
+      "type": "BOOT",
+      "page": "ARCHIVE SEARCH",
+      "t0": 0.5,
+      "y0": 110,
+      "events": [
+        {
+          "text": "> BOOT SEQUENCE ............................ OK",
+          "speed": 80,
+          "beep": "hi"
+        },
+        {
+          "text": "> MOUNTING /SRA/HAZARD_ARCHIVE ............. OK",
+          "speed": 80
+        },
+        {
+          "text": "> QUERY: \"UNCAT-1\"",
+          "speed": 22,
+          "gap": 0.4
+        },
+        {
+          "text": "> 1 MATCH :: UNCAT-1.abc (+2 LINKED ENTRIES)",
+          "col": "white",
+          "speed": 60,
+          "beep": "hi",
+          "dy": 60
+        },
+        {
+          "text": "__progress__",
+          "speed": 1.8,
+          "gap": 0.25,
+          "dy": 60
+        },
+        {
+          "text": "! DATA INTEGRITY: PARTIAL",
+          "col": "amber",
+          "speed": 60,
+          "beep": "warn",
+          "glitch": 0.6
+        }
+      ]
+    },
+    {
+      "seg": 2,
+      "type": "TITLE",
+      "page": "UNCAT-1.abc :: PAGE 01",
+      "t0": 0.35,
+      "y0": 190,
+      "events": [
+        {
+          "text": "CLASS 7 HAZARD / SUPERSTRUCTURE RESEARCH AUTHORITY",
+          "col": "red",
+          "size": 28,
+          "bold": true,
+          "center": true,
+          "speed": 45,
+          "beep": "hi",
+          "gap": 0.35,
+          "dy": 70
+        },
+        {
+          "text": "UNCAT-1",
+          "size": 150,
+          "bold": true,
+          "center": true,
+          "speed": 0,
+          "glitch": 1.0,
+          "gap": 0.6,
+          "dy": 210,
+          "fx": "title"
+        },
+        {
+          "text": "\"THE MASS\" // FIRST AND ONLY CLASS 7 OBJECT",
+          "col": "dim",
+          "center": true,
+          "speed": 45,
+          "dy": 46
+        },
+        {
+          "text": "CIVILIZATION-ENDING RISK. CAN BE SLOWED OR MADE DORMANT.",
+          "col": "dim",
+          "size": 22,
+          "center": true,
+          "speed": 55
+        }
+      ]
+    },
+    {
+      "seg": 3,
+      "type": "DATA PAGE",
+      "page": "UNCAT-1.abc :: PAGE 02 / ORIGIN",
+      "y0": 100,
+      "events": [
+        {
+          "text": "FILE UNCAT-1.abc :: PAGE 02",
+          "col": "white",
+          "bold": true,
+          "speed": 55,
+          "beep": "hi",
+          "dy": 62
+        },
+        {
+          "text": "SUBJECT ....... UNCAT-1 \"THE MASS\""
+        },
+        {
+          "text": "DISCOVERED .... HABITATION BLUE, 1999"
+        },
+        {
+          "text": "ORIGIN THEORY . LAMBDA PERIPHERY",
+          "dy": 58
+        },
+        {
+          "text": "                REJECTED: BIOLOGY INCONSISTENT",
+          "col": "red",
+          "speed": 60,
+          "glitch": 0.5
+        },
+        {
+          "text": "                WITH LAMBDA WILDLIFE",
+          "col": "dim",
+          "speed": 90,
+          "dy": 58
+        },
+        {
+          "text": "TRUE ORIGIN ... DATA UNAVAILABLE",
+          "col": "amber",
+          "speed": 35,
+          "fx": "blink"
+        }
+      ]
+    },
+    {
+      "seg": 4,
+      "type": "LOG ENTRY",
+      "page": "UNCAT-1.abc :: CONTAINMENT RECORD",
+      "y0": 110,
+      "events": [
+        {
+          "text": "CONTAINMENT RECORD — 1999",
+          "col": "white",
+          "bold": true,
+          "speed": 55,
+          "beep": "hi",
+          "dy": 66
+        },
+        {
+          "text": "INTERLOCK CHAMBER FLOODED :: K-COOLANT"
+        },
+        {
+          "text": "FEED LINES TO LPC REACTOR :: CUT"
+        },
+        {
+          "text": "BAIT :: PERSONNEL, NOT INFORMED",
+          "col": "amber",
+          "speed": 40,
+          "dy": 66,
+          "gap": 0.4
+        },
+        {
+          "text": "ABSORBED BEFORE CONTAINMENT :: ~24 STAFF",
+          "col": "red",
+          "glitch": 0.7,
+          "speed": 35
+        },
+        {
+          "text": "STATUS :: CONTAINED",
+          "col": "dim"
+        }
+      ]
+    },
+    {
+      "seg": 5,
+      "type": "DATA PAGE",
+      "page": "UNCAT-1.abc :: PAGE 07 / BIOLOGY",
+      "y0": 100,
+      "events": [
+        {
+          "text": "FILE UNCAT-1.abc :: PAGE 07",
+          "col": "white",
+          "bold": true,
+          "speed": 55,
+          "beep": "hi",
+          "dy": 62
+        },
+        {
+          "text": "CLASS ......... NON-AXIAL PREDATOR"
+        },
+        {
+          "text": "METHOD ........ ATOMIC-LEVEL FLESH BONDING",
+          "glitch": 0.4
+        },
+        {
+          "text": "                PROTEINS RECONFIGURED",
+          "col": "dim",
+          "speed": 90
+        },
+        {
+          "text": "                CELLS KEPT ALIVE, SUBSERVIENT",
+          "col": "dim",
+          "speed": 90,
+          "dy": 58
+        },
+        {
+          "text": "PREY .......... ANIMAL LIFE: ACCEPTED"
+        },
+        {
+          "text": "PREFERENCE .... SAPIENT LIFE",
+          "col": "white"
+        },
+        {
+          "text": "                SPECIFICALLY: HUMAN",
+          "col": "red",
+          "speed": 30,
+          "glitch": 0.6
+        }
+      ]
+    },
+    {
+      "seg": 6,
+      "type": "DIRECTIVE",
+      "page": "STANDING ORDERS",
+      "y0": 120,
+      "events": [
+        {
+          "text": ">> PROJECT NOTE // QUIET COMPUTING",
+          "col": "amber",
+          "bold": true,
+          "speed": 55,
+          "beep": "hi",
+          "dy": 62
+        },
+        {
+          "text": "UNCAT-1 TISSUE -> PSEUDO-NEURONS -> SAPS UPGRADE",
+          "speed": 50,
+          "dy": 80,
+          "gap": 0.5
+        },
+        {
+          "text": ">> STANDING ORDER // CONTAINMENT FAILSAFE",
+          "col": "amber",
+          "bold": true,
+          "speed": 55,
+          "beep": "warn",
+          "dy": 62
+        },
+        {
+          "text": "ERASERS + NUCLEAR DEVICES: EVERY SUBSTRUCTURE",
+          "col": "white",
+          "speed": 45,
+          "dy": 62
+        },
+        {
+          "text": "IF UNCAT-1 ESCAPES :: SAPS DETONATES NEAREST",
+          "col": "red",
+          "fx": "blink",
+          "speed": 45,
+          "beep": "alarm",
+          "glitch": 0.7
+        }
+      ]
+    },
+    {
+      "seg": 7,
+      "type": "LOG ENTRY",
+      "page": "UNCAT-1.abc :: INCIDENT LOG",
+      "y0": 110,
+      "voice_glitch": 1.4,
+      "events": [
+        {
+          "text": "INCIDENT LOG — 2008-12-15",
+          "col": "white",
+          "bold": true,
+          "speed": 55,
+          "beep": "hi",
+          "dy": 66
+        },
+        {
+          "text": "CONTAINMENT CELL, HABITATION BLUE :: BREACHED",
+          "col": "red",
+          "fx": "blink",
+          "beep": "alarm",
+          "glitch": 0.8
+        },
+        {
+          "text": "DISPOSED TO :: DEEP STORAGE FACILITY",
+          "dy": 58
+        },
+        {
+          "text": "OPERATOR ... ██████ :: UNKNOWN",
+          "col": "red",
+          "fx": "corrupt",
+          "speed": 30
+        },
+        {
+          "text": "PROCEDURE :: EMERGENCY CLASS 7 DISPOSAL",
+          "col": "amber",
+          "speed": 35
+        }
+      ]
+    },
+    {
+      "seg": 8,
+      "type": "LOG ENTRY",
+      "page": "UNCAT-1.abc :: STATUS",
+      "y0": 120,
+      "voice_glitch": 1.3,
+      "events": [
+        {
+          "text": "STATUS UPDATE — ABANDONMENT +33Y 9M",
+          "col": "white",
+          "bold": true,
+          "speed": 55,
+          "beep": "hi",
+          "dy": 66
+        },
+        {
+          "text": "TRIGGER :: PRESENCE OF A LONE CLIMBER"
+        },
+        {
+          "text": "UNCAT-1 :: ACTIVE",
+          "col": "red",
+          "fx": "blink",
+          "beep": "alarm",
+          "glitch": 0.8,
+          "dy": 66
+        },
+        {
+          "text": "FLOODING :: SUBSTRUCTURE 17",
+          "col": "amber",
+          "speed": 40
+        },
+        {
+          "text": "FLOODING :: SUBSTRUCTURE 3",
+          "col": "amber",
+          "speed": 40
+        },
+        {
+          "text": "VECTOR :: UPWARD, AFTER PREY",
+          "col": "dim",
+          "speed": 35
+        }
+      ]
+    },
+    {
+      "seg": 9,
+      "type": "DATA PAGE",
+      "page": "face.abc :: LINKED ENTRY 1",
+      "window": "face.abc",
+      "y0": 100,
+      "events": [
+        {
+          "text": "LINKED ENTRY 1 :: \"THE FACE\"",
+          "col": "white",
+          "bold": true,
+          "speed": 55,
+          "beep": "hi",
+          "dy": 62
+        },
+        {
+          "text": "BREACH ........ DEEP SUBSTRUCTURE LOCKDOWN HATCH",
+          "col": "red",
+          "glitch": 0.7
+        },
+        {
+          "text": "EVENT ......... MOLECULAR REFORMATION"
+        },
+        {
+          "text": "SPLIT FORM .... THE FACE",
+          "col": "white",
+          "speed": 35,
+          "glitch": 0.5,
+          "dy": 58
+        },
+        {
+          "text": "PURPOSE ....... CROSS THE ABYSS, INTERCEPT"
+        },
+        {
+          "text": "REMAINDER ..... LIQUID, FAR BELOW",
+          "col": "dim"
+        },
+        {
+          "text": "                ON THE CAVITY FLOOR",
+          "col": "dim",
+          "speed": 90
+        }
+      ]
+    },
+    {
+      "seg": 10,
+      "type": "DATA PAGE",
+      "page": "hunter.abc :: LINKED ENTRY 2",
+      "window": "hunter.abc",
+      "y0": 100,
+      "events": [
+        {
+          "text": "LINKED ENTRY 2 :: \"THE HUNTER\"",
+          "col": "white",
+          "bold": true,
+          "speed": 55,
+          "beep": "hi",
+          "dy": 62
+        },
+        {
+          "text": "LOCATION ...... THE NEST",
+          "dy": 58
+        },
+        {
+          "text": "NO PROTECTION . PURSUIT INTO THE HOT ZONE",
+          "col": "red",
+          "glitch": 0.5
+        },
+        {
+          "text": "MOTHER'S PROTECTION",
+          "col": "amber",
+          "dy": 58
+        },
+        {
+          "text": "SPLIT FORM .... THE HUNTER",
+          "col": "white",
+          "speed": 35,
+          "glitch": 0.5
+        },
+        {
+          "text": "ADAPTED TO .... INFESTED LABS CORRIDORS"
+        },
+        {
+          "text": "> MOTHER WARNS OF A BEAST.",
+          "col": "amber",
+          "speed": 35,
+          "dy": 58
+        }
+      ]
+    },
+    {
+      "seg": 11,
+      "type": "LOG ENTRY",
+      "page": "UNCAT-1.abc :: FINAL STATUS",
+      "y0": 110,
+      "voice_glitch": 1.8,
+      "events": [
+        {
+          "text": "FINAL STATUS — FEEDING TROUGH",
+          "col": "white",
+          "bold": true,
+          "speed": 55,
+          "beep": "hi",
+          "dy": 66
+        },
+        {
+          "text": "LIQUID FORM :: PURSUIT RESUMED"
+        },
+        {
+          "text": "SPLIT FORM 3 :: TARGET SAPS",
+          "col": "red",
+          "glitch": 0.7,
+          "dy": 62
+        },
+        {
+          "text": "SAPS ASSIMILATION ..... COMPLETE",
+          "col": "red",
+          "fx": "blink",
+          "beep": "alarm",
+          "glitch": 0.9
+        },
+        {
+          "text": "FACILITY CONTROL ...... UNCAT-1",
+          "col": "amber",
+          "speed": 35
+        },
+        {
+          "text": "ANNOUNCER VOICE ....... \"WE\"",
+          "col": "amber",
+          "speed": 30
+        }
+      ]
+    },
+    {
+      "seg": 12,
+      "type": "ENDING",
+      "page": "UNCAT-1",
+      "y0": 200,
+      "crash": true,
+      "voice_glitch": 2.0,
+      "events": [
+        {
+          "text": "> END OF RECOVERED DATA.",
+          "col": "dim",
+          "speed": 50,
+          "dy": 50,
+          "gap": 0.3
+        },
+        {
+          "text": "> OPEN FILE: UNCAT-1 \"THE MASS\"",
+          "col": "white",
+          "speed": 45,
+          "gap": 0.4,
+          "dy": 50
+        },
+        {
+          "text": "  ACCESS DENIED — SYSTEM UNDER UNCAT-1 CONTROL",
+          "col": "red",
+          "fx": "blink",
+          "speed": 60,
+          "beep": "alarm",
+          "glitch": 0.8
+        },
+        {
+          "text": "SIGNAL LOST",
+          "col": "red",
+          "size": 90,
+          "bold": true,
+          "center": true,
+          "speed": 0,
+          "clear": true,
+          "fx": "blink_slow",
+          "y": 300
+        }
+      ],
+      "hold": 2.4
+    },
+    {
+      "type": "CREDITS",
+      "page": "",
+      "credits": true,
+      "no_out": true,
+      "t0": 0.5,
+      "y0": 290,
+      "hold": 3.2,
+      "events": [
+        {
+          "text": "FAN-MADE",
+          "col": "dim",
+          "center": true,
+          "speed": 0,
+          "gap": 0.3,
+          "dy": 46
+        },
+        {
+          "text": "SOURCE: WHITE KNUCKLE WIKI — MASS, FACE, HUNTER (CC BY-SA 4.0)",
+          "col": "dim",
+          "size": 20,
+          "center": true,
+          "speed": 0,
+          "gap": 0.3,
+          "dy": 40
+        },
+        {
+          "text": "whiteknuckle.miraheze.org",
+          "col": "dim",
+          "size": 20,
+          "center": true,
+          "speed": 0,
+          "gap": 0.3,
+          "dy": 40
+        },
+        {
+          "text": "WHITE KNUCKLE © DARK MACHINE GAMES / DREADXP",
+          "col": "dim",
+          "size": 22,
+          "center": true,
+          "speed": 0
+        }
+      ]
+    }
+  ]
+}

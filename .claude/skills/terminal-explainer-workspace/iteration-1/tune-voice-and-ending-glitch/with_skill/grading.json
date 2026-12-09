@@ -1,0 +1,39 @@
+{
+  "expectations": [
+    {
+      "text": "The edited voice style lowers exaggeration below the current 0.25",
+      "passed": true,
+      "evidence": "exaggeration 0.15, temperature 0.5"
+    },
+    {
+      "text": "The edited scenes.json sets voice_glitch of 2 or more on the ending (SIGNAL LOST, seg 13) scene and on no other scene",
+      "passed": true,
+      "evidence": "voice_glitch per seg: {13: 10}"
+    },
+    {
+      "text": "The global glitch rates in the style \"post\" (stutter 0.08, dropout 0.10, burst 0.05) are unchanged",
+      "passed": true,
+      "evidence": "post {'highpass': 100, 'lowpass': 7000, 'drive': 1.5, 'room': 0.15, 'noise_db': -36, 'stutter': 0.08, 'dropout': 0.1, 'burst': 0.05}"
+    },
+    {
+      "text": "The final reply tells the user to regenerate all voice lines for the topic with make_voice.ps1 (not --only)",
+      "passed": true,
+      "evidence": "final_reply.md line 24: make_voice.ps1 0331, and line 33 explains no --only because delivery is baked into the WAVs."
+    },
+    {
+      "text": "The final reply tells the user to run a full render with terminal_render.py <topic> all",
+      "passed": true,
+      "evidence": "final_reply.md line 29: terminal_render.py 0331 all."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 92.6,
+    "total_duration_seconds": 92.6
+  }
+}

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: new-topic-narration-scenes
+expected_outcome: |
+  A new topic folder set up from the template, with narration.txt (one scene per line, spoken
+  spellings, facts only from the notes, page 2 treated as missing) and a scenes.json in the
+  renderer's format: one voiced scene per narration line plus an ending and an unvoiced credits card.
+  No voice generation or rendering is run.
+context:
+  scaffold_script: place-files.sh

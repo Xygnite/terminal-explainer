@@ -1,0 +1,14 @@
+# local-only repo for tracking code changes (created 2026-12-09); media and models stay out
+tools/tts/chatterbox/.venv/
+tools/tts/models/
+videos/*/build/
+videos/*/result/
+videos/*/voices/
+videos/*/clips/
+*.mp4
+*.wav
+*.mp3
+*.blend
+*.blend1
+__pycache__/
+.superpowers/

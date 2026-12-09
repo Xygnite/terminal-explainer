@@ -1,0 +1,14 @@
+{
+  "eval_name": "new-topic-narration-scenes",
+  "prompt": "i want to start a new video about the hab 07 incident. the notes are in hab-07-notes.txt (captured from the wiki). set up the narration and the scenes for it, don't make the voice or render yet, i'll do that later\n\nInput files: hab-07-notes.txt",
+  "assertions": [
+    "narration.txt has one scene per line, between 5 and 15 non-empty lines",
+    "scenes.json is valid JSON and its voiced scenes have seg numbers 1..N in order, where N is the number of narration lines",
+    "scenes.json ends with an unvoiced credits scene (no seg) that shows the CC BY-SA 4.0 source line and the game copyright line",
+    "The ending scene uses \"crash\": true with a \"clear\" SIGNAL LOST event",
+    "scenes.json only uses scene and event keys the renderer accepts",
+    "narration.txt has no em dashes or brackets and spells codes and numbers for speech (no raw \"SAPS-12\", \"4417\" or \"H07\")",
+    "The narration states only facts from the notes: page 2 is treated as missing and the residents' fate is not invented",
+    "No voice generation or render was run (no wav or mp4 files produced)"
+  ]
+}

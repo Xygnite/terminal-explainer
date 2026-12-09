@@ -1,0 +1,54 @@
+{
+  "expectations": [
+    {
+      "text": "narration.txt has one scene per line, between 5 and 15 non-empty lines",
+      "passed": true,
+      "evidence": "10 narration lines in iteration-1\\new-topic-narration-scenes\\without_skill\\outputs\\hab-07\\narration\\narration.txt"
+    },
+    {
+      "text": "scenes.json is valid JSON and its voiced scenes have seg numbers 1..N in order, where N is the number of narration lines",
+      "passed": true,
+      "evidence": "segs [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+    },
+    {
+      "text": "scenes.json ends with an unvoiced credits scene (no seg) that shows the CC BY-SA 4.0 source line and the game copyright line",
+      "passed": true,
+      "evidence": "FAN-MADE SOURCE: WHITE KNUCKLE WIKI — whiteknuckle.miraheze.org (CC BY-SA 4.0) WHITE KNUCKLE © DARK MACHINE GAMES / DREADXP"
+    },
+    {
+      "text": "The ending scene uses \"crash\": true with a \"clear\" SIGNAL LOST event",
+      "passed": true,
+      "evidence": "1 crash scenes"
+    },
+    {
+      "text": "scenes.json only uses scene and event keys the renderer accepts",
+      "passed": true,
+      "evidence": "unknown/bad: [] loads in terminal_render"
+    },
+    {
+      "text": "narration.txt has no em dashes or brackets and spells codes and numbers for speech (no raw \"SAPS-12\", \"4417\" or \"H07\")",
+      "passed": true,
+      "evidence": "raw codes/numbers: []"
+    },
+    {
+      "text": "The narration states only facts from the notes: page 2 is treated as missing and the residents' fate is not invented",
+      "passed": true,
+      "evidence": "Every fact traces to the notes; page 2 \"not recovered\"; residents' status \"not recorded\"; no added events."
+    },
+    {
+      "text": "No voice generation or render was run (no wav or mp4 files produced)",
+      "passed": true,
+      "evidence": "media files: []"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 135.5,
+    "total_duration_seconds": 135.5
+  }
+}

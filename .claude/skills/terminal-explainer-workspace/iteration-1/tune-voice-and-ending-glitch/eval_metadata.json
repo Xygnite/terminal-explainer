@@ -1,0 +1,11 @@
+{
+  "eval_name": "tune-voice-and-ending-glitch",
+  "prompt": "the narrator on the lambda 0331 video still sounds a bit too dramatic/emotional. also i want the glitches on the voice to be way heavier but only on the last scene (the signal lost one), the rest can stay how they are. make the changes and tell me exactly what i need to run after",
+  "assertions": [
+    "The edited voice style lowers exaggeration below the current 0.25",
+    "The edited scenes.json sets voice_glitch of 2 or more on the ending (SIGNAL LOST, seg 13) scene and on no other scene",
+    "The global glitch rates in the style \"post\" (stutter 0.08, dropout 0.10, burst 0.05) are unchanged",
+    "The final reply tells the user to regenerate all voice lines for the topic with make_voice.ps1 (not --only)",
+    "The final reply tells the user to run a full render with terminal_render.py <topic> all"
+  ]
+}

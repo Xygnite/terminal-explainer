@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "files",
+      "runtimeExecutable": "C:/Users/ricon/Documents/Projects/video-ai/tools/tts/chatterbox/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "C:/Users/ricon/Documents/Projects/video-ai"],
+      "port": 8765
+    }
+  ]
+}

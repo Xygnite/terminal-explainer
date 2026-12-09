@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tune-voice-and-ending-glitch
+expected_outcome: |
+  Lowers the delivery's emotional intensity in the voice style (exaggeration, possibly temperature),
+  raises voice glitches only on the ending scene through its per-scene setting in scenes.json, leaves
+  other scenes alone, and gives the exact commands: regenerate the voice, then a full render.
