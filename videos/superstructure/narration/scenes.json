@@ -1,0 +1,187 @@
+{
+  "output": "superstructure-v1.mp4",
+  "theme": "amber",
+  "header": ["SUBSTRUCTURE 17 :: MAINT-TERM 03", "RMSS MASTER RECORD"],
+  "scenes": [
+    {"seg": 1, "type": "HOOK", "hook": {"clip": "clips/hook.mp4", "cam": "CAM 07 // SB03 SURFACE ACCESS", "sub": "HAB. BLUE :: TUNNEL 01", "status": "ROUTE: SEALED", "reconstruction": true, "window": "CAM 07 // SURFACE ACCESS"}},
+
+    {"type": "DISK", "disk": {"label": "RMSS_ARCHIVE", "files": ["superstructure.abc", "itaa.abc", "timeline.abc"], "open": 0}, "events": []},
+
+    {"seg": 2, "type": "BOOT", "page": "ARCHIVE SEARCH", "t0": 0.5, "y0": 110, "events": [
+      {"text": "> BOOT SEQUENCE ............................ OK", "speed": 80, "beep": "hi"},
+      {"text": "> MOUNTING /SB17/FACILITY_ARCHIVE .......... OK", "speed": 80},
+      {"text": "> QUERY: \"SUPERSTRUCTURE\"", "speed": 22, "gap": 0.4},
+      {"text": "> 1 MASTER RECORD :: 21 LINKED ENTRIES", "col": "white", "speed": 60, "beep": "hi", "dy": 60},
+      {"text": "__progress__", "speed": 1.8, "gap": 0.25, "dy": 60},
+      {"text": "! DATA INTEGRITY: PARTIAL", "col": "amber", "speed": 60, "beep": "warn", "glitch": 0.6},
+      {"text": "! SOURCES: PARTLY UNVERIFIED", "col": "amber", "speed": 60}
+    ]},
+
+    {"seg": 3, "type": "TITLE", "page": "superstructure.abc :: PAGE 01", "t0": 0.35, "y0": 190, "events": [
+      {"text": "SITE RECORD // ITAA EYES ONLY", "col": "red", "size": 28, "bold": true, "center": true, "speed": 45, "beep": "hi", "gap": 0.35, "dy": 70},
+      {"text": "RMSS", "size": 150, "bold": true, "center": true, "speed": 0, "glitch": 1.0, "gap": 0.6, "dy": 210, "fx": "title"},
+      {"text": "RUBY MOUNTAINS SUPERSTRUCTURE // NEVADA, USA", "col": "dim", "center": true, "speed": 45, "dy": 46},
+      {"text": "DISCOVERED 1987 // ORIGIN: DATA UNAVAILABLE", "col": "dim", "size": 22, "center": true, "speed": 55}
+    ]},
+
+    {"seg": 4, "type": "DATA PAGE", "page": "itaa.abc :: PAGE 01 / AUTHORITY", "window": "itaa.abc", "y0": 100, "events": [
+      {"text": "FILE itaa.abc :: PAGE 01", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "DISCOVERED BY .. INSTITUTION FOR TECHNOLOGICAL"},
+      {"text": "                 ACTION AND ADVOCACY (ITAA)", "dy": 58},
+      {"text": "STATUS ......... NON-GOVERNMENTAL  [SRC: UNVERIFIED]", "col": "dim", "speed": 70},
+      {"text": "MEMBERS ........ QUIET COMPUTING / HES / DRAKE / MCCARRAN", "col": "dim", "speed": 70, "dy": 58},
+      {"text": "WORK ........... CLAIMED, MAPPED, STUDIED, TRANSFORMED"},
+      {"text": "GOVERNED BY .... SUPERSTRUCTURE RESEARCH AUTHORITY (SRA)", "col": "white", "speed": 40}
+    ]},
+
+    {"seg": 5, "type": "DATA PAGE", "page": "superstructure.abc :: PAGE 02 / STRUCTURE", "y0": 100, "events": [
+      {"text": "FILE superstructure.abc :: PAGE 02", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "UNIT ........... SUBSTRUCTURE"},
+      {"text": "FORM ........... VERTICAL TOWER, SEVERAL KM TALL", "dy": 58},
+      {"text": "PURPOSE ........ ONE EACH :: MANY STUDY PERIPHERIES", "dy": 58},
+      {"text": "SOME HOLD ...... PERIPHERY CATALYST REACTOR (PCR)", "col": "white"},
+      {"text": "                 TWISTS THE AXIS OF REALITY", "col": "amber", "speed": 35, "glitch": 0.5},
+      {"text": "                 OPENS A WAY INTO A PERIPHERY", "col": "amber", "speed": 35}
+    ]},
+
+    {"seg": 6, "type": "LOG ENTRY", "page": "timeline.abc :: 2003-2005", "window": "timeline.abc", "y0": 110,
+     "image": {"src": "clips/post.mp4", "label": "CAM 02 // SB03 CHECKPOINT"}, "events": [
+      {"text": "ACCESS RECORD — 2003 / 2005", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
+      {"text": "07/01/03 :: X-LEVEL STAFF"},
+      {"text": "            EVACUATE BY THE 9TH", "col": "dim", "speed": 80, "dy": 52},
+      {"text": "07/10/03 :: SURFACE PASSAGES RESTRICTED", "col": "amber", "speed": 40},
+      {"text": "07/23/03 :: FOOD RATIONING BEGINS", "dy": 62},
+      {"text": "12/16/05 :: SURFACE ROUTE CLOSED", "col": "red", "speed": 32, "beep": "warn", "glitch": 0.6},
+      {"text": "            REASON: \"FOR YOUR SAFETY\"", "col": "dim", "speed": 60}
+    ]},
+
+    {"seg": 7, "type": "CAM FEED", "page": "superstructure.abc :: THE LIE", "voice_glitch": 1.4,
+     "feed": {"clip": "clips/sealed.mp4", "cam": "CAM 03 // SB03 BLAST DOOR", "status": "SURFACE: UNINHABITABLE?", "reconstruction": true}, "events": [
+      {"text": "CORE RECORDS :: SURFACE TRANSPORT, SURFACE OFFICES, A SEAL", "col": "white", "bold": true, "speed": 50, "beep": "hi", "dy": 46},
+      {"text": "FILED AS :: THE LIE", "col": "red", "fx": "blink", "speed": 30, "beep": "alarm", "glitch": 0.8}
+    ]},
+
+    {"seg": 8, "type": "DATA PAGE", "page": "superstructure.abc :: SB03", "y0": 100,
+     "image": {"src": "clips/tunnel.mp4", "label": "CAM 01 // SB03 TUNNEL"}, "events": [
+      {"text": "ENTRY SB03 :: HABITATION BLUE", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "PERIPHERY ...... λ LAMBDA (LAMBDA LABS)"},
+      {"text": "HOUSES ......... SAPS MAINFRAME"},
+      {"text": "                 POWER REACTOR", "col": "dim", "speed": 90},
+      {"text": "                 TUNNEL TO THE SURFACE", "col": "dim", "speed": 90, "dy": 58},
+      {"text": "FIRST CONTACT .. THE MASS", "col": "red", "speed": 35, "glitch": 0.5, "dy": 58},
+      {"text": "STATUS ......... SEALED 12/16/05", "col": "amber", "speed": 40, "beep": "warn"}
+    ]},
+
+    {"seg": 9, "type": "DATA PAGE", "page": "superstructure.abc :: SB14", "y0": 100, "events": [
+      {"text": "ENTRY SB14 :: HABITATION MAROON", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "STATUS ......... LOST 12/17/05", "col": "red", "speed": 35, "beep": "warn", "dy": 58},
+      {"text": "RECEIVED ....... REGULAR EXTRACTIONS FROM THE MASS"},
+      {"text": "USE ............ BIO-COMPUTER DEVELOPMENT", "dy": 58},
+      {"text": "DEVELOPED ...... METHOD TO TRIANGULATE MASS ORIGIN", "col": "white"},
+      {"text": "METHOD ......... DATA UNAVAILABLE", "col": "amber", "speed": 35, "glitch": 0.5}
+    ]},
+
+    {"seg": 10, "type": "DATA PAGE", "page": "superstructure.abc :: SB17", "y0": 100, "events": [
+      {"text": "ENTRY SB17 :: HABITATION YELLOW", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "PERIPHERY ...... Δ DELTA"},
+      {"text": "ROLE ........... STORAGE / RESOURCES / DELTA RESEARCH"},
+      {"text": "                 DEEP STORAGE + SEWERAGE FOR ALL", "col": "dim", "speed": 90, "dy": 58},
+      {"text": "DIRECTOR ....... BERTRAND SIMON", "col": "white"},
+      {"text": "12/2033 ........ EVACUATION TO SURFACE ATTEMPTED", "col": "amber", "speed": 40},
+      {"text": "                 ROUTE AVOIDS SB03", "col": "dim", "speed": 60}
+    ]},
+
+    {"seg": 11, "type": "LOG ENTRY", "page": "timeline.abc :: 12/2033", "window": "timeline.abc", "y0": 110, "voice_glitch": 1.6, "events": [
+      {"text": "INCIDENT RECORD — 12/2033", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 66},
+      {"text": "ARTIFACT ....... Δ-0458 + DELTA PCR"},
+      {"text": "RESULT ......... FAILURE :: THE SECOND EVENT", "col": "red", "speed": 35, "beep": "alarm", "glitch": 0.8, "dy": 62},
+      {"text": "DISTRESS SIGNAL :: HAB. YELLOW"},
+      {"text": "  \"SEAL YOUR EXTERIORS.\"", "col": "amber", "speed": 28, "glitch": 0.6, "dy": 62},
+      {"text": "SIMON .......... DEAD", "col": "red"},
+      {"text": "SB17 SECTIONS .. LOST TO A DELTA POCKET DIMENSION", "col": "red", "fx": "corrupt", "speed": 35}
+    ]},
+
+    {"seg": 12, "type": "DATA PAGE", "page": "superstructure.abc :: SB07", "y0": 100, "events": [
+      {"text": "ENTRY SB07 :: HABITATION RED  [SRC: UNVERIFIED]", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "PERIPHERY ...... ρ RHO :: THE POWER TO MAKE DEALS"},
+      {"text": "                 STUDIED, THEN WORSHIPPED", "col": "amber", "speed": 35, "dy": 58},
+      {"text": "AFTER EVENT 2 .. PILGRIMAGES, RHO ALTARS"},
+      {"text": "                 DEVICE TO HOLD THE DELTA RIFT SHUT", "col": "dim", "speed": 80, "dy": 58},
+      {"text": "FINAL ACT ...... ALL STAFF TAKEN INTO RHO", "col": "white"},
+      {"text": "PRICE .......... DIRECTOR JEREMIAH DAHL STAYED", "col": "red", "speed": 32, "glitch": 0.5}
+    ]},
+
+    {"seg": 13, "type": "DATA PAGE", "page": "superstructure.abc :: SB12", "y0": 100, "events": [
+      {"text": "ENTRY SB12 :: HABITATION GREEN", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "PERIPHERY ...... Κ KAPPA"},
+      {"text": "PRODUCED ....... K-COOLANT"},
+      {"text": "RESEARCH ....... WEATHER :: CLIMATE CORE, BLIZZARDS", "dy": 58},
+      {"text": "CASUALTIES ..... K-COOLANT INGESTION", "col": "red", "speed": 35, "dy": 58},
+      {"text": "SABOTAGED BY ... SB07 PILGRIMS", "col": "amber", "speed": 40},
+      {"text": "                 AIM: FREEZE THE CAVITY, STOP THE MASS", "col": "dim", "speed": 70}
+    ]},
+
+    {"seg": 14, "type": "DATA PAGE", "page": "superstructure.abc :: SB09", "y0": 100, "events": [
+      {"text": "ENTRY SB09 :: HABITATION LIME", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 62},
+      {"text": "PERIPHERY ...... θ THETA :: EMPTY SPACE  [SRC: UNVERIFIED]"},
+      {"text": "PCR ............ SCRAPPED FOR PARTS  [SRC: UNVERIFIED]", "col": "dim", "speed": 70},
+      {"text": "LATER USE ...... CLERICAL OFFICE  [SRC: UNVERIFIED]", "col": "dim", "speed": 70, "dy": 58},
+      {"text": "FAILSAFE ....... NUCLEAR :: DETONATED BY SAPS", "col": "red", "speed": 35, "beep": "alarm", "glitch": 0.9},
+      {"text": "TARGET ......... THE MASS"},
+      {"text": "RESULT ......... LIME DESTROYED // TARGET NOT STOPPED", "col": "red", "fx": "blink", "speed": 35}
+    ]},
+
+    {"seg": 15, "type": "TABLE", "page": "superstructure.abc :: SB10 / SB08", "y0": 100, "events": [
+      {"text": "ENTRY SB10 :: HABITATION ORANGE", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 56},
+      {"text": "CLASS .......... BLACK SITE  [SRC: UNVERIFIED]", "col": "red", "speed": 40},
+      {"text": "HOLDS .......... EXPERIMENTAL DETENTION FACILITY"},
+      {"text": "                 AI SYSTEM :: WARDEN", "col": "amber", "speed": 35, "dy": 66},
+      {"text": "ENTRY SB08 :: HABITATION BLACK  [SRC: UNVERIFIED]", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 56},
+      {"text": "PERIPHERY ...... Γ GAMMA"},
+      {"text": "STATUS ......... DESTROYED (PRESUMED) :: Γ-0001", "col": "red", "fx": "corrupt", "speed": 35, "glitch": 0.6},
+      {"text": "REMAINS ........ VISIBLE FROM THE ABYSS", "col": "dim"}
+    ]},
+
+    {"seg": 16, "type": "TABLE", "page": "superstructure.abc :: SB05 / VIOLET", "y0": 100, "events": [
+      {"text": "ENTRY SB05 :: HABITATION TEAL  [SRC: UNVERIFIED]", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 56},
+      {"text": "PERIPHERY ...... π PI :: TRAINING FACILITY"},
+      {"text": "STATUS ......... NEVER FELL :: STAFF REASSIGNED", "col": "amber", "speed": 40, "dy": 66},
+      {"text": "ENTRY ?? :: HABITATION VIOLET  [SRC: UNVERIFIED]", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 56},
+      {"text": "LOCATION ....... SB02 OR SB06"},
+      {"text": "ROLE ........... FOOD :: GREENHOUSES LIT BY THE PERIPHERY"},
+      {"text": "INCIDENT ....... THE LIGHT GREW TOO BRIGHT", "col": "amber", "speed": 32, "glitch": 0.6},
+      {"text": "STATUS ......... ABANDONED (LIKELY)", "col": "red"}
+    ]},
+
+    {"seg": 17, "type": "TABLE", "page": "superstructure.abc :: CAVITY MAP", "y0": 100, "dy": 40, "events": [
+      {"text": "CAVITY MAP  [SRC: UNVERIFIED]", "col": "white", "bold": true, "speed": 55, "beep": "hi", "dy": 56},
+      {"text": "        15    14", "size": 28, "speed": 90},
+      {"text": "     07    06    13", "size": 28, "speed": 90},
+      {"text": "  16    02    05    21", "size": 28, "speed": 90},
+      {"text": "     08    ░░    12", "size": 28, "speed": 90, "glitch": 0.5},
+      {"text": "  17    03    04    20", "size": 28, "speed": 90},
+      {"text": "     09    10    11", "size": 28, "speed": 90},
+      {"text": "        18    19", "size": 28, "speed": 90, "dy": 54},
+      {"text": "SB01 ...... \"NEVER EXISTED\" (SAPS)", "col": "red", "fx": "corrupt", "speed": 32, "glitch": 0.7},
+      {"text": "SPACING ... ~1 KM // NUMBERED COUNTER-CLOCKWISE", "col": "dim"},
+      {"text": "SB11, 18-21 .. DATA UNAVAILABLE // SB22+ .. NO HABITATION", "col": "dim", "size": 22}
+    ]},
+
+    {"seg": 18, "type": "ENDING", "page": "superstructure.abc", "y0": 170, "crash": true, "voice_glitch": 2.0, "events": [
+      {"text": "> SECOND EVENT + 30 YEARS", "col": "g", "speed": 45, "dy": 50},
+      {"text": "  SB17 SILOS :: LAMBDA LIFE DETECTED", "col": "dim", "speed": 45, "dy": 50},
+      {"text": "  SB17 SILOS :: 1 CLIMBER", "col": "amber", "speed": 35, "dy": 70},
+      {"text": "> END OF RECOVERED DATA.", "col": "dim", "speed": 50, "dy": 50, "gap": 0.3},
+      {"text": "> OPEN FILE: SB03 // SURFACE ACCESS", "col": "white", "speed": 45, "gap": 0.4, "dy": 50},
+      {"text": "  ACCESS DENIED", "col": "red", "fx": "blink", "speed": 60, "beep": "alarm", "glitch": 0.8},
+      {"text": "SIGNAL LOST", "col": "red", "size": 90, "bold": true, "center": true, "speed": 0, "clear": true, "fx": "blink_slow", "y": 300}
+    ], "hold": 2.4},
+
+    {"type": "CREDITS", "page": "", "credits": true, "no_out": true, "t0": 0.5, "y0": 290, "hold": 3.2, "events": [
+      {"text": "FAN-MADE", "col": "dim", "center": true, "speed": 0, "gap": 0.3, "dy": 46},
+      {"text": "SOURCE: WHITE KNUCKLE WIKI (whiteknuckle.miraheze.org)", "col": "dim", "size": 20, "center": true, "speed": 0, "gap": 0.3, "dy": 34},
+      {"text": "PAGES: SUPERSTRUCTURE, ITAA, TIMELINE // CC BY-SA 4.0", "col": "dim", "size": 20, "center": true, "speed": 0, "gap": 0.3, "dy": 40},
+      {"text": "WHITE KNUCKLE © DARK MACHINE GAMES / DREADXP", "col": "dim", "size": 22, "center": true, "speed": 0}
+    ]}
+  ]
+}

@@ -137,3 +137,12 @@ DONE 2026-12-09 (SCP-094 v2 and the hook / video-panel features)
 - test_baseline_info.txt: only the scp-094 section was regenerated.
 - Loudness (re-rendered after the final review fixes): -15.6 LUFS integrated, true peak -1.9 dBFS. hook.mp4 is 15 s
   (hook scene + 5 s) so the DISK after the hook no longer wraps the clip; both CAM FEEDs carry RECONSTRUCTION.
+
+DONE 2026-12-09 (fifth topic: the Superstructure)
+- videos/superstructure: RMSS overview + tour of the notable Substructures (3, 14, 17, 7, 12, 9, 10, 8, 5, Violet,
+  cavity map / SB1), from wiki pages Superstructure, ITAA, Timeline (via "Second Event"). User's choices: overview +
+  tour, Discord-only facts tagged [SRC: UNVERIFIED] on screen, hook = 2005 sealing of the SB3 surface route.
+- 18 voice lines (no CHECK warnings), hook + DISK + 17 scenes + credits. v1 6:28, -16.2 LUFS, TP -1.7 dB.
+- Clips: clips/build_tunnel.py (tunnel + blast door; hook, CAM FEED "sealed", panels "post" and "tunnel"), all
+  RECONSTRUCTION. It imports the helpers from videos/scp-094/clips/build_room094.py instead of copying them.
+- Running Blender while Chatterbox generates slows both; render clips after the voice job.
